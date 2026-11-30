@@ -22,9 +22,10 @@ class PilotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_pilot(data)
         edge.update(observedOn='2020-01-01', evidence='Synthetic test evidence',
+                    weightSource='measured',
                     weightEvidence='Synthetic measurement fixture', lengthM=10, baseTimeS=8, outdoorM=0)
         self.assertEqual(validate_pilot(data)['verifiedEdgeIds'], ['e'])
-        for key, value in [('lengthM',float('nan')), ('baseTimeS',True), ('outdoorM',11), ('weightEvidence','')]:
+        for key, value in [('lengthM',float('nan')), ('baseTimeS',True), ('outdoorM',11), ('weightEvidence',''), ('weightSource','estimate')]:
             invalid = copy.deepcopy(data)
             invalid['edges'][0][key] = value
             with self.subTest(key=key), self.assertRaises(ValueError):

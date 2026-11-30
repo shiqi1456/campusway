@@ -1,0 +1,288 @@
+{
+  "schema": "campusway-pilot/v1",
+  "status": "estimated-pending-field-observations",
+  "reference": {
+    "manifest": "editor/maps.json",
+    "sheetIds": [
+      "complex-G-2020",
+      "complex-1-2020"
+    ],
+    "scope": "Historical shared-building context. Verify every floor, entrance and passage before use."
+  },
+  "demoDatasetId": "capen-area-synthetic-demo-v2",
+  "candidateRoute": {
+    "origin": "t-lobby",
+    "destination": "norton-1-study",
+    "nodeIds": [
+      "t-lobby",
+      "t-east",
+      "cp-west",
+      "cp-lobby",
+      "cp-east",
+      "n-west",
+      "n-lobby",
+      "norton-G-stairs",
+      "norton-1-stairs",
+      "norton-1-hall",
+      "norton-1-study"
+    ],
+    "edgeIds": [
+      "talbert-east",
+      "talbert-link",
+      "cp-inner-west",
+      "cp-inner-east",
+      "capen-norton",
+      "norton-west",
+      "norton-G-stairs-access",
+      "norton-G-1-stairs",
+      "norton-1-stairs-access",
+      "norton-1-study-access"
+    ]
+  },
+  "buildings": [
+    {
+      "id": "capen",
+      "name": "Capen Hall"
+    },
+    {
+      "id": "talbert",
+      "name": "Talbert Hall"
+    },
+    {
+      "id": "norton",
+      "name": "Norton Hall"
+    }
+  ],
+  "floors": [
+    {
+      "id": "capen:G",
+      "buildingId": "capen",
+      "label": "Ground (modeled)"
+    },
+    {
+      "id": "talbert:G",
+      "buildingId": "talbert",
+      "label": "Ground (modeled)"
+    },
+    {
+      "id": "norton:G",
+      "buildingId": "norton",
+      "label": "Ground (modeled)"
+    },
+    {
+      "id": "norton:1",
+      "buildingId": "norton",
+      "label": "Level 1 (modeled)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t-lobby",
+      "label": "Talbert Hall · lobby",
+      "buildingId": "talbert",
+      "floorId": "talbert:G"
+    },
+    {
+      "id": "t-east",
+      "label": "Talbert · east connector",
+      "buildingId": "talbert",
+      "floorId": "talbert:G"
+    },
+    {
+      "id": "cp-west",
+      "label": "Capen · west connector",
+      "buildingId": "capen",
+      "floorId": "capen:G"
+    },
+    {
+      "id": "cp-lobby",
+      "label": "Capen Hall · lobby",
+      "buildingId": "capen",
+      "floorId": "capen:G"
+    },
+    {
+      "id": "cp-east",
+      "label": "Capen · east connector",
+      "buildingId": "capen",
+      "floorId": "capen:G"
+    },
+    {
+      "id": "n-west",
+      "label": "Norton · west connector",
+      "buildingId": "norton",
+      "floorId": "norton:G"
+    },
+    {
+      "id": "n-lobby",
+      "label": "Norton Hall · lobby",
+      "buildingId": "norton",
+      "floorId": "norton:G"
+    },
+    {
+      "id": "norton-G-stairs",
+      "label": "Norton Hall · G · Stair landing",
+      "buildingId": "norton",
+      "floorId": "norton:G"
+    },
+    {
+      "id": "norton-1-stairs",
+      "label": "Norton Hall · 1 · Stair landing",
+      "buildingId": "norton",
+      "floorId": "norton:1"
+    },
+    {
+      "id": "norton-1-hall",
+      "label": "Norton Hall · 1 · Corridor junction",
+      "buildingId": "norton",
+      "floorId": "norton:1"
+    },
+    {
+      "id": "norton-1-study",
+      "label": "Norton Hall · 1 · Study point (demo)",
+      "buildingId": "norton",
+      "floorId": "norton:1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "talbert-east",
+      "a": "t-lobby",
+      "b": "t-east",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "corridor",
+      "lengthM": 32,
+      "baseTimeS": 24,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "talbert-link",
+      "a": "t-east",
+      "b": "cp-west",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "indoor-connector",
+      "lengthM": 30,
+      "baseTimeS": 24,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "cp-inner-west",
+      "a": "cp-west",
+      "b": "cp-lobby",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "corridor",
+      "lengthM": 34,
+      "baseTimeS": 26,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "cp-inner-east",
+      "a": "cp-lobby",
+      "b": "cp-east",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "corridor",
+      "lengthM": 38,
+      "baseTimeS": 30,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "capen-norton",
+      "a": "cp-east",
+      "b": "n-west",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "indoor-connector",
+      "lengthM": 32,
+      "baseTimeS": 25,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "norton-west",
+      "a": "n-west",
+      "b": "n-lobby",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "corridor",
+      "lengthM": 45,
+      "baseTimeS": 35,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "norton-G-stairs-access",
+      "a": "n-lobby",
+      "b": "norton-G-stairs",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "corridor",
+      "lengthM": 15,
+      "baseTimeS": 12,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "norton-G-1-stairs",
+      "a": "norton-G-stairs",
+      "b": "norton-1-stairs",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "stairs",
+      "lengthM": 4,
+      "baseTimeS": 28,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "norton-1-stairs-access",
+      "a": "norton-1-stairs",
+      "b": "norton-1-hall",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "corridor",
+      "lengthM": 15,
+      "baseTimeS": 12,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    },
+    {
+      "id": "norton-1-study-access",
+      "a": "norton-1-hall",
+      "b": "norton-1-study",
+      "status": "pending",
+      "observedOn": null,
+      "evidence": "",
+      "connectionType": "corridor",
+      "lengthM": 18,
+      "baseTimeS": 15,
+      "outdoorM": 0,
+      "weightSource": "estimate",
+      "weightEvidence": "Planning estimate copied from the synthetic v2 dataset. No field measurement."
+    }
+  ]
+}

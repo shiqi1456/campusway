@@ -33,6 +33,8 @@ def validate_pilot(data):
             raise ValueError('Unknown verification status.')
         if edge['status'] == 'pending':
             continue
+        if edge.get('weightSource') not in ('measured', 'calibrated'):
+            raise ValueError('Verified passage needs measured or calibrated weights.')
         try:
             observed = date.fromisoformat(edge['observedOn'])
         except (KeyError, TypeError, ValueError):

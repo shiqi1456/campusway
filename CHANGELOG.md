@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## 2026-11-30 — Estimated pilot candidate and acceptance handoff
+
+- Added a Talbert–Capen–Norton candidate worksheet with explicit estimate provenance, ten pending segments and no observation dates.
+- Added an English summary of the corrected evaluation baseline and a desktop Mac result template.
+- Validation confirms that the evidence gate admits zero candidate edges. Field observations and Finder acceptance results remain pending.
+
 ## 2026-11-30 — Phase 4: engineering checks and versioning
 
 - The first cross-platform lifecycle run exposed missing preference application on initial route queries. Fixed it and added first-query regression coverage; subsequent CI runs must pass before native automated validation is marked complete.

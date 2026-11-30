@@ -34,3 +34,5 @@ Recommended immediate deliverable: one documented, field-verified multi-floor ro
 | 4. Engineering | Cross-platform CI, schema compatibility rules, English guard and native launcher smoke test | CI results to be recorded; desktop Finder validation remains pending |
 
 The plan above is retained as the original milestone intent. Later status snapshots and CHANGELOG.md document actual progress without rewriting prior updates. Current data remain synthetic until physical evidence passes review.
+
+The [estimated pilot worksheet](data/pilot/talbert-capen-norton.estimated.json) is ready for field collection. Use the [Mac checklist](docs/MAC_VALIDATION.md) to record desktop acceptance and the [evaluation summary](docs/EVALUATION_RESULTS.md) to choose the next benchmark workload.
