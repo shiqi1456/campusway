@@ -1,4 +1,5 @@
 import {api} from './api.mjs';
+import {levelIndex,placeLabel,nodeInView,edgeInView,mapBounds,edgeDescription} from './levels.mjs';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',svg=$('campus-map');
 const METHODS={dijkstra:'Dijkstra',astar:'A*',lpa:'LPA*',hybrid:'Hybrid'};
 const ACTIONS={initialize:'Initialized',reuse:'Reused',repair:'Repaired',recompute:'Recomputed',fresh:'Fresh search'};
@@ -9,6 +10,7 @@ const SESSION_KEY='campusway:python-session:v1';
 const routeSummary=result=>result.summary;
 let origin='cp-lobby',destination='l-lobby',previousRoute=null,walkIndex=null,records=[],trial=null;
 let camera={x:0,y:0,s:1},drag=null,dragMoved=false,reference=false,mapCatalog=[],toastTimer;
+let levels=null,view={mode:'campus',buildingId:'capen',floorId:'capen:G'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function el(tag,attributes={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attributes))if(v!==null)e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
 function toast(text,error=false){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.toggle('error',error);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,error?8000:4200);}
@@ -45,9 +47,10 @@ function applySnapshot(response){
   transport={httpMs:response.httpMs,serverMs:response.serverMs};walkIndex=null;
   try{localStorage.setItem(SESSION_KEY,sessionId);}catch{}
   $('origin').value=origin;$('destination').value=destination;
+  if(view.mode==='floor'){const target=graph.nodes.get(destination);if(target.building){view.buildingId=target.building;view.floorId=target.floorId;syncLevelControls();drawSchematic();}}
   document.querySelectorAll('[data-weather]').forEach(b=>{b.classList.toggle('active',b.dataset.weather===weather);b.setAttribute('aria-pressed',String(b.dataset.weather===weather));});
   $('map-wrap').classList.remove('stale');$('update-banner').classList.remove('backend-error');
-  if(!busy)setBackendStatus('online','Python backend connected');renderAll();
+  if(!busy)setBackendStatus('online','Python backend connected');renderAll();if(view.mode==='floor')fitMap();
 }
 async function withCalculation(operation){
   if(busy)return;
@@ -81,13 +84,13 @@ async function initialize(){
   try{
     const descriptor=await api.graph();dataset=descriptor.data.dataset;engine=descriptor.data.engine;
     ({nodes,edges,buildings}=dataset);destinations=nodes.filter(n=>n.kind==='destination');
-    graph={nodes:new Map(nodes.map(n=>[n.id,n])),edges:new Map(edges.map(e=>[e.id,e])),version:0};
-    for(const id of ['origin','destination'])$(id).replaceChildren(...destinations.map(n=>new Option(buildings.find(b=>b.id===n.building).name,n.id)));
+    graph={nodes:new Map(nodes.map(n=>[n.id,n])),edges:new Map(edges.map(e=>[e.id,e])),version:0};levels=levelIndex(dataset);
+    populateLocations();$('view-building').replaceChildren(...buildings.map(b=>new Option(b.name,b.id)));syncLevelControls();
     drawSchematic();
     let remembered=null;try{remembered=localStorage.getItem(SESSION_KEY);}catch{}
     if(remembered){
       try{applySnapshot(await api.session(remembered));}
-      catch(error){if(error.status!==404&&error.status!==409)throw error;sessionId=null;revision=0;}
+      catch(error){if(error.status!==404&&error.status!==409)throw error;sessionId=null;revision=0;if(error.status===409)toast('Campus model updated. Starting a new session; older sessions remain in the local database.');}
     }
     if(!sessionId){$('origin').value=origin;$('destination').value=destination;}
     applySnapshot(await api.route({requestId:crypto.randomUUID(),sessionId,expectedRevision:sessionId?revision:null,
@@ -97,20 +100,76 @@ async function initialize(){
   finally{setBusy(false);}
 }
 $('reconnect-backend').onclick=initialize;
+function populateLocations(){
+  for(const id of ['origin','destination']){
+    const groups=[];
+    for(const b of buildings)for(const f of dataset.floors.filter(f=>f.buildingId===b.id)){
+      const group=document.createElement('optgroup');group.label=`${b.short} › ${f.label} (modeled)`;
+      const members=nodes.filter(n=>n.floorId===f.id).sort((a,b)=>(b.kind==='destination')-(a.kind==='destination'));
+      group.append(...members.map(n=>new Option(placeLabel(levels,n),n.id)));groups.push(group);
+    }
+    $(id).replaceChildren(...groups);
+  }
+}
+function syncLevelControls(){
+  if(!levels)return;const inFloor=view.mode==='floor';
+  $('view-building').value=view.buildingId;
+  $('view-floor').replaceChildren(...dataset.floors.filter(f=>f.buildingId===view.buildingId).map(f=>new Option(f.label+' (modeled)',f.id)));
+  $('view-floor').value=view.floorId;$('view-floor').disabled=!inFloor;
+  for(const [id,active] of [['campus-view',!inFloor],['building-view',inFloor]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}
+  $('map-style').disabled=inFloor;
+  $('level-context').textContent=inFloor?`${levels.buildings.get(view.buildingId).name} › ${levels.floors.get(view.floorId).label} · modeled nodes, not a floor plan`:`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} routing nodes`;
+  $('map-hint').textContent=inFloor?'Modeled floor · select a place · S: stairs / E: elevator':'Campus network · upper-level segments appear in Building levels';
+}
+function setFloorView(buildingId,floorId){
+  if(!levels)return;view={mode:'floor',buildingId,floorId};syncLevelControls();drawSchematic();fitMap();
+}
+$('campus-view').onclick=()=>{if(!levels)return;view.mode='campus';syncLevelControls();drawSchematic();fitMap();};
+$('building-view').onclick=()=>{if(levels)setFloorView(view.buildingId,view.floorId);};
+$('view-building').onchange=()=>{const b=$('view-building').value;setFloorView(b,`${b}:G`);};
+$('view-floor').onchange=()=>setFloorView(view.buildingId,$('view-floor').value);
+$('destination-level').onclick=()=>{if(!graph)return;const n=graph.nodes.get(destination);if(n.building)setFloorView(n.building,n.floorId);};
+$('browse-places').onclick=()=>{
+  if(!levels)return;const tree=$('building-tree');tree.replaceChildren();
+  $('hierarchy-counts').textContent=`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} nodes · ${edges.length} edges`;
+  for(const building of buildings){
+    const details=document.createElement('details');details.open=graph.nodes.get(destination).building===building.id;
+    const summary=document.createElement('summary');summary.textContent=`${building.name} · 3 demo levels`;details.append(summary);
+    for(const floor of dataset.floors.filter(f=>f.buildingId===building.id)){
+      const section=document.createElement('section');section.className='tree-floor';
+      const heading=document.createElement('div');heading.className='tree-floor-heading';
+      const name=document.createElement('strong');name.textContent=floor.label+' (modeled)';
+      const open=document.createElement('button');open.textContent='View level';open.onclick=()=>{setFloorView(building.id,floor.id);$('places-dialog').close();};heading.append(name,open);section.append(heading);
+      const list=document.createElement('ul');
+      for(const n of nodes.filter(n=>n.floorId===floor.id)){
+        const item=document.createElement('li'),label=document.createElement('span');label.textContent=n.label.split(' · ').at(-1);item.append(label);
+        const button=document.createElement('button');button.textContent='Route here';button.setAttribute('aria-label','Route to '+placeLabel(levels,n));button.onclick=()=>{
+          if(busy){toast('Wait for the current backend calculation.');return;}
+          $('places-dialog').close();$('destination').value=n.id;setFloorView(building.id,floor.id);findRoute('Destination selected from building hierarchy');
+        };item.append(button);list.append(item);
+      }
+      section.append(list);details.append(section);
+    }
+    tree.append(details);
+  }
+  $('places-dialog').showModal();
+};
 function renderRoute(){
   const r=route(),card=$('route-card');
   if(!r||!record.agreement){card.innerHTML='<div class="route-card no-route">Unable to validate this route.</div>';return;}
   if(!Number.isFinite(r.cost)){card.innerHTML='<div class="route-card no-route"><strong>No available route</strong><p>These simulated closures disconnect your destination. Reset conditions or choose another place.</p></div>';$('directions').replaceChildren();$('step-count').textContent='';return;}
   const summary=routeSummary(r,conditions),action=r.action||'fresh';
   const previewLabel=walkIndex===null?'Preview route':walkIndex>=r.nodes.length-1?'Finish preview':`Next segment · ${walkIndex+1} / ${r.edges.length}`;
-  card.innerHTML=`<div class="route-card"><div class="route-card-top"><span>WALKING · SIMULATED ROUTE</span><span class="walk-icon">⌁</span></div><div class="route-time">${duration(summary.walkS)} <small>modeled walk</small></div><div class="route-stats"><span>${Math.round(summary.distanceM)} m modeled</span><span>${Math.round(summary.outdoorM)} m outdoors</span></div><div class="cost-line"><span>Combined route cost</span><strong>${r.cost.toFixed(1)} s-eq</strong></div><button id="preview-route" class="preview-button">${previewLabel}</button></div>`;
-  $('preview-route').onclick=()=>{walkIndex=walkIndex===null?0:walkIndex>=r.nodes.length-1?null:walkIndex+1;renderRoute();renderMap();};
+  card.innerHTML=`<div class="route-card"><div class="route-card-top"><span>WALKING · SIMULATED ROUTE</span><span class="walk-icon">⌁</span></div><div class="route-time">${duration(summary.walkS)} <small>modeled walk</small></div><div class="route-stats"><span>${Math.round(summary.distanceM)} m modeled</span><span>${Math.round(summary.outdoorM)} m outdoors</span><span>${summary.floorChanges} level changes</span></div><p class="route-levels">${esc(placeLabel(levels,graph.nodes.get(origin)))}<br>→ ${esc(placeLabel(levels,graph.nodes.get(destination)))}</p><div class="cost-line"><span>Combined route cost</span><strong>${r.cost.toFixed(1)} s-eq</strong></div><button id="preview-route" class="preview-button">${previewLabel}</button></div>`;
+  const itinerary=document.createElement('div');itinerary.className='route-itinerary';itinerary.setAttribute('aria-label','View route levels');
+  for(const group of r.levelItinerary||[]){const button=document.createElement('button');button.textContent=group.buildingId?`${levels.buildings.get(group.buildingId).short} · ${levels.floors.get(group.floorId).key}`:'Outdoors';button.onclick=()=>{if(group.buildingId)setFloorView(group.buildingId,group.floorId);else $('campus-view').click();};itinerary.append(button);}card.append(itinerary);
+  $('preview-route').onclick=()=>{walkIndex=walkIndex===null?0:walkIndex>=r.nodes.length-1?null:walkIndex+1;const n=graph.nodes.get(r.nodes[walkIndex]);if(n?.building&&(view.mode==='floor'||levels.floors.get(n.floorId).level>0))setFloorView(n.building,n.floorId);renderRoute();renderMap();};
   $('step-count').textContent=`${r.edges.length} segments`;
   const directions=$('directions');directions.replaceChildren();
   function step(label,detail,index){const li=document.createElement('li');li.className='direction-item'+(walkIndex===index?' current':'');const main=document.createElement('span');main.textContent=label;const sub=document.createElement('small');sub.textContent=detail;li.append(main,sub);directions.append(li);}
-  step(`Start at ${graph.nodes.get(origin).label.split(' · ')[0]}`,'Modeled lobby position',0);
-  r.edges.forEach((id,i)=>{const e=graph.edges.get(id);step(e.label,`${e.outdoorM?'Outdoor':'Indoor hypothesis'} · ${Math.round(e.lengthM)} m modeled`,i+1);});
-  step(`Arrive at ${graph.nodes.get(destination).label.split(' · ')[0]}`,'End of simulated route',r.nodes.length);
+  step(`Start at ${placeLabel(levels,graph.nodes.get(origin))}`,'Modeled place; not field-verified',0);
+  r.edges.forEach((id,i)=>{const e=graph.edges.get(id);step(e.label,edgeDescription(levels,e,r.nodes[i],r.nodes[i+1]),i+1);});
+  step(`Arrive at ${placeLabel(levels,graph.nodes.get(destination))}`,'End of simulated route',r.nodes.length);
 }
 function renderUpdate(){
   const chosen=record.results[algorithm],action=chosen.action||'fresh';
@@ -133,7 +192,16 @@ function renderResearch(){
 function renderAll(){renderRoute();renderUpdate();renderMap();renderResearch();$('penalty-note').textContent=`Outdoor penalty: ${penalty} s/m`;}
 function drawSchematic(){
   const layer=$('schematic');layer.replaceChildren();
-  layer.append(el('rect',{x:500,y:100,width:1700,height:850,fill:'#edf2f5'}));
+  if(!dataset)return;
+  if(view.mode==='floor'){
+    const b=levels.buildings.get(view.buildingId),bounds=mapBounds(dataset,view);
+    layer.append(el('rect',{x:bounds.x,y:bounds.y,width:bounds.width,height:bounds.height,rx:10,fill:'#edf2f5'}));
+    // A rectangular schematic keeps the demo nodes separate from any claim
+    // that the campus building outline is a surveyed interior floor boundary.
+    layer.append(el('rect',{x:bounds.x+35,y:bounds.y+35,width:bounds.width-70,height:bounds.height-70,rx:3,fill:'#fff',stroke:'#d7e2ee','stroke-width':1.5}));
+    return;
+  }
+  layer.append(el('rect',{x:430,y:-150,width:1770,height:1100,fill:'#edf2f5'}));
   for(const points of ['650,238 1050,238 1160,215 1370,135 1920,135 2090,240 2120,630','650,666 1030,666 1100,616 1200,645 1300,685 2060,685']){
     layer.append(el('polyline',{points,fill:'none',stroke:'#dbe3e9','stroke-width':40,'stroke-linejoin':'round'}));layer.append(el('polyline',{points,fill:'none',stroke:'#f9fbfc','stroke-width':28,'stroke-linejoin':'round'}));
   }
@@ -143,7 +211,6 @@ function drawSchematic(){
   layer.append(el('text',{x:1207,y:550,'font-size':14,'text-anchor':'middle',fill:'#8bab96'},'FOUNDERS'));
   layer.append(el('text',{x:1207,y:571,'font-size':14,'text-anchor':'middle',fill:'#8bab96'},'PLAZA'));
   // Context buildings are schematic silhouettes, not new floor-plan data.
-  for(const [x,y,w,h,label] of [[1320,165,170,100,'BONNER'],[1600,170,150,95,'BELL'],[1605,555,225,100,'BALDY'],[510,420,200,145,'NSC']]){layer.append(el('rect',{x,y,width:w,height:h,rx:6,fill:'#e1e7ee',stroke:'#d3dde7','stroke-width':2}));layer.append(el('text',{x:x+w/2,y:y+h/2,'text-anchor':'middle','font-size':18,fill:'#a7b7c6'},label));}
   for(const b of buildings){const shape=el('polygon',{points:b.points,class:'building-shape','data-building':b.id,role:'button',tabindex:0,'aria-label':`Set destination to ${b.name}`});layer.append(shape);layer.append(el('text',{x:b.x,y:b.y,'text-anchor':'middle',class:'building-name'},b.short));}
   const trees=[[900,350],[875,370],[920,335],[1630,275],[1660,270],[1690,275],[1708,280],[1555,520],[1575,531],[1600,525],[1730,530],[1760,534],[1800,530],[1270,630],[1250,646],[1287,642],[1760,740],[1795,755],[1810,735],[800,625],[830,620]];
   trees.forEach(([cx,cy],i)=>{layer.append(el('circle',{cx,cy,r:11+(i%3)*3,fill:i%2?'#c9ddcf':'#d3e3d7',opacity:.8}));});
@@ -151,28 +218,32 @@ function drawSchematic(){
 function renderMap(){
   if(!record)return;const scale=camera.s,r=route();
   $('map-camera').setAttribute('transform',`translate(${camera.x},${camera.y}) scale(${scale})`);
-  $('reference-image').setAttribute('visibility',reference?'visible':'hidden');$('schematic').setAttribute('visibility',reference?'hidden':'visible');
+  const showReference=reference&&view.mode==='campus';$('reference-image').setAttribute('visibility',showReference?'visible':'hidden');$('schematic').setAttribute('visibility',showReference?'hidden':'visible');
   document.querySelectorAll('.building-shape').forEach(p=>p.classList.toggle('selected',p.dataset.building===graph.nodes.get(destination).building));
+  document.querySelectorAll('.building-name').forEach(label=>{label.style.fontSize=`${12/scale}px`;});
   const network=$('network-layer');network.replaceChildren();
-  for(const e of edges){const closed=conditions.get(e.id).closed;network.append(el('polyline',{points:polyline(e),class:'map-path',stroke:closed?'#da7770':'#cedae4','stroke-width':closed?3/scale:1.6/scale,'stroke-dasharray':closed?`${4/scale} ${4/scale}`:null,opacity:closed?1:.5,'pointer-events':'none'}));if(closed){const p=edgePoints(e)[Math.floor(edgePoints(e).length/2)],q=edgePoints(e)[0];const x=(p.x+q.x)/2,y=(p.y+q.y)/2;network.append(el('circle',{cx:x,cy:y,r:9/scale,fill:'#fff',stroke:'#dc746d','stroke-width':1.5/scale}));network.append(el('path',{d:`M${x-3/scale} ${y-3/scale}L${x+3/scale} ${y+3/scale}M${x+3/scale} ${y-3/scale}L${x-3/scale} ${y+3/scale}`,stroke:'#dc746d','stroke-width':1.5/scale}));}}
+  for(const e of edges.filter(e=>edgeInView(levels,e,view))){const closed=conditions.get(e.id).closed;network.append(el('polyline',{points:polyline(e),class:'map-path',stroke:closed?'#da7770':'#cedae4','stroke-width':closed?3/scale:1.6/scale,'stroke-dasharray':closed?`${4/scale} ${4/scale}`:null,opacity:closed?1:.5,'pointer-events':'none'}));if(closed){const p=edgePoints(e)[Math.floor(edgePoints(e).length/2)],q=edgePoints(e)[0];const x=(p.x+q.x)/2,y=(p.y+q.y)/2;network.append(el('circle',{cx:x,cy:y,r:9/scale,fill:'#fff',stroke:'#dc746d','stroke-width':1.5/scale}));network.append(el('path',{d:`M${x-3/scale} ${y-3/scale}L${x+3/scale} ${y+3/scale}M${x+3/scale} ${y-3/scale}L${x-3/scale} ${y+3/scale}`,stroke:'#dc746d','stroke-width':1.5/scale}));}}
   const old=$('previous-route-layer');old.replaceChildren();const previousDiffers=previousRoute&&JSON.stringify(previousRoute.edges)!==JSON.stringify(r.edges);$('old-route-legend').hidden=!previousDiffers;
-  if(previousDiffers)for(const id of previousRoute.edges)old.append(el('polyline',{points:polyline(graph.edges.get(id)),class:'map-path',fill:'none',stroke:'#a2b2c6','stroke-width':4/scale,'stroke-dasharray':`${5/scale} ${5/scale}`,opacity:.8,'pointer-events':'none'}));
+  if(previousDiffers)for(const id of previousRoute.edges){const e=graph.edges.get(id);if(edgeInView(levels,e,view))old.append(el('polyline',{points:polyline(e),class:'map-path',fill:'none',stroke:'#a2b2c6','stroke-width':4/scale,'stroke-dasharray':`${5/scale} ${5/scale}`,opacity:.8,'pointer-events':'none'}));}
   const layer=$('route-layer');layer.replaceChildren();
-  for(const id of r.edges){const e=graph.edges.get(id),points=polyline(e);layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));layer.append(el('polyline',{points,class:'map-path',stroke:e.outdoorM?'#18a38e':'#1761eb','stroke-width':4.5/scale,'stroke-dasharray':e.outdoorM?`${7/scale} ${4/scale}`:null,'pointer-events':'none'}));}
+  for(const id of r.edges){const e=graph.edges.get(id);if(!edgeInView(levels,e,view))continue;const points=polyline(e);layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));layer.append(el('polyline',{points,class:'map-path',stroke:e.outdoorM?'#18a38e':'#1761eb','stroke-width':4.5/scale,'stroke-dasharray':e.outdoorM?`${7/scale} ${4/scale}`:null,'pointer-events':'none'}));}
   const places=$('places-layer');places.replaceChildren();
-  for(const place of destinations){
-    const selected=place.id===destination,isOrigin=place.id===origin,g=el('g',{transform:`translate(${place.x} ${place.y}) scale(${1/scale})`,class:'place-button','data-destination':place.id,role:'button',tabindex:0,'aria-label':`Set destination to ${buildings.find(b=>b.id===place.building).name}`});
+  const shownPlaces=view.mode==='floor'?nodes.filter(n=>nodeInView(levels,n,view)):buildings.map(b=>[graph.nodes.get(destination),graph.nodes.get(origin)].find(n=>n.building===b.id)||destinations.find(n=>n.building===b.id));
+  for(const place of shownPlaces){
+    const selected=place.id===destination,isOrigin=place.id===origin,g=el('g',{transform:`translate(${place.x} ${place.y}) scale(${1/scale})`,class:'place-button','data-destination':place.id,role:'button',tabindex:0,'aria-label':`Set destination to ${placeLabel(levels,place)}`});
     if(selected)g.append(el('circle',{cx:0,cy:0,r:18,fill:'#1761eb',opacity:.11}));
     g.append(el('circle',{cx:0,cy:0,r:selected?9:isOrigin?7:5.5,fill:selected?'#1761eb':'white',stroke:isOrigin?'#1761eb':selected?'white':'#9cb6d0','stroke-width':selected?2.5:2}));
     if(selected)g.append(el('circle',{cx:0,cy:0,r:2.8,fill:'white'}));
-    const label=buildings.find(b=>b.id===place.building).short;
-    if(selected||isOrigin){const width=label.length*6.7+19;g.append(el('rect',{x:-width/2,y:-39,width,height:23,rx:6,fill:'white',stroke:'#d4e1ee','stroke-width':1}));g.append(el('text',{x:0,y:-23,'text-anchor':'middle','font-size':12,'font-weight':600,fill:selected?'#1c5ed1':'#52769d'},label));}
+    const vertical=place.spaceType==='stairs-landing'||place.spaceType==='elevator-landing';
+    const label=view.mode==='floor'?place.spaceType==='stairs-landing'?'Stairs':place.spaceType==='elevator-landing'?'Elevator':place.label.split(' · ').at(-1):levels.buildings.get(place.building).short+(selected||isOrigin?' · '+levels.floors.get(place.floorId).key:'');
+    if(selected||isOrigin){const width=label.length*6.7+19,labelY=view.mode==='floor'&&place.kind==='destination'?14:-39;g.append(el('rect',{x:-width/2,y:labelY,width,height:23,rx:6,fill:'white',stroke:'#d4e1ee','stroke-width':1}));g.append(el('text',{x:0,y:labelY+16,'text-anchor':'middle','font-size':12,'font-weight':600,fill:selected?'#1c5ed1':'#52769d'},label));}
+    else if(view.mode==='floor'){g.append(el('text',{x:0,y:22,'text-anchor':'middle','font-size':11,fill:vertical?'#805fb2':'#52769d'},label));if(vertical)g.append(el('text',{x:0,y:4,'text-anchor':'middle','font-size':9,fill:'#805fb2'},place.spaceType==='stairs-landing'?'S':'E'));}
     else{const title=el('title',{},label);g.append(title);}
     places.append(g);
   }
-  const marker=$('walk-marker-layer');marker.replaceChildren();if(walkIndex!==null&&r.nodes[walkIndex]){const n=graph.nodes.get(r.nodes[walkIndex]);marker.append(el('circle',{cx:n.x,cy:n.y,r:13/scale,fill:'#123e7c',stroke:'white','stroke-width':4/scale}));}
+  const marker=$('walk-marker-layer');marker.replaceChildren();if(walkIndex!==null&&r.nodes[walkIndex]){const n=graph.nodes.get(r.nodes[walkIndex]);if(nodeInView(levels,n,view))marker.append(el('circle',{cx:n.x,cy:n.y,r:13/scale,fill:'#123e7c',stroke:'white','stroke-width':4/scale}));}
 }
-function fitMap(){const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;camera.s=Math.min((r.width-65)/1390,(r.height-95)/640);camera.x=(r.width-1390*camera.s)/2-710*camera.s;camera.y=(r.height-640*camera.s)/2-205*camera.s;renderMap();}
+function fitMap(){if(!dataset)return;const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const b=mapBounds(dataset,view);camera.s=Math.min((r.width-40)/b.width,(r.height-60)/b.height);camera.x=(r.width-b.width*camera.s)/2-b.x*camera.s;camera.y=(r.height-b.height*camera.s)/2-b.y*camera.s;renderMap();}
 function point(event){const r=svg.getBoundingClientRect();return {x:event.clientX-r.left,y:event.clientY-r.top};}
 function zoom(factor,at){const r=svg.getBoundingClientRect();at=at||{x:r.width/2,y:r.height/2};const next=Math.max(.12,Math.min(3.5,camera.s*factor)),ratio=next/camera.s;camera.x=at.x-(at.x-camera.x)*ratio;camera.y=at.y-(at.y-camera.y)*ratio;camera.s=next;renderMap();}
 svg.addEventListener('pointerdown',event=>{if(event.button!==0)return;drag={...point(event),cx:camera.x,cy:camera.y,target:event.target};dragMoved=false;svg.setPointerCapture(event.pointerId);});
@@ -198,12 +269,12 @@ $('off-route-delay').onclick=()=>{const used=new Set(route().edges),edge=edges.f
 $('reset-conditions').onclick=()=>updateConditions('Reset closures, delays and outdoor penalty',{reset:true});
 function download(data,filename){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('export-session').onclick=async()=>{if(!sessionId)return;try{const response=await api.exportSession(sessionId);download(response.data,`campusway-python-session-${Date.now()}.json`);}catch(error){toast(error.message,true);}};
-function openAbout(){$('dataset-counts').textContent=`${nodes.length} nodes · ${edges.length} undirected edges`;$('about-dialog').showModal();}
+function openAbout(){$('dataset-counts').textContent=`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} nodes · ${edges.length} undirected edges`;$('about-dialog').showModal();}
 $('about-button').onclick=openAbout;$('data-info').onclick=openAbout;
 document.querySelectorAll('[data-close-dialog]').forEach(b=>b.onclick=()=>$(b.dataset.closeDialog).close());
 function floorVersion(m){if(m.id.includes('2020'))return '2020 construction guide';if(m.id.includes('1991'))return '1991 historical plan';if(m.id.startsWith('student-union'))return '2025 event guide';if(m.id.startsWith('knox'))return 'Historical simplified diagram';return m.vintage.match(/\d{4}[-/]\d{2}[-/]\d{2}/)?.[0]||'Public reference';}
 function showFloor(){const m=mapCatalog.find(m=>m.id===$('floor-map').value);if(!m)return;$('floor-image').src='../'+m.preview;$('floor-pdf').href='../'+m.pdf;$('floor-caption').textContent=`${floorVersion(m)} · ${m.source_pdf_page?`Source PDF page ${m.source_pdf_page} · `:''}${m.id==='obrian-4'?'Closure outline only; no detailed interior plan. ':''}Drawing conditions and connections have not been field-verified. Images are references, not navigable floor data.`;}
-function floorChoices(){const list=mapCatalog.filter(m=>m.building_ids.includes($('floor-building').value));$('floor-map').replaceChildren(...list.map(m=>new Option(`Floor ${m.floor} · ${floorVersion(m)}`,m.id)));showFloor();}
+function floorChoices(){const list=mapCatalog.filter(m=>m.building_ids.includes($('floor-building').value));$('floor-map').replaceChildren(...list.map(m=>new Option(`Floor ${m.floor} · ${floorVersion(m)}`,m.id)));$('floor-map').disabled=!list.length;$('floor-image').hidden=!list.length;$('floor-pdf').hidden=!list.length;if(!list.length){$('floor-image').removeAttribute('src');$('floor-pdf').removeAttribute('href');$('floor-caption').textContent='No archived reference sheets are available for this building. Its G / 1 / 2 demo levels are synthetic; no real floor plan has been established.';return;}showFloor();}
 $('floor-building').onchange=floorChoices;$('floor-map').onchange=showFloor;
 $('floor-plans-button').onclick=async()=>{try{if(!mapCatalog.length){const response=await fetch('../editor/maps.json');if(!response.ok)throw new Error('Reference library could not be loaded.');mapCatalog=(await response.json()).maps;$('floor-building').replaceChildren(...buildings.map(b=>new Option(b.name,b.id)));}const b=graph.nodes.get(destination).building;$('floor-building').value=b;floorChoices();$('floor-dialog').showModal();}catch(error){toast(error.message,true);}};
 $('run-trial').onclick=async()=>{

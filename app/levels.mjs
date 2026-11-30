@@ -1,0 +1,31 @@
+// Presentation helpers only. No route search or cost calculation runs here.
+export function levelIndex(dataset){
+  return {nodes:new Map(dataset.nodes.map(n=>[n.id,n])),floors:new Map(dataset.floors.map(f=>[f.id,f])),
+    buildings:new Map(dataset.buildings.map(b=>[b.id,b]))};
+}
+export function placeLabel(index,node){
+  if(!node.building)return node.label;
+  const building=index.buildings.get(node.building),floor=index.floors.get(node.floorId);
+  return `${building.short} › ${floor.label} › ${node.label.split(' · ').at(-1)}`;
+}
+export function nodeInView(index,node,view){
+  return view.mode==='campus'?node.floorId===null||index.floors.get(node.floorId)?.level===0:
+    node.building===view.buildingId&&node.floorId===view.floorId;
+}
+export function edgeInView(index,edge,view){
+  return nodeInView(index,index.nodes.get(edge.a),view)&&nodeInView(index,index.nodes.get(edge.b),view);
+}
+export function mapBounds(dataset,view){
+  const selected=view.mode==='floor'?dataset.buildings.filter(b=>b.id===view.buildingId):dataset.buildings;
+  const points=selected.flatMap(b=>b.points.split(' ').map(p=>p.split(',').map(Number)));
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const padding=view.mode==='floor'?40:60;
+  return {x:Math.min(...xs)-padding,y:Math.min(...ys)-padding,
+    width:Math.max(...xs)-Math.min(...xs)+padding*2,height:Math.max(...ys)-Math.min(...ys)+padding*2};
+}
+export function edgeDescription(index,edge,fromId,toId){
+  const from=index.nodes.get(fromId),to=index.nodes.get(toId);
+  if(['stairs','elevator'].includes(edge.connectionType))
+    return `${edge.connectionType==='stairs'?'Stairs':'Elevator'} · ${index.floors.get(from.floorId).label} → ${index.floors.get(to.floorId).label} · modeled`;
+  return `${edge.outdoorM?'Outdoor':'Indoor hypothesis'}${from.floorId===to.floorId&&from.floorId?' · '+index.floors.get(from.floorId).label:''} · ${Math.round(edge.lengthM)} m modeled`;
+}

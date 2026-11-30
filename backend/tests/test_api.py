@@ -42,7 +42,11 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(reused['record']['results']['hybrid']['action'], 'reuse')
         repaired = self.update(reused, edgeUpdates=[{'edgeId': used[3], 'closed': True}]).json()
         self.assertEqual(repaired['record']['results']['hybrid']['action'], 'repair')
-        restarted = self.update(repaired, weather='snow').json()
+        # A broad closure batch still exercises the restart policy as the
+        # campus graph grows; weather alone no longer changes 25% of its edges.
+        edge_ids = list(self.client.get('/api/graph').json()['dataset']['edges'])
+        broad_batch = [{'edgeId': e['id'], 'closed': True} for e in edge_ids[:70]]
+        restarted = self.update(repaired, edgeUpdates=broad_batch).json()
         self.assertEqual(restarted['record']['results']['hybrid']['action'], 'recompute')
         self.assertEqual(restarted['graphVersion'], 3)
         self.assertEqual(restarted['revision'], 4)

@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 from .config import dataset_hash
+from .hierarchy import route_levels
 from .routing import Graph, RoutingExperiment, check_query
 from .storage import RevisionConflict, Store, encode
 
@@ -183,7 +184,11 @@ class RoutingService:
                 result['summary'] = {
                     'walkS': sum(e['baseTimeS'] + candidate.conditions[e['id']]['delayS'] for e in selected),
                     'distanceM': sum(e.get('lengthM', 0) for e in selected),
-                    'outdoorM': sum(e.get('outdoorM', 0) for e in selected)}
+                    'outdoorM': sum(e.get('outdoorM', 0) for e in selected),
+                    'floorChanges': sum(e.get('connectionType') in ('stairs', 'elevator') for e in selected),
+                    'stairsSegments': sum(e.get('connectionType')=='stairs' for e in selected),
+                    'elevatorSegments': sum(e.get('connectionType')=='elevator' for e in selected)}
+                result['levelItinerary'] = route_levels(self.dataset, result['nodes'])
             event.update(revision=candidate.revision, description=request.description, origin=candidate.origin,
                          destination=candidate.destination, penalty=candidate.penalty,
                          conditions=[{'id': edge_id, **value} for edge_id, value in candidate.conditions.items()],

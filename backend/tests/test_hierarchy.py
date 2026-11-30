@@ -1,0 +1,78 @@
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+from uuid import uuid4
+
+from fastapi.testclient import TestClient
+
+from backend.config import load_dataset
+from backend.hierarchy import hierarchy_payload, validate_hierarchy
+from backend.main import create_app
+
+
+class HierarchyTests(unittest.TestCase):
+    def test_ownership_and_all_building_levels_reachable_through_api(self):
+        data = load_dataset()
+        hierarchy = hierarchy_payload(data)
+        self.assertEqual(hierarchy['counts'], {'buildings': 13, 'floors': 39, 'nodes': 179, 'edges': 214})
+        self.assertTrue({'nsc','baldy','bonner','bell','furnas','jarvis'} <= {b['id'] for b in hierarchy['buildings']})
+        with tempfile.TemporaryDirectory() as temporary, TestClient(create_app(Path(temporary)/'test.sqlite3')) as client:
+            self.assertEqual(client.get('/api/hierarchy').json(), hierarchy)
+            for building in hierarchy['buildings']:
+                with self.subTest(building=building['id']):
+                    self.assertEqual([f['key'] for f in building['floors']], ['G','1','2'])
+                    for floor in building['floors']:
+                        self.assertTrue(all(n['building']==building['id'] and n['floorId']==floor['id'] for n in floor['nodes']))
+                    destination = f'{building["id"]}-2-study'
+                    response = client.post('/api/routes', json={'requestId': str(uuid4()), 'origin': 'nsc-lobby', 'destination': destination})
+                    self.assertEqual(response.status_code, 200, response.text)
+                    record = response.json()['record']
+                    self.assertTrue(record['agreement'])
+                    for result in record['results'].values():
+                        self.assertIsNotNone(result['cost'])
+                        self.assertEqual(result['nodes'][-1], destination)
+                        self.assertEqual(result['summary']['floorChanges'], 2)
+                        self.assertEqual(result['levelItinerary'][-1]['floorId'], f'{building["id"]}:2')
+
+    def test_closed_stairs_use_elevator_then_vertical_cut_disconnects_and_reopens(self):
+        with tempfile.TemporaryDirectory() as temporary, TestClient(create_app(Path(temporary)/'test.sqlite3')) as client:
+            snapshot = client.post('/api/routes', json={'requestId': str(uuid4()), 'origin': 'jarvis-lobby', 'destination': 'jarvis-2-study'}).json()
+            self.assertEqual(snapshot['record']['results']['hybrid']['summary']['stairsSegments'], 2)
+            def update(ids, closed=True):
+                nonlocal snapshot
+                response = client.post('/api/graph/updates', json={'requestId': str(uuid4()), 'sessionId': snapshot['sessionId'],
+                    'expectedRevision': snapshot['revision'], 'edgeUpdates': [{'edgeId': identifier, 'closed': closed} for identifier in ids]})
+                self.assertEqual(response.status_code, 200, response.text)
+                snapshot = response.json()
+                self.assertTrue(snapshot['record']['agreement'])
+                return snapshot['record']['results']['hybrid']
+            result = update(['jarvis-G-1-stairs','jarvis-1-2-stairs'])
+            self.assertEqual(result['summary']['elevatorSegments'], 2)
+            self.assertEqual(result['summary']['stairsSegments'], 0)
+            self.assertNotIn('jarvis-G-1-stairs', result['edges'])
+            result = update(['jarvis-G-1-lift'])
+            self.assertIsNone(result['cost'])
+            self.assertEqual(result['levelItinerary'], [])
+            result = update(['jarvis-G-1-stairs','jarvis-1-2-stairs'], closed=False)
+            self.assertIsNotNone(result['cost'])
+            self.assertEqual(result['summary']['stairsSegments'], 2)
+
+    def test_invalid_floor_ownership_and_implicit_vertical_edges_are_rejected(self):
+        data = load_dataset()
+        invalid = copy.deepcopy(data)
+        invalid['nodes'][0]['floorId'] = 'jarvis:1'
+        with self.assertRaisesRegex(ValueError, 'another building'):
+            validate_hierarchy(invalid)
+        invalid = copy.deepcopy(data)
+        next(e for e in invalid['edges'] if e['id']=='jarvis-G-1-stairs')['connectionType'] = 'corridor'
+        with self.assertRaisesRegex(ValueError, 'Cross-floor'):
+            validate_hierarchy(invalid)
+        invalid = copy.deepcopy(data)
+        next(e for e in invalid['edges'] if e['id']=='jarvis-G-1-stairs')['b'] = 'jarvis-2-stairs'
+        with self.assertRaisesRegex(ValueError, 'adjacent'):
+            validate_hierarchy(invalid)
+
+
+if __name__ == '__main__':
+    unittest.main()

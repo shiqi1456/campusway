@@ -10,8 +10,12 @@ A campus navigation research prototype with a **Python/FastAPI backend** for dyn
 - Shows when the hybrid reuses a valid route, repairs its search state or recomputes from scratch.
 - Stores sessions and events in SQLite, supports export/replay, and runs synthetic experiments in a separate Python process.
 - Includes public map references for seven buildings near Capen Hall at the University at Buffalo.
+- Models 13 buildings with an explicit campus → building → floor → place hierarchy, including stairs/elevator edges and cross-floor route itineraries.
+- Switches between a campus overview and a single modeled level; browse the place tree or select an entrance, landing, corridor junction or study point.
 
-**Research prototype:** the current 31-node, 37-edge routing graph is synthetic and unverified. Reference floor plans do not establish real traversable connections. This is not a campus navigation service; algorithmic speedup has not been established.
+**Research prototype:** the current 179-node, 214-edge graph covers 13 buildings and 39 **modeled** levels. G / 1 / 2 are demonstration levels, not actual building floor counts. Every passage, indoor node, stair/elevator location and travel weight remains synthetic and unverified. Reference floor plans do not establish real traversable connections. Algorithmic speedup has not been established.
+
+The original seven buildings are Capen, Talbert, Norton, Knox, Student Union, O'Brian and Lockwood. The extension adds Natural Sciences Complex, Baldy, Bonner, Bell, Furnas and Jarvis. Public reference sheets are currently available only for the original seven; new buildings show an explicit empty reference state.
 
 ## Quick start
 
@@ -47,6 +51,8 @@ English browser UI -> HTTP API -> Python routing algorithms
 
 The browser sends requests and renders results. Routing runs in the backend; there is no browser search fallback. HTTP/server time and algorithm time are reported separately. The hybrid's reuse, repair and restart rule is exploratory; see [methodology](app/methodology.html).
 
+`GET /api/hierarchy` exposes building/floor ownership and member nodes. Route results include a level itinerary and vertical-transition counts. Stairs and elevators are graph edges: closing stairs can force an elevator route, and closing all vertical connections can disconnect an upper level. Accessibility remains unverified. This release organizes data hierarchically; the algorithms still search the complete graph. A gateway-based hierarchical search is a future research extension.
+
 ## Project layout
 
 | Directory | Purpose |
@@ -70,10 +76,14 @@ Use the project environment's Python (`.venv/Scripts/python.exe` on Windows or `
 ```bash
 python -m unittest discover -s backend/tests -v
 python -m unittest discover -s scripts/tests -v
+node --test app/levels.test.mjs
+python scripts/build_hierarchical_dataset.py --check
 python -m backend.benchmark --size 20 --updates 40 --seed 7
 python -m backend.replay data/experiments/python-backend-ui-session.json
 ```
 
 Backend tests compare results with independent shortest-path checks and cover concurrent requests, persistence and process isolation. Launcher shell tests require Bash and skip when it is unavailable.
 
-The next research milestone is a small field-verified network with documented entrances, floors, connections and measured edge weights.
+The v2 dataset is generated reproducibly by `scripts/build_hierarchical_dataset.py`; v1 remains unchanged for regression/replay. Changing dataset versions starts a new browser session rather than reinterpreting old graph state. Older sessions remain in the local database.
+
+The next milestone is a small field-verified network with documented entrances, floors, connections and measured edge weights. See [ROADMAP.md](ROADMAP.md) for the implementation and research plan.

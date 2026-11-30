@@ -15,6 +15,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import ROOT, load_dataset
 from .jobs import ExperimentJobs
+from .hierarchy import hierarchy_payload
 from .models import RouteRequest, TrialRequest, UpdateRequest
 from .service import RoutingService, ServiceError
 from .storage import Store
@@ -82,6 +83,10 @@ def create_app(database_path: Path | None = None):
     @application.post('/api/routes')
     def route(request: RouteRequest):
         return service.command(request)
+
+    @application.get('/api/hierarchy')
+    def hierarchy():
+        return hierarchy_payload(service.dataset)
 
     @application.post('/api/graph/updates')
     def update(request: UpdateRequest):

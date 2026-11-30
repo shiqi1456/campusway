@@ -37,13 +37,14 @@ Use one API worker for this local milestone. Synthetic experiments use their own
 - `trials.py` / `jobs.py`: deterministic synthetic workload and a separate-process job runner.
 - `app/api.mjs`: browser HTTP transport only. `app/app.mjs` handles display and interaction.
 
-The dataset is `data/datasets/capen-area-demo-v1.json`. It is explicitly synthetic and unverified. Public floor-plan references are separate. Implementing a backend does not turn assumed connections or lengths into verified campus facts.
+The active dataset is `data/datasets/capen-area-demo-v2.json`: 13 buildings, 39 modeled levels, 179 nodes and 214 edges. `hierarchy.py` validates building/floor ownership and explicit stairs/elevator transitions; every level and connection remains synthetic and unverified. Public floor-plan references are separate. G/1/2 do not assert actual floor counts. Regenerate with `python scripts/build_hierarchical_dataset.py`; validate reproducibility with `--check`. The immutable v1 dataset remains as a regression reference.
 
 ## HTTP contract
 
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /api/graph` | Dataset, source hash and Python engine identity |
+| `GET /api/hierarchy` | Campus, buildings, ordered levels and owned nodes |
 | `POST /api/routes` | Create a session or calculate a new endpoint query |
 | `POST /api/graph/updates` | Apply closures, delays, weather/penalty changes or reset |
 | `GET /api/sessions/{id}` | Read confirmed state and the latest 100 history entries |
@@ -83,4 +84,6 @@ If the loaded page loses the backend, it fades the last confirmed route and disp
 
 Zero-baseline graphs explicitly use a fresh full-tree fallback inside the LPA* path to avoid stale zero-cost cycles; this action is reported as recompute and timed. The current campus and grid datasets have strictly positive baselines, so their LPA* runs remain incremental. Safe route reuse still follows the same mathematical condition.
 
-The graph is fixed and its connections/costs are unverified simulation assumptions. There is no GPS, field-verified indoor navigation, formal Lean proof, general speedup claim or production multi-user deployment. Correctness tests cover exhaustive small graphs, randomized updates, the prior JavaScript fixture, restart accounting, concurrency conflicts, persistence and process isolation. Further scientific evaluation needs multiple seeds, warmups, held-out workloads and memory profiling.
+The graph is fixed within a session and its connections/costs are unverified simulation assumptions. Route summaries include `floorChanges`, `stairsSegments`, `elevatorSegments` and a `levelItinerary`. Search still operates over the complete graph; building/floor hierarchy is not a hierarchical search optimization. The restart fraction applies to the full fixed edge set, so expanding the graph can change a weather update's hybrid decision. Dataset-hash mismatches return 409 and require a new session; saved data is preserved.
+
+There is no GPS, field-verified indoor navigation, formal Lean proof, general speedup claim or production multi-user deployment. Correctness tests cover exhaustive small graphs, randomized updates, the prior JavaScript fixture, restart accounting, concurrency conflicts, persistence, process isolation, hierarchy ownership and vertical closures/reopening. Further scientific evaluation needs multiple seeds, warmups, held-out workloads and memory profiling.
