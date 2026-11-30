@@ -9,6 +9,12 @@ class InputModel(BaseModel):
     model_config = ConfigDict(extra='forbid', populate_by_name=True, allow_inf_nan=False)
 
 
+class RoutingPreferences(InputModel):
+    avoid_stairs: bool = Field(default=False, alias='avoidStairs')
+    prefer_elevators: bool = Field(default=False, alias='preferElevators')
+    at_minute: int = Field(default=720, alias='atMinute', ge=0, le=1439)
+
+
 class RouteRequest(InputModel):
     request_id: UUID = Field(alias='requestId')
     session_id: UUID | None = Field(default=None, alias='sessionId')
@@ -16,17 +22,23 @@ class RouteRequest(InputModel):
     origin: str = Field(min_length=1, max_length=100)
     destination: str = Field(min_length=1, max_length=100)
     description: str = Field(default='Navigation query', max_length=160)
+    preferences: RoutingPreferences | None = None
 
 
 class EdgeUpdate(InputModel):
     edge_id: str = Field(alias='edgeId', min_length=1, max_length=100)
     closed: bool | None = None
     delay_s: float | None = Field(default=None, alias='delayS', ge=0, le=86400)
+    opening_hours: list[tuple[int, int]] | None = Field(default=None, alias='openingHours', max_length=8)
 
     @model_validator(mode='after')
     def needs_change(self):
-        if self.closed is None and self.delay_s is None:
-            raise ValueError('An edge update needs closed or delayS.')
+        if self.closed is None and self.delay_s is None and self.opening_hours is None:
+            raise ValueError('An edge update needs closed, delayS or openingHours.')
+        if self.opening_hours is not None:
+            for start, end in self.opening_hours:
+                if not 0 <= start < end <= 1440:
+                    raise ValueError('Opening intervals need 0 <= start < end <= 1440; split overnight intervals.')
         return self
 
 
@@ -38,6 +50,7 @@ class UpdateRequest(InputModel):
     weather: Literal['clear', 'rain', 'snow'] | None = None
     outdoor_penalty: float | None = Field(default=None, alias='outdoorPenalty', ge=0, le=1000)
     reset: bool = False
+    preferences: RoutingPreferences | None = None
     description: str = Field(default='Conditions updated', max_length=160)
 
     @model_validator(mode='after')

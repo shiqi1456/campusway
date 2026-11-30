@@ -82,6 +82,8 @@ If the loaded page loses the backend, it fades the last confirmed route and disp
 
 ## Current scope
 
+Routing preferences accept `avoidStairs`, `preferElevators`, and `atMinute` (0–1439). Preferences may be set in route or update requests. Avoid-stairs removes stairs; prefer-elevators adds a modeled 120 s-equivalent penalty per stair edge. `openingHours` on an edge update is a list of [start, end] minute intervals, with inclusive starts and exclusive ends; empty means unrestricted. Split overnight schedules. Explicit closure overrides schedules. These are simulation settings, not actual UB opening hours. Reset clears per-edge schedules/closures and retains preferences. Older session states default to standard preferences. Exports preserve ordered cost snapshots and preferences for replay.
+
 Zero-baseline graphs explicitly use a fresh full-tree fallback inside the LPA* path to avoid stale zero-cost cycles; this action is reported as recompute and timed. The current campus and grid datasets have strictly positive baselines, so their LPA* runs remain incremental. Safe route reuse still follows the same mathematical condition.
 
 The graph is fixed within a session and its connections/costs are unverified simulation assumptions. Route summaries include `floorChanges`, `stairsSegments`, `elevatorSegments` and a `levelItinerary`. Search still operates over the complete graph; building/floor hierarchy is not a hierarchical search optimization. The restart fraction applies to the full fixed edge set, so expanding the graph can change a weather update's hybrid decision. Dataset-hash mismatches return 409 and require a new session; saved data is preserved.

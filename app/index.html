@@ -17,6 +17,7 @@
       <button class="primary route-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 16-7-7 16-2-7-7-2Z"/></svg> Find route</button>
     </form>
     <div class="algorithm-field"><label for="algorithm">Routing method</label><select id="algorithm"><option value="hybrid">Hybrid · reuse / repair / recompute</option><option value="lpa">Lifelong Planning A*</option><option value="astar">A* · fresh search</option><option value="dijkstra">Dijkstra · fresh search</option></select></div>
+    <div class="routing-preferences"><label for="route-preference">Route preference</label><select id="route-preference"><option value="standard">Standard</option><option value="avoid">Avoid stairs</option><option value="prefer">Prefer elevators</option></select><label for="route-time">Simulated local time</label><input id="route-time" type="time" value="12:00"><details><summary>Simulate elevator availability</summary><p>Demo settings apply to all modeled elevators; these are not real operating hours.</p><button id="elevator-hours" type="button">Set service hours: 08:00–20:00</button><button id="elevator-outage" type="button">Simulate elevator outage</button></details></div>
     <section id="route-card" aria-live="polite"></section>
     <div class="directions-heading"><h2>Route overview</h2><span id="step-count"></span></div>
     <ol id="directions" class="directions"></ol>

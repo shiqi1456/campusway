@@ -41,6 +41,7 @@ class Session:
     weather: str = 'clear'
     experiment: RoutingExperiment | None = None
     record: dict | None = None
+    preferences: dict = field(default_factory=lambda: {'avoidStairs': False, 'preferElevators': False, 'atMinute': 720})
 
 
 @dataclass
@@ -68,6 +69,7 @@ class RoutingService:
         session = self._new_session(state['origin'], state['destination'])
         session.id, session.revision = state['id'], state['revision']
         session.conditions, session.penalty, session.weather = state['conditions'], state['penalty'], state['weather']
+        session.preferences = state.get('preferences', session.preferences)
         session.graph.update(self.costs(session))
         session.graph.version = state['graphVersion']
         session.record = state['record']
@@ -89,21 +91,30 @@ class RoutingService:
             entry.session = self._restore(state)
 
     def costs(self, session):
-        return [{'id': edge_id, 'cost': float('inf') if session.conditions[edge_id]['closed'] else
-                 edge['baseTimeS'] + session.conditions[edge_id]['delayS'] + session.penalty * edge.get('outdoorM', 0)}
-                for edge_id, edge in session.graph.edges.items()]
+        result = []
+        for edge_id, edge in session.graph.edges.items():
+            condition = session.conditions[edge_id]
+            stairs = edge.get('connectionType') == 'stairs'
+            hours = condition.get('openingHours', [])
+            outside_hours = bool(hours) and not any(start <= session.preferences['atMinute'] < end for start, end in hours)
+            blocked = condition['closed'] or outside_hours or (stairs and session.preferences['avoidStairs'])
+            cost = float('inf') if blocked else (edge['baseTimeS'] + condition['delayS']
+                + session.penalty * edge.get('outdoorM', 0)
+                + (120 if stairs and session.preferences['preferElevators'] else 0))
+            result.append({'id': edge_id, 'cost': cost})
+        return result
 
     def _state(self, session):
         return {'id': session.id, 'revision': session.revision, 'graphVersion': session.graph.version,
                 'datasetSha256': self.dataset_sha, 'origin': session.origin, 'destination': session.destination,
                 'conditions': session.conditions, 'penalty': session.penalty, 'weather': session.weather,
-                'record': session.record}
+                'record': session.record, 'preferences': session.preferences}
 
     def _snapshot(self, session):
         return {'sessionId': session.id, 'revision': session.revision, 'graphVersion': session.graph.version,
                 'origin': session.origin, 'destination': session.destination, 'outdoorPenalty': session.penalty,
                 'weather': session.weather, 'conditions': [{'id': edge_id, **value} for edge_id, value in session.conditions.items()],
-                'record': session.record, 'engine': self.engine}
+                'record': session.record, 'engine': self.engine, 'preferences': session.preferences}
 
     def _with_history(self, snapshot):
         history = self.store.history(snapshot['sessionId'], snapshot['revision'])
@@ -154,6 +165,8 @@ class RoutingService:
             if request.session_id and request.expected_revision != current.revision:
                 raise ServiceError(409, f'Session revision changed. Current revision is {current.revision}; reload before retrying.')
             candidate = copy.deepcopy(current)
+            if request.preferences is not None:
+                candidate.preferences = request.preferences.model_dump(by_alias=True)
             if is_update:
                 for edge in request.edge_updates:
                     if edge.edge_id not in candidate.graph.edges:
@@ -171,6 +184,8 @@ class RoutingService:
                         candidate.conditions[edge.edge_id]['closed'] = edge.closed
                     if edge.delay_s is not None:
                         candidate.conditions[edge.edge_id]['delayS'] = edge.delay_s
+                    if edge.opening_hours is not None:
+                        candidate.conditions[edge.edge_id]['openingHours'] = edge.opening_hours
                 candidate.record = candidate.experiment.update(self.costs(candidate))
             else:
                 check_query(candidate.graph, request.origin, request.destination)
@@ -190,6 +205,7 @@ class RoutingService:
                     'elevatorSegments': sum(e.get('connectionType')=='elevator' for e in selected)}
                 result['levelItinerary'] = route_levels(self.dataset, result['nodes'])
             event.update(revision=candidate.revision, description=request.description, origin=candidate.origin,
+                         preferences=copy.deepcopy(candidate.preferences),
                          destination=candidate.destination, penalty=candidate.penalty,
                          conditions=[{'id': edge_id, **value} for edge_id, value in candidate.conditions.items()],
                          costSnapshot=[{'id': update['id'], 'cost': update['cost'] if update['cost'] != float('inf') else None}

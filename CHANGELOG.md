@@ -2,7 +2,15 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
-## 2026-11-30 — Phase 1: English baseline and pilot preparation
+## 2026-11-30 — Phase 2: routing constraints
+
+- Added avoid-stairs and prefer-elevator preferences, with simulated local time.
+- Added per-edge opening intervals (start-inclusive, end-exclusive) and elevator outage scenarios. Empty intervals mean unrestricted availability; overnight schedules must be split.
+- Preferences and schedules persist with sessions and are included in exports. Reset clears outages/schedules while retaining user preferences.
+- A preference adds 120 seconds-equivalent per stair segment; this is an explicit demo policy, not measured travel time or accessibility certification.
+- Validation covers boundaries, outages, unreachable levels, restart persistence and reopening; all four algorithms must agree.
+
+## 2026-11-30 — Phase 1: English baseline and pilot preparation (`ea54a1d`)
 
 - Converted the legacy annotation UI, validation messages, guide, reference labels and startup notes to English.
 - Renamed legacy documents and launchers to English names. Historical originals remain in commit `d6d43c4`.

@@ -29,7 +29,7 @@ function setBackendStatus(kind,message){
 }
 function setBusy(value){
   busy=value;
-  for(const element of document.querySelectorAll('#journey-form button,#journey-form select,#algorithm,[data-weather],#close-segment,#off-route-delay,#reset-conditions,#export-session'))element.disabled=value||!record;
+  for(const element of document.querySelectorAll('#journey-form button,#journey-form select,#algorithm,[data-weather],#close-segment,#off-route-delay,#reset-conditions,#export-session,#route-preference,#route-time,#elevator-hours,#elevator-outage'))element.disabled=value||!record;
   $('reconnect-backend').disabled=value;
   if(value)setBackendStatus('busy','Python is computing…');
   else if(record){if(!$('backend-status').classList.contains('offline'))setBackendStatus('online','Python backend connected');renderUpdate();}
@@ -43,6 +43,9 @@ function applySnapshot(response){
   graph.version=snapshot.graphVersion;origin=snapshot.origin;destination=snapshot.destination;
   conditions=new Map(snapshot.conditions.map(c=>[c.id,{closed:c.closed,delayS:c.delayS}]));
   penalty=snapshot.outdoorPenalty;weather=snapshot.weather;records=snapshot.history;historyTotal=snapshot.historyTotal;
+  const preferences=snapshot.preferences||{avoidStairs:false,preferElevators:false,atMinute:720};
+  $('route-preference').value=preferences.avoidStairs?'avoid':preferences.preferElevators?'prefer':'standard';
+  $('route-time').value=`${String(Math.floor(preferences.atMinute/60)).padStart(2,'0')}:${String(preferences.atMinute%60).padStart(2,'0')}`;
   record=snapshot.record;for(const result of Object.values(record.results))if(result.cost===null)result.cost=Infinity;
   transport={httpMs:response.httpMs,serverMs:response.serverMs};walkIndex=null;
   try{localStorage.setItem(SESSION_KEY,sessionId);}catch{}
@@ -221,8 +224,9 @@ function renderMap(){
   const showReference=reference&&view.mode==='campus';$('reference-image').setAttribute('visibility',showReference?'visible':'hidden');$('schematic').setAttribute('visibility',showReference?'hidden':'visible');
   document.querySelectorAll('.building-shape').forEach(p=>p.classList.toggle('selected',p.dataset.building===graph.nodes.get(destination).building));
   document.querySelectorAll('.building-name').forEach(label=>{label.style.fontSize=`${12/scale}px`;});
+  const unavailable=new Set(record.costSnapshot.filter(item=>item.cost===null).map(item=>item.id));
   const network=$('network-layer');network.replaceChildren();
-  for(const e of edges.filter(e=>edgeInView(levels,e,view))){const closed=conditions.get(e.id).closed;network.append(el('polyline',{points:polyline(e),class:'map-path',stroke:closed?'#da7770':'#cedae4','stroke-width':closed?3/scale:1.6/scale,'stroke-dasharray':closed?`${4/scale} ${4/scale}`:null,opacity:closed?1:.5,'pointer-events':'none'}));if(closed){const p=edgePoints(e)[Math.floor(edgePoints(e).length/2)],q=edgePoints(e)[0];const x=(p.x+q.x)/2,y=(p.y+q.y)/2;network.append(el('circle',{cx:x,cy:y,r:9/scale,fill:'#fff',stroke:'#dc746d','stroke-width':1.5/scale}));network.append(el('path',{d:`M${x-3/scale} ${y-3/scale}L${x+3/scale} ${y+3/scale}M${x+3/scale} ${y-3/scale}L${x-3/scale} ${y+3/scale}`,stroke:'#dc746d','stroke-width':1.5/scale}));}}
+  for(const e of edges.filter(e=>edgeInView(levels,e,view))){const closed=unavailable.has(e.id);network.append(el('polyline',{points:polyline(e),class:'map-path',stroke:closed?'#da7770':'#cedae4','stroke-width':closed?3/scale:1.6/scale,'stroke-dasharray':closed?`${4/scale} ${4/scale}`:null,opacity:closed?1:.5,'pointer-events':'none'}));if(closed){const p=edgePoints(e)[Math.floor(edgePoints(e).length/2)],q=edgePoints(e)[0];const x=(p.x+q.x)/2,y=(p.y+q.y)/2;network.append(el('circle',{cx:x,cy:y,r:9/scale,fill:'#fff',stroke:'#dc746d','stroke-width':1.5/scale}));network.append(el('path',{d:`M${x-3/scale} ${y-3/scale}L${x+3/scale} ${y+3/scale}M${x+3/scale} ${y-3/scale}L${x-3/scale} ${y+3/scale}`,stroke:'#dc746d','stroke-width':1.5/scale}));}}
   const old=$('previous-route-layer');old.replaceChildren();const previousDiffers=previousRoute&&JSON.stringify(previousRoute.edges)!==JSON.stringify(r.edges);$('old-route-legend').hidden=!previousDiffers;
   if(previousDiffers)for(const id of previousRoute.edges){const e=graph.edges.get(id);if(edgeInView(levels,e,view))old.append(el('polyline',{points:polyline(e),class:'map-path',fill:'none',stroke:'#a2b2c6','stroke-width':4/scale,'stroke-dasharray':`${5/scale} ${5/scale}`,opacity:.8,'pointer-events':'none'}));}
   const layer=$('route-layer');layer.replaceChildren();
@@ -267,6 +271,10 @@ document.querySelectorAll('[data-weather]').forEach(button=>button.onclick=()=>{
 $('close-segment').onclick=()=>{const ids=route().edges;if(!ids.length)return;const id=ids[Math.floor(ids.length/2)];updateConditions(`Closed ${graph.edges.get(id).label}`,{edgeUpdates:[{edgeId:id,closed:true}]});};
 $('off-route-delay').onclick=()=>{const used=new Set(route().edges),edge=edges.find(e=>!used.has(e.id)&&!conditions.get(e.id).closed);if(!edge){toast('No open off-route edge is available.');return;}updateConditions(`Added 60 s off-route delay: ${edge.label}`,{edgeUpdates:[{edgeId:edge.id,delayS:conditions.get(edge.id).delayS+60}]});};
 $('reset-conditions').onclick=()=>updateConditions('Reset closures, delays and outdoor penalty',{reset:true});
+function selectedPreferences(){const [hour,minute]=$('route-time').value.split(':').map(Number);return {avoidStairs:$('route-preference').value==='avoid',preferElevators:$('route-preference').value==='prefer',atMinute:hour*60+minute};}
+for(const id of ['route-preference','route-time'])$(id).onchange=()=>{if(!$('route-time').value){toast('Choose a simulated local time.',true);return;}updateConditions('Updated routing preferences and simulated time',{preferences:selectedPreferences()});};
+$('elevator-hours').onclick=()=>updateConditions('Set simulated elevator service hours to 08:00–20:00',{edgeUpdates:edges.filter(e=>e.connectionType==='elevator').map(e=>({edgeId:e.id,openingHours:[[480,1200]]}))});
+$('elevator-outage').onclick=()=>updateConditions('Simulated outage of all modeled elevators',{edgeUpdates:edges.filter(e=>e.connectionType==='elevator').map(e=>({edgeId:e.id,closed:true}))});
 function download(data,filename){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('export-session').onclick=async()=>{if(!sessionId)return;try{const response=await api.exportSession(sessionId);download(response.data,`campusway-python-session-${Date.now()}.json`);}catch(error){toast(error.message,true);}};
 function openAbout(){$('dataset-counts').textContent=`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} nodes · ${edges.length} undirected edges`;$('about-dialog').showModal();}
