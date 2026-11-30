@@ -51,9 +51,9 @@ class Entry:
 
 
 class RoutingService:
-    def __init__(self, dataset, store: Store):
+    def __init__(self, dataset, store: Store, *, dataset_sha=None):
         self.dataset, self.store = dataset, store
-        self.dataset_sha = dataset_hash()
+        self.dataset_sha = dataset_sha or dataset_hash()
         self.entries, self.lock, self.request_locks = {}, threading.RLock(), {}
         self.engine = {'language': 'Python', 'framework': 'FastAPI', 'pythonVersion': platform.python_version(),
                        'pid': os.getpid(), 'instanceId': str(uuid4())}

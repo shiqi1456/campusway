@@ -3,7 +3,7 @@ from copy import deepcopy
 
 
 def validate_hierarchy(dataset):
-    if dataset.get('schemaVersion') not in (2, 3):
+    if dataset.get('schemaVersion') not in (2, 3, 4):
         raise ValueError('Unsupported campus dataset schema version.')
     campus = dataset['campus']['id']
     buildings = {item['id']: item for item in dataset['buildings']}
@@ -15,7 +15,7 @@ def validate_hierarchy(dataset):
     for building in buildings.values():
         if building['campusId'] != campus:
             raise ValueError('Building belongs to an unknown campus.')
-    if dataset['schemaVersion']==3:
+    if dataset['schemaVersion']>=3:
         areas = {area['id'] for area in dataset['areas']}
         if len(areas)!=len(dataset['areas']) or any(b.get('areaId') not in areas for b in buildings.values()):
             raise ValueError('Duplicate area or unknown area for building.')
@@ -60,7 +60,7 @@ def hierarchy_payload(dataset):
             'outdoorNodes': [deepcopy(n) for n in dataset['nodes'] if n['building'] is None],
             'counts': {'buildings': len(buildings), 'floors': len(dataset['floors']),
                        'nodes': len(dataset['nodes']), 'edges': len(dataset['edges'])},
-            'note': 'Some level labels have public references. Geometry, passage availability and weights are estimates.'}
+            'note': 'Selected levels have public references. Availability is unverified and travel times are estimated.'}
 
 
 def route_levels(dataset, node_ids):

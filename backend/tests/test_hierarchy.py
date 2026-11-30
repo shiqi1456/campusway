@@ -15,7 +15,7 @@ class HierarchyTests(unittest.TestCase):
     def test_ownership_and_all_building_levels_reachable_through_api(self):
         data = load_dataset()
         hierarchy = hierarchy_payload(data)
-        self.assertEqual(hierarchy['counts'], {'buildings': 57, 'floors': 133, 'nodes': 549, 'edges': 641})
+        self.assertEqual(hierarchy['counts'], {'buildings': 59, 'floors': 159, 'nodes': 1811, 'edges': 2121})
         self.assertEqual(len(hierarchy['areas']), 13)
         self.assertTrue({'nsc','baldy','bonner','bell','furnas','jarvis'} <= {b['id'] for b in hierarchy['buildings']})
         with tempfile.TemporaryDirectory() as temporary, TestClient(create_app(Path(temporary)/'test.sqlite3')) as client:

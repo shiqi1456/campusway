@@ -27,5 +27,6 @@ export function edgeDescription(index,edge,fromId,toId){
   const from=index.nodes.get(fromId),to=index.nodes.get(toId);
   if(['stairs','elevator'].includes(edge.connectionType))
     return `${edge.connectionType==='stairs'?'Stairs':'Elevator'} · ${index.floors.get(from.floorId).label} → ${index.floors.get(to.floorId).label} · modeled`;
-  return `${edge.outdoorM?'Outdoor':'Indoor hypothesis'}${from.floorId===to.floorId&&from.floorId?' · '+index.floors.get(from.floorId).label:''} · ${Math.round(edge.lengthM)} m modeled`;
+  if(edge.geometryBasis==='osm')return `${edge.pathType==='crossing'?'Mapped crossing':'Mapped walk'} · ${Math.round(edge.lengthM)} m · estimated time`;
+  return `${edge.outdoorM?'Estimated outdoor link':'Estimated indoor link'}${from.floorId===to.floorId&&from.floorId?' · '+index.floors.get(from.floorId).label:''} · ${Math.round(edge.lengthM)} m modeled`;
 }

@@ -12,7 +12,8 @@ from .config import ROOT
 
 
 def run():
-    with TemporaryDirectory() as folder, TestClient(create_app(Path(folder)/'scenario.sqlite3')) as client:
+    dataset = ROOT/'data/datasets/north-campus-estimated-v3.json'
+    with TemporaryDirectory() as folder, TestClient(create_app(Path(folder)/'scenario.sqlite3', dataset_path=dataset)) as client:
         def post(path, fields):
             response = client.post(path, json={'requestId': str(uuid4()), **fields})
             response.raise_for_status()

@@ -2,6 +2,13 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## North Campus mapped walking network
+
+- Added a reproducible OpenStreetMap snapshot and v4 routing data with mapped pedestrian paths, crossings and shared entrance nodes.
+- Extended the model from 641 to 2,121 routing edges and from 133 to 159 level or approach records. Added public indoor destinations with source metadata.
+- Three versioned closure cases confirm valid detours and minimum-cost agreement across all four methods.
+- Outdoor connection gaps and indoor geometry remain estimates. The v0.1.0 release stays on its original commit.
+
 ## North Campus v3 expansion
 
 - Expanded coverage to 13 areas, 57 building or arrival destinations, 133 level or approach records, 549 nodes and 641 edges.

@@ -31,3 +31,5 @@
   .conditions-panel{grid-row:9}
   .research-view{grid-row:2}
 }
+
+.map-source-link{display:inline-flex;align-items:center;border:1px solid #dce5ed;border-radius:8px;padding:8px 10px;color:#284b65;font-size:12px;text-decoration:none;background:#fff}.map-legend .estimate-key{background:#ab681d}

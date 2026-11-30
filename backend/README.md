@@ -37,7 +37,7 @@ Use one API worker for this local milestone. Synthetic experiments use their own
 - `trials.py` / `jobs.py`: deterministic synthetic workload and a separate-process job runner.
 - `app/api.mjs`: browser HTTP transport only. `app/app.mjs` handles display and interaction.
 
-The active dataset is `data/datasets/north-campus-estimated-v3.json`. It adds navigation areas and source metadata for selected labels. Geometry, passage availability and weights remain estimates. Run `python scripts/build_north_campus_dataset.py --check` to verify reproducibility. Prior v1 and v2 files remain versioned.
+The active dataset is `data/datasets/north-campus-mapped-v4.json`. Check reproducibility with `python scripts/build_mapped_campus.py --check`. Earlier datasets remain versioned. Use `python -m backend.walking_cases` to check the mapped closure baseline.
 
 ## HTTP contract
 

@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .config import ROOT, load_dataset
+from .config import DATASET_PATH, ROOT, dataset_hash, load_dataset
 from .jobs import ExperimentJobs
 from .hierarchy import hierarchy_payload
 from .models import RouteRequest, TrialRequest, UpdateRequest
@@ -21,10 +21,10 @@ from .service import RoutingService, ServiceError
 from .storage import Store
 
 
-def create_app(database_path: Path | None = None):
+def create_app(database_path: Path | None = None, *, dataset_path: Path = DATASET_PATH):
     database_path = Path(database_path or os.environ.get('CAMPUSWAY_DB', ROOT / 'data/runtime/campusway.sqlite3'))
     store = Store(database_path)
-    service = RoutingService(load_dataset(), store)
+    service = RoutingService(load_dataset(dataset_path), store, dataset_sha=dataset_hash(dataset_path))
     logger = logging.getLogger('campusway.calculations')
     logger.setLevel(logging.INFO)
     if database_path == ROOT / 'data/runtime/campusway.sqlite3' and not logger.handlers:
@@ -78,7 +78,7 @@ def create_app(database_path: Path | None = None):
     @application.get('/api/graph')
     def graph():
         return {'dataset': service.dataset, 'datasetSha256': service.dataset_sha, 'engine': service.engine,
-                'note': 'Estimated and unverified graph. Queries and updates run in Python.'}
+                'note': service.dataset['provenance']['note']}
 
     @application.post('/api/routes')
     def route(request: RouteRequest):

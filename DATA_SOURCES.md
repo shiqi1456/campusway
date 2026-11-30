@@ -2,7 +2,7 @@
 
 CampusWay uses two separate kinds of data:
 
-- **Routing demonstration:** `data/datasets/north-campus-estimated-v3.json` contains 13 areas, 57 modeled buildings/arrivals, 133 level or approach records, 549 nodes, and 641 edges. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for sources and estimation rules.
+- **Active routing graph:** North Campus v4 uses [OpenStreetMap pedestrian data](data/osm/README.md), published UB references and explicitly estimated links. See [Mapped walking network](docs/MAPPED_WALKING_NETWORK.md) for source comparison and reproducibility.
 - **Map references:** selected publicly accessible campus/library/event/wayfinding drawings provide visual context. Some are historical or partial. They are not a complete current architectural floor-plan set and have not been field-verified.
 
 Source URLs, retrieval metadata and hashes are recorded in `data/raw/ub_north_capen/sources.json`. `editor/maps.json` and `data/derived/ub_north_capen/indoor_index.json` identify the selected sheets and source pages used in the app. Source attribution remains with the original publishers; inclusion here does not imply UB endorsement.

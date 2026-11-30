@@ -2,6 +2,8 @@
 
 ## Current direction
 
+The active model now uses OSM pedestrian geometry for the connected outdoor network. The [mapped network milestone](docs/MAPPED_WALKING_NETWORK.md) records the data and three closure experiments. Next, prioritize gaps at crossings and entrances, and improve floor connections where available public plans support them.
+
 The North Campus v3 milestone uses public references and explicit estimates. The earlier field-first plan remains below for traceability. See [coverage](docs/NORTH_CAMPUS_MODEL.md) and [Capen closure results](docs/CAPEN_CLOSURE_CASE.md). Next, replace schematic outdoor distances with source-backed pedestrian geometry and expand the evaluation across campus areas, while retaining the same floor and node schema.
 
 ## 1. Build a verified indoor pilot

@@ -10,10 +10,10 @@ A campus navigation research prototype with a **Python/FastAPI backend** for dyn
 - Shows when the hybrid reuses a valid route, repairs its search state or recomputes from scratch.
 - Stores sessions and events in SQLite, supports export/replay, and runs synthetic experiments in a separate Python process.
 - Includes public map references for seven buildings near Capen Hall at the University at Buffalo.
-- Covers 57 modeled buildings and arrivals in 13 navigation areas, with explicit building, level and place ownership plus stairs and elevator transitions.
+- Covers 59 buildings and arrivals in 13 areas, with mapped pedestrian paths, crossing points, building floors and explicit stairs and elevator transitions.
 - Switches between a campus overview and a single modeled level; browse the place tree or select an entrance, landing, corridor junction or study point.
 
-**Research prototype:** the active v3 model contains 133 level or approach records, 549 nodes and 641 edges. Building names and selected floor labels use public sources. Passage geometry, availability and travel weights are estimated and unverified.
+**Research prototype:** the active v4 model contains 159 level or approach records, 1,811 nodes and 2,121 edges. Outdoor geometry uses OpenStreetMap with explicit estimated approach gaps. Indoor layouts, current access and travel times remain unverified. See [Mapped walking network](docs/MAPPED_WALKING_NETWORK.md) for attribution and closure results.
 
 Browse by area in the app. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for source data and [Capen closure case](docs/CAPEN_CLOSURE_CASE.md) for a reproducible cross-building, cross-level example.
 

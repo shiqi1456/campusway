@@ -9,7 +9,7 @@ let sessionId=null,revision=0,engine=null,busy=false,historyTotal=0,transport={h
 const SESSION_KEY='campusway:python-session:v1';
 const routeSummary=result=>result.summary;
 let origin='cp-lobby',destination='l-lobby',previousRoute=null,walkIndex=null,records=[],trial=null;
-let camera={x:0,y:0,s:1},drag=null,dragMoved=false,reference=false,mapCatalog=[],toastTimer;
+let camera={x:0,y:0,s:1},drag=null,dragMoved=false,mapCatalog=[],toastTimer;
 let levels=null,view={mode:'campus',buildingId:'capen',floorId:'capen:G'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function el(tag,attributes={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attributes))if(v!==null)e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
@@ -122,7 +122,6 @@ function syncLevelControls(){
   $('view-floor').replaceChildren(...buildingFloors(view.buildingId).map(f=>new Option(floorTitle(f),f.id)));
   $('view-floor').value=view.floorId;$('view-floor').disabled=!inFloor;
   for(const [id,active] of [['campus-view',!inFloor],['building-view',inFloor]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}
-  $('map-style').disabled=inFloor;
   $('level-context').textContent=inFloor?`${levels.buildings.get(view.buildingId).name} › ${levels.floors.get(view.floorId).label} · modeled nodes, not a floor plan`:`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} routing nodes`;
   $('map-hint').textContent=inFloor?'Modeled floor · select a place · S: stairs / E: elevator':'Campus network · upper-level segments appear in Building levels';
 }
@@ -178,9 +177,9 @@ function renderRoute(){
   $('preview-route').onclick=()=>{walkIndex=walkIndex===null?0:walkIndex>=r.nodes.length-1?null:walkIndex+1;const n=graph.nodes.get(r.nodes[walkIndex]);if(n?.building&&(view.mode==='floor'||levels.floors.get(n.floorId).level>0))setFloorView(n.building,n.floorId);renderRoute();renderMap();};
   $('step-count').textContent=`${r.edges.length} segments`;
   const directions=$('directions');directions.replaceChildren();
-  function step(label,detail,index){const li=document.createElement('li');li.className='direction-item'+(walkIndex===index?' current':'');const main=document.createElement('span');main.textContent=label;const sub=document.createElement('small');sub.textContent=detail;li.append(main,sub);directions.append(li);}
+  function step(label,detail,index,source){const li=document.createElement('li');li.className='direction-item'+(walkIndex===index?' current':'');const main=document.createElement('span');main.textContent=label;const sub=document.createElement('small');sub.textContent=detail;if(source){const link=document.createElement('a');link.href=source;link.target='_blank';link.rel='noopener';link.textContent='Source';sub.append(' · ',link);}li.append(main,sub);directions.append(li);}
   step(`Start at ${placeLabel(levels,graph.nodes.get(origin))}`,'Modeled place; not field-verified',0);
-  r.edges.forEach((id,i)=>{const e=graph.edges.get(id);step(e.label,edgeDescription(levels,e,r.nodes[i],r.nodes[i+1]),i+1);});
+  r.edges.forEach((id,i)=>{const e=graph.edges.get(id);step(e.label,edgeDescription(levels,e,r.nodes[i],r.nodes[i+1]),i+1,e.sourceUrl);});
   step(`Arrive at ${placeLabel(levels,graph.nodes.get(destination))}`,'End of simulated route',r.nodes.length);
 }
 function renderUpdate(){
@@ -215,32 +214,29 @@ function drawSchematic(){
   }
   const bounds=mapBounds(dataset,view);
   layer.append(el('rect',{...bounds,fill:'#edf2f5'}));
-  for(const points of ['650,238 1050,238 1160,215 1370,135 1920,135 2090,240 2120,630','650,666 1030,666 1100,616 1200,645 1300,685 2060,685']){
-    layer.append(el('polyline',{points,fill:'none',stroke:'#dbe3e9','stroke-width':40,'stroke-linejoin':'round'}));layer.append(el('polyline',{points,fill:'none',stroke:'#f9fbfc','stroke-width':28,'stroke-linejoin':'round'}));
-  }
-  layer.append(el('text',{x:1440,y:117,'font-size':15,'letter-spacing':3,fill:'#a6b4c1'},'MARY TALBERT WAY'));
-  layer.append(el('text',{x:1680,y:706,'font-size':15,'letter-spacing':3,fill:'#a6b4c1'},'MARY TALBERT WAY'));
-  layer.append(el('rect',{x:1155,y:490,width:155,height:110,rx:35,fill:'#dceae2'}));
-  layer.append(el('text',{x:1207,y:550,'font-size':14,'text-anchor':'middle',fill:'#8bab96'},'FOUNDERS'));
-  layer.append(el('text',{x:1207,y:571,'font-size':14,'text-anchor':'middle',fill:'#8bab96'},'PLAZA'));
-  // Context buildings are schematic silhouettes, not new floor-plan data.
-  for(const b of buildings){const shape=el('polygon',{points:b.points,class:'building-shape','data-building':b.id,role:'button',tabindex:0,'aria-label':`Set destination to ${b.name}`});layer.append(shape);layer.append(el('text',{x:b.x,y:b.y,'text-anchor':'middle',class:'building-name'},b.short));}
+  for(const b of buildings){const shape=el('polygon',{points:b.points,class:'building-shape','data-building':b.id,role:'button',tabindex:0,'aria-label':`Set destination to ${b.name}`});layer.append(shape);layer.append(el('text',{x:b.x,y:b.y,'text-anchor':'middle',class:'building-name','data-label-building':b.id},b.short));}
   const trees=[[900,350],[875,370],[920,335],[1630,275],[1660,270],[1690,275],[1708,280],[1555,520],[1575,531],[1600,525],[1730,530],[1760,534],[1800,530],[1270,630],[1250,646],[1287,642],[1760,740],[1795,755],[1810,735],[800,625],[830,620]];
   trees.forEach(([cx,cy],i)=>{layer.append(el('circle',{cx,cy,r:11+(i%3)*3,fill:i%2?'#c9ddcf':'#d3e3d7',opacity:.8}));});
+}
+function moveCamera() {
+  $('map-camera').setAttribute('transform', `translate(${camera.x},${camera.y}) scale(${camera.s})`);
 }
 function renderMap(){
   if(!record)return;const scale=camera.s,r=route();
   $('map-camera').setAttribute('transform',`translate(${camera.x},${camera.y}) scale(${scale})`);
-  const showReference=reference&&view.mode==='campus';$('reference-image').setAttribute('visibility',showReference?'visible':'hidden');$('schematic').setAttribute('visibility',showReference?'hidden':'visible');
   document.querySelectorAll('.building-shape').forEach(p=>p.classList.toggle('selected',p.dataset.building===graph.nodes.get(destination).building));
-  document.querySelectorAll('.building-name').forEach(label=>{label.style.fontSize=`${12/scale}px`;});
+  const endpointBuildings = [graph.nodes.get(origin).building, graph.nodes.get(destination).building];
+  document.querySelectorAll('.building-name').forEach(label=>{
+    label.style.fontSize = `${12/scale}px`;
+    label.style.display = scale < .25 && !endpointBuildings.includes(label.dataset.labelBuilding) ? 'none' : '';
+  });
   const unavailable=new Set(record.costSnapshot.filter(item=>item.cost===null).map(item=>item.id));
   const network=$('network-layer');network.replaceChildren();
-  for(const e of edges.filter(e=>edgeInView(levels,e,view))){const closed=unavailable.has(e.id);network.append(el('polyline',{points:polyline(e),class:'map-path',stroke:closed?'#da7770':'#cedae4','stroke-width':closed?3/scale:1.6/scale,'stroke-dasharray':closed?`${4/scale} ${4/scale}`:null,opacity:closed?1:.5,'pointer-events':'none'}));if(closed){const p=edgePoints(e)[Math.floor(edgePoints(e).length/2)],q=edgePoints(e)[0];const x=(p.x+q.x)/2,y=(p.y+q.y)/2;network.append(el('circle',{cx:x,cy:y,r:9/scale,fill:'#fff',stroke:'#dc746d','stroke-width':1.5/scale}));network.append(el('path',{d:`M${x-3/scale} ${y-3/scale}L${x+3/scale} ${y+3/scale}M${x+3/scale} ${y-3/scale}L${x-3/scale} ${y+3/scale}`,stroke:'#dc746d','stroke-width':1.5/scale}));}}
+  for(const e of edges.filter(e=>edgeInView(levels,e,view))){const closed=unavailable.has(e.id);network.append(el('polyline',{points:polyline(e),class:'map-path',stroke:closed?'#da7770':e.geometryBasis==='osm'?'#a6bfc6':'#cedae4','stroke-width':closed?3/scale:1.6/scale,'stroke-dasharray':closed?`${4/scale} ${4/scale}`:null,opacity:closed?1:e.geometryBasis==='osm'?.85:.42,'pointer-events':'none'}));if(closed){const p=edgePoints(e)[Math.floor(edgePoints(e).length/2)],q=edgePoints(e)[0];const x=(p.x+q.x)/2,y=(p.y+q.y)/2;network.append(el('circle',{cx:x,cy:y,r:9/scale,fill:'#fff',stroke:'#dc746d','stroke-width':1.5/scale}));network.append(el('path',{d:`M${x-3/scale} ${y-3/scale}L${x+3/scale} ${y+3/scale}M${x+3/scale} ${y-3/scale}L${x-3/scale} ${y+3/scale}`,stroke:'#dc746d','stroke-width':1.5/scale}));}}
   const old=$('previous-route-layer');old.replaceChildren();const previousDiffers=previousRoute&&JSON.stringify(previousRoute.edges)!==JSON.stringify(r.edges);$('old-route-legend').hidden=!previousDiffers;
   if(previousDiffers)for(const id of previousRoute.edges){const e=graph.edges.get(id);if(edgeInView(levels,e,view))old.append(el('polyline',{points:polyline(e),class:'map-path',fill:'none',stroke:'#a2b2c6','stroke-width':4/scale,'stroke-dasharray':`${5/scale} ${5/scale}`,opacity:.8,'pointer-events':'none'}));}
   const layer=$('route-layer');layer.replaceChildren();
-  for(const id of r.edges){const e=graph.edges.get(id);if(!edgeInView(levels,e,view))continue;const points=polyline(e);layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));layer.append(el('polyline',{points,class:'map-path',stroke:e.outdoorM?'#18a38e':'#1761eb','stroke-width':4.5/scale,'stroke-dasharray':e.outdoorM?`${7/scale} ${4/scale}`:null,'pointer-events':'none'}));}
+  for(const id of r.edges){const e=graph.edges.get(id);if(!edgeInView(levels,e,view))continue;const points=polyline(e);layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));layer.append(el('polyline',{points,class:'map-path',stroke:e.outdoorM?(e.geometryBasis==='osm'?'#18a38e':'#ab681d'):'#1761eb','stroke-width':4.5/scale,'stroke-dasharray':e.outdoorM?`${7/scale} ${4/scale}`:null,'pointer-events':'none'}));}
   const places=$('places-layer');places.replaceChildren();
   const shownPlaces=view.mode==='floor'?nodes.filter(n=>nodeInView(levels,n,view)):buildings.map(b=>[graph.nodes.get(destination),graph.nodes.get(origin)].find(n=>n.building===b.id)||destinations.find(n=>n.building===b.id));
   for(const place of shownPlaces){
@@ -257,11 +253,11 @@ function renderMap(){
   }
   const marker=$('walk-marker-layer');marker.replaceChildren();if(walkIndex!==null&&r.nodes[walkIndex]){const n=graph.nodes.get(r.nodes[walkIndex]);if(nodeInView(levels,n,view))marker.append(el('circle',{cx:n.x,cy:n.y,r:13/scale,fill:'#123e7c',stroke:'white','stroke-width':4/scale}));}
 }
-function fitMap(){if(!dataset)return;const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const b=reference&&view.mode==='campus'?{x:450,y:100,width:1750,height:820}:mapBounds(dataset,view);camera.s=Math.min((r.width-40)/b.width,(r.height-60)/b.height);camera.x=(r.width-b.width*camera.s)/2-b.x*camera.s;camera.y=(r.height-b.height*camera.s)/2-b.y*camera.s;renderMap();}
+function fitMap(){if(!dataset)return;const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const b=mapBounds(dataset,view);camera.s=Math.min((r.width-40)/b.width,(r.height-60)/b.height);camera.x=(r.width-b.width*camera.s)/2-b.x*camera.s;camera.y=(r.height-b.height*camera.s)/2-b.y*camera.s;renderMap();}
 function point(event){const r=svg.getBoundingClientRect();return {x:event.clientX-r.left,y:event.clientY-r.top};}
 function zoom(factor,at){const r=svg.getBoundingClientRect();at=at||{x:r.width/2,y:r.height/2};const next=Math.max(.035,Math.min(3.5,camera.s*factor)),ratio=next/camera.s;camera.x=at.x-(at.x-camera.x)*ratio;camera.y=at.y-(at.y-camera.y)*ratio;camera.s=next;renderMap();}
 svg.addEventListener('pointerdown',event=>{if(event.button!==0)return;drag={...point(event),cx:camera.x,cy:camera.y,target:event.target};dragMoved=false;svg.setPointerCapture(event.pointerId);});
-svg.addEventListener('pointermove',event=>{if(!drag)return;const p=point(event);if(!dragMoved&&Math.hypot(p.x-drag.x,p.y-drag.y)<4)return;dragMoved=true;svg.classList.add('dragging');camera.x=drag.cx+p.x-drag.x;camera.y=drag.cy+p.y-drag.y;renderMap();});
+svg.addEventListener('pointermove',event=>{if(!drag)return;const p=point(event);if(!dragMoved&&Math.hypot(p.x-drag.x,p.y-drag.y)<4)return;dragMoved=true;svg.classList.add('dragging');camera.x=drag.cx+p.x-drag.x;camera.y=drag.cy+p.y-drag.y;moveCamera();});
 svg.addEventListener('pointerup',event=>{if(!drag)return;const clicked=drag.target;drag=null;svg.classList.remove('dragging');if(svg.hasPointerCapture(event.pointerId))svg.releasePointerCapture(event.pointerId);if(!dragMoved)setMapDestination(clicked);});
 svg.addEventListener('pointercancel',()=>{drag=null;dragMoved=false;svg.classList.remove('dragging');});
 function setMapDestination(target){if(busy||!record)return;const b=target.closest('[data-building]')?.dataset.building,id=target.closest('[data-destination]')?.dataset.destination||destinations.find(n=>n.building===b)?.id;if(!id)return;$('destination').value=id;findRoute('Destination selected on map');}
@@ -269,7 +265,6 @@ svg.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){
 svg.addEventListener('wheel',event=>{event.preventDefault();zoom(Math.exp(-event.deltaY*.0012),point(event));},{passive:false});
 new ResizeObserver(fitMap).observe($('map-wrap'));
 $('zoom-in').onclick=()=>zoom(1.25);$('zoom-out').onclick=()=>zoom(.8);$('fit-map').onclick=fitMap;
-$('map-style').onclick=()=>{reference=!reference;$('map-style').classList.toggle('active',reference);$('map-style').setAttribute('aria-pressed',String(reference));$('map-style').textContent=reference?'Campus schematic':'Capen reference map';fitMap();};
 $('nav-navigate').onclick=()=>activatePage('navigate');$('nav-research').onclick=()=>activatePage('research');
 $('journey-form').onsubmit=event=>{event.preventDefault();try{findRoute();}catch(error){toast(error.message,true);}};
 for(const id of ['origin','destination'])$(id).onchange=()=>findRoute('Start–destination selection changed');
@@ -294,7 +289,7 @@ function floorVersion(m){if(m.id.includes('2020'))return '2020 construction guid
 function showFloor(){const m=mapCatalog.find(m=>m.id===$('floor-map').value);if(!m)return;$('floor-image').src='../'+m.preview;$('floor-pdf').href='../'+m.pdf;$('floor-caption').textContent=`${floorVersion(m)} · ${m.source_pdf_page?`Source PDF page ${m.source_pdf_page} · `:''}${m.id==='obrian-4'?'Closure outline only; no detailed interior plan. ':''}Drawing conditions and connections have not been field-verified. Images are references, not navigable floor data.`;}
 function floorChoices(){const list=mapCatalog.filter(m=>m.building_ids.includes($('floor-building').value));$('floor-map').replaceChildren(...list.map(m=>new Option(`Floor ${m.floor} · ${floorVersion(m)}`,m.id)));$('floor-map').disabled=!list.length;$('floor-image').hidden=!list.length;$('floor-pdf').hidden=!list.length;if(!list.length){$('floor-image').removeAttribute('src');$('floor-pdf').removeAttribute('href');$('floor-caption').textContent='No archived reference sheets are available for this building. Modeled levels and outdoor arrivals remain available in Browse places.';return;}showFloor();}
 $('floor-building').onchange=floorChoices;$('floor-map').onchange=showFloor;
-$('floor-plans-button').onclick=async()=>{try{if(!mapCatalog.length){const response=await fetch('../editor/maps.json');if(!response.ok)throw new Error('Reference library could not be loaded.');mapCatalog=(await response.json()).maps;$('floor-building').replaceChildren(...buildings.map(b=>new Option(b.name,b.id)));}const b=graph.nodes.get(destination).building;$('floor-building').value=b;floorChoices();$('floor-dialog').showModal();}catch(error){toast(error.message,true);}};
+$('floor-plans-button').onclick=async()=>{try{if(!mapCatalog.length){const response=await fetch('../editor/maps.json');if(!response.ok)throw new Error('Reference library could not be loaded.');mapCatalog=(await response.json()).maps;$('floor-building').replaceChildren(...buildings.map(b=>new Option(b.name,b.id)));}const target=graph.nodes.get(destination);const b=view.mode==='floor'?view.buildingId:target.building;const floorId=view.mode==='floor'?view.floorId:target.floorId;$('floor-building').value=b;floorChoices();const sheet=levels.floors.get(floorId)?.referenceSheetIds?.[0];if(sheet){$('floor-map').value=sheet;showFloor();}$('floor-dialog').showModal();}catch(error){toast(error.message,true);}};
 $('run-trial').onclick=async()=>{
   const seed=Number($('trial-seed').value),size=Number($('trial-size').value);if(!Number.isInteger(seed)||seed<1||seed>2147483647){toast('Enter an integer seed between 1 and 2147483647.',true);return;}
   $('run-trial').disabled=true;$('export-trial').disabled=true;$('trial-result').textContent='Submitting an isolated Python backend experiment…';

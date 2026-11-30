@@ -36,9 +36,9 @@ class ApiTests(unittest.TestCase):
         first, _ = self.route()
         self.assertEqual(first['engine']['language'], 'Python')
         self.assertTrue(first['record']['agreement'])
-        self.assertEqual(first['record']['results']['hybrid']['cost'], 225)
+        self.assertAlmostEqual(first['record']['results']['hybrid']['cost'], 336.026)
         used = first['record']['results']['hybrid']['edges']
-        reused = self.update(first, edgeUpdates=[{'edgeId': 'cp-inner-east', 'delayS': 60}]).json()
+        reused = self.update(first, edgeUpdates=[{'edgeId': 'cp-inner-west', 'delayS': 60}]).json()
         self.assertEqual(reused['record']['results']['hybrid']['action'], 'reuse')
         repaired = self.update(reused, edgeUpdates=[{'edgeId': used[3], 'closed': True}]).json()
         self.assertEqual(repaired['record']['results']['hybrid']['action'], 'repair')

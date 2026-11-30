@@ -46,7 +46,7 @@ class UpdateRequest(InputModel):
     request_id: UUID = Field(alias='requestId')
     session_id: UUID = Field(alias='sessionId')
     expected_revision: int = Field(alias='expectedRevision', ge=0)
-    edge_updates: list[EdgeUpdate] = Field(default_factory=list, alias='edgeUpdates', max_length=256)
+    edge_updates: list[EdgeUpdate] = Field(default_factory=list, alias='edgeUpdates', max_length=1024)
     weather: Literal['clear', 'rain', 'snow'] | None = None
     outdoor_penalty: float | None = Field(default=None, alias='outdoorPenalty', ge=0, le=1000)
     reset: bool = False
