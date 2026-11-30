@@ -7,6 +7,15 @@ from backend.main import create_app
 
 
 class PreferenceTests(unittest.TestCase):
+    def test_first_query_enforces_preferences(self):
+        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(Path(directory)/'t.sqlite3')) as client:
+            for preferences in ({'avoidStairs':True},{'preferElevators':True}):
+                response=client.post('/api/routes',json={'requestId':str(uuid4()),'origin':'jarvis-lobby','destination':'jarvis-2-study','preferences':preferences})
+                self.assertEqual(response.status_code,200,response.text)
+                result=response.json()['record']['results']['hybrid']
+                self.assertEqual(result['summary']['stairsSegments'],0)
+                self.assertEqual(result['summary']['elevatorSegments'],2)
+
     def test_preferences_hours_outage_persistence_and_reset(self):
         with tempfile.TemporaryDirectory() as directory:
             database=Path(directory)/'test.sqlite3'

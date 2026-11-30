@@ -192,6 +192,7 @@ class RoutingService:
             else:
                 check_query(candidate.graph, request.origin, request.destination)
                 candidate.origin, candidate.destination = request.origin, request.destination
+                candidate.graph.update(self.costs(candidate))
                 candidate.experiment = RoutingExperiment(candidate.graph, candidate.origin, candidate.destination)
                 candidate.record = candidate.experiment.initialize()
             candidate.revision += 1
