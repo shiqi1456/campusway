@@ -1,0 +1,653 @@
+{
+  "datasetSha256": "c07a2a598fe704f6571f21b53252d359919c259db1b2480b9147cfb3f6f6dde1",
+  "origin": "knox-g-lecture-20",
+  "destination": "lockwood-services",
+  "preferences": {
+    "avoidStairs": true
+  },
+  "weather": "snow",
+  "passages": [
+    "knox-union-g-l1",
+    "union-lockwood-l3-l2"
+  ],
+  "stages": {
+    "normal": {
+      "dijkstra": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "fresh",
+        "expanded": 253,
+        "relaxations": 609
+      },
+      "astar": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "fresh",
+        "expanded": 197,
+        "relaxations": 474
+      },
+      "lpa": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "repair",
+        "expanded": 313,
+        "relaxations": 803
+      },
+      "hybrid": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "recompute",
+        "expanded": 1940,
+        "relaxations": 4348
+      }
+    },
+    "tunnelClosed": {
+      "dijkstra": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "fresh",
+        "expanded": 369,
+        "relaxations": 878
+      },
+      "astar": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "fresh",
+        "expanded": 324,
+        "relaxations": 767
+      },
+      "lpa": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "repair",
+        "expanded": 217,
+        "relaxations": 544
+      },
+      "hybrid": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "repair",
+        "expanded": 149,
+        "relaxations": 372
+      }
+    },
+    "bridgeClosed": {
+      "dijkstra": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "fresh",
+        "expanded": 412,
+        "relaxations": 975
+      },
+      "astar": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "fresh",
+        "expanded": 362,
+        "relaxations": 857
+      },
+      "lpa": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "repair",
+        "expanded": 44,
+        "relaxations": 109
+      },
+      "hybrid": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "repair",
+        "expanded": 44,
+        "relaxations": 109
+      }
+    },
+    "bothClosed": {
+      "dijkstra": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "fresh",
+        "expanded": 369,
+        "relaxations": 878
+      },
+      "astar": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "fresh",
+        "expanded": 324,
+        "relaxations": 767
+      },
+      "lpa": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "repair",
+        "expanded": 114,
+        "relaxations": 286
+      },
+      "hybrid": {
+        "cost": 457.055,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "entry-knox-osm-n9588578632",
+          "osm-w1092937981-1",
+          "osm-w1092937987-11",
+          "osm-w1092937976-2",
+          "osm-w1092937976-1",
+          "entry-obrian-osm-n6042828711",
+          "obrian-east",
+          "obrian-baldy",
+          "baldy-ground-west",
+          "entry-baldy-osm-n2409975688",
+          "osm-w1523800602-1",
+          "osm-w1523800601-1",
+          "lockwood-l2-outdoor-approach",
+          "lockwood-l2-main-entry-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          null,
+          "obrian:G",
+          "baldy:G",
+          null,
+          "lockwood:2"
+        ],
+        "outdoorM": 73.77,
+        "action": "repair",
+        "expanded": 114,
+        "relaxations": 286
+      }
+    },
+    "bothReopened": {
+      "dijkstra": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "fresh",
+        "expanded": 253,
+        "relaxations": 609
+      },
+      "astar": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "fresh",
+        "expanded": 197,
+        "relaxations": 474
+      },
+      "lpa": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "repair",
+        "expanded": 45,
+        "relaxations": 115
+      },
+      "hybrid": {
+        "cost": 362.319,
+        "edges": [
+          "knox-g-lecture-20-access",
+          "knox-east",
+          "knox-g-union-access",
+          "knox-union-g-l1",
+          "union-l1-knox-access",
+          "student_union-1-lift-access",
+          "student_union-1-2-lift",
+          "student_union-2-3-lift",
+          "union-l3-lockwood-access",
+          "union-lockwood-l3-l2",
+          "lockwood-l2-union-access",
+          "lockwood-l2-entry-junction-access",
+          "lockwood-services-access"
+        ],
+        "floors": [
+          "knox:G",
+          "student_union:1",
+          "student_union:2",
+          "student_union:3",
+          "lockwood:2"
+        ],
+        "outdoorM": 0,
+        "action": "repair",
+        "expanded": 45,
+        "relaxations": 115
+      }
+    }
+  }
+}

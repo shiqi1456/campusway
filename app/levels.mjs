@@ -17,6 +17,11 @@ export function edgeInView(index,edge,view){
   if(view.mode==='campus'&&edge.outdoorM>0&&[a,b].some(n=>n.building===null))return true;
   return nodeInView(index,a,view)&&nodeInView(index,b,view);
 }
+export function routeClosure(edgeIds,edgeIndex){
+  const passages=edgeIds.filter(id=>edgeIndex.get(id).connectionType==='building-passage');
+  if(passages.length)return {edges:passages,label:passages.length===1?'Close building passage':'Close building passages'};
+  return {edges:edgeIds.length?[edgeIds[Math.floor(edgeIds.length/2)]]:[],label:'Close a route segment'};
+}
 export function mapBounds(dataset,view){
   const selected=view.mode==='floor'?dataset.buildings.filter(b=>b.id===view.buildingId):dataset.buildings;
   const points=selected.flatMap(b=>b.points.split(' ').map(p=>p.split(',').map(Number)));
@@ -29,7 +34,10 @@ export function edgeDescription(index,edge,fromId,toId){
   const from=index.nodes.get(fromId),to=index.nodes.get(toId);
   if(edge.connectionType==='building-passage'){
     const label=node=>`${index.buildings.get(node.building).short} ${index.floors.get(node.floorId).label}`;
-    const evidence=edge.topologySource==='historical-reference-estimated-endpoint'?'historical reference, estimated endpoint':'estimated distance and time';
+    const evidence={
+      'historical-reference-estimated-endpoint':'historical reference, estimated endpoint',
+      'public-reference-inferred-floor':'estimated landing floor, distance and time',
+    }[edge.topologySource]??'estimated distance and time';
     return `Building passage · ${label(from)} → ${label(to)} · ${evidence}`;
   }
   if(edge.connectionType==='outdoor-steps')return `Mapped outdoor steps · ${Math.round(edge.lengthM)} m · estimated time`;

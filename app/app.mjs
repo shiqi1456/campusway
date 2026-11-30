@@ -1,5 +1,5 @@
 import {api} from './api.mjs';
-import {levelIndex,placeLabel,nodeInView,edgeInView,mapBounds,edgeDescription} from './levels.mjs';
+import {levelIndex,placeLabel,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',svg=$('campus-map');
 const METHODS={dijkstra:'Dijkstra',astar:'A*',lpa:'LPA*',hybrid:'Hybrid'};
 const ACTIONS={initialize:'Initialized',reuse:'Reused',repair:'Repaired',recompute:'Recomputed',fresh:'Fresh search'};
@@ -190,8 +190,7 @@ function renderUpdate(){
   if($('backend-status').classList.contains('offline')){$('update-banner').textContent='Backend unavailable. No local route was calculated. The faded route is the last confirmed result.';return;}
   const closeButton=$('close-segment');
   closeButton.disabled=busy||!Number.isFinite(route().cost)||!route().edges.length;
-  const passage=route().edges.find(id=>graph.edges.get(id).connectionType==='building-passage');
-  closeButton.querySelector('strong').textContent=passage?'Close building passage':'Close a route segment';
+  closeButton.querySelector('strong').textContent=routeClosure(route().edges,graph.edges).label;
   $('off-route-delay').disabled=busy||!Number.isFinite(route().cost);
 }
 function renderResearch(){
@@ -277,10 +276,10 @@ document.querySelectorAll('[data-weather]').forEach(button=>button.onclick=()=>{
   updateConditions(`Simulated ${button.dataset.weather} conditions`,{weather:button.dataset.weather});
 });
 $('close-segment').onclick=()=>{
-  const ids=route().edges;
+  const {edges:ids}=routeClosure(route().edges,graph.edges);
   if(!ids.length)return;
-  const id=ids.find(id=>graph.edges.get(id).connectionType==='building-passage')??ids[Math.floor(ids.length/2)];
-  updateConditions(`Closed ${graph.edges.get(id).label}`,{edgeUpdates:[{edgeId:id,closed:true}]});
+  const description=ids.length===1?`Closed ${graph.edges.get(ids[0]).label}`:`Closed ${ids.length} building passages together`;
+  updateConditions(description,{edgeUpdates:ids.map(edgeId=>({edgeId,closed:true}))});
 };
 $('off-route-delay').onclick=()=>{const used=new Set(route().edges),edge=edges.find(e=>!used.has(e.id)&&!conditions.get(e.id).closed);if(!edge){toast('No open off-route edge is available.');return;}updateConditions(`Added 60 s off-route delay: ${edge.label}`,{edgeUpdates:[{edgeId:edge.id,delayS:conditions.get(edge.id).delayS+60}]});};
 $('reset-conditions').onclick=()=>updateConditions('Reset closures, delays and outdoor penalty',{reset:true});

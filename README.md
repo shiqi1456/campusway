@@ -13,7 +13,7 @@ A campus navigation research prototype with a **Python/FastAPI backend** for dyn
 - Covers 59 buildings and arrivals in 13 areas, with mapped pedestrian paths, crossing points, building floors and explicit stairs and elevator transitions.
 - Switches between a campus overview and a single modeled level; browse the place tree or select an entrance, landing, corridor junction or study point.
 
-**Research prototype:** the active v5 model contains 159 level or approach records, 1,948 nodes and 2,290 edges. It adds floor-specific passages through Lockwood and roughly 1.7 km of mapped walking segments. Indoor geometry, approach gaps, current access and travel times remain unverified. See [Floor transfers and outdoor expansion](docs/FLOOR_TRANSFERS.md) for evidence and closure results.
+**Research prototype:** the active v6 model contains 159 level or approach records, 1,956 nodes and 2,299 edges. It adds the Knox Tunnel and the Student Union Level 3 bridge to Lockwood Level 2. Indoor geometry, approach gaps, current access and travel times remain unverified. See [Student Union passages](docs/UNION_PASSAGES.md) for source evidence and the simultaneous-closure experiment.
 
 Browse by area in the app. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for source data and [Capen closure case](docs/CAPEN_CLOSURE_CASE.md) for a reproducible cross-building, cross-level example.
 
@@ -80,6 +80,8 @@ node --test app/levels.test.mjs
 python scripts/build_hierarchical_dataset.py --check
 python scripts/build_floor_transfers.py --check
 python -m backend.floor_transfer_cases
+python scripts/build_union_passages.py --check
+python -m backend.union_passage_case
 python -m backend.benchmark --size 20 --updates 40 --seed 7
 python -m backend.replay data/experiments/python-backend-ui-session.json
 ```

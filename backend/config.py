@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET_PATH = ROOT / 'data/datasets/north-campus-transfers-v5.json'
+DATASET_PATH = ROOT / 'data/datasets/north-campus-union-v6.json'
 
 
 def load_dataset(path=DATASET_PATH):

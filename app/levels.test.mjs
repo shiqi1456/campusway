@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription} from './levels.mjs';
-const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-transfers-v5.json',import.meta.url)));
+import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
+const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-union-v6.json',import.meta.url)));
 const index=levelIndex(dataset),campus={mode:'campus'},floor={mode:'floor',buildingId:'jarvis',floorId:'jarvis:2'};
 test('campus and floor views show only their own topology',()=>{
   assert.equal(nodeInView(index,index.nodes.get('jarvis-2-study'),campus),false);
@@ -27,4 +27,14 @@ test('stairs instructions follow the traveled direction and map bounds include t
   assert.ok(bounds.y < -90);
   assert.ok(bounds.x < 510);
   assert.ok(mapBounds(dataset,floor).width < bounds.width);
+});
+test('the closure control groups both Union passages and labels their floors',()=>{
+  const edges=new Map(dataset.edges.map(edge=>[edge.id,edge]));
+  const tunnel=edges.get('knox-union-g-l1'),bridge=edges.get('union-lockwood-l3-l2');
+  const stairs='student_union-1-2-stairs';
+  assert.match(edgeDescription(index,tunnel,tunnel.a,tunnel.b),/Knox Ground → Student Union Level 1.*estimated landing floor/);
+  assert.match(edgeDescription(index,bridge,bridge.a,bridge.b),/Student Union Level 3 → Lockwood Level 2/);
+  assert.deepEqual(routeClosure([tunnel.id,stairs,bridge.id],edges),{edges:[tunnel.id,bridge.id],label:'Close building passages'});
+  assert.deepEqual(routeClosure([stairs],edges).edges,[stairs]);
+  assert.deepEqual(routeClosure([],edges).edges,[]);
 });

@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Student Union passages and simultaneous closures
+
+- Activated v6 with floor-specific portals for the Student Union–Lockwood bridge and Knox Tunnel. Added public landmarks in Knox Hall and Student Union and replaced the old Knox–Union shortcut.
+- Added a single update that can close multiple passages from the current route. Reopening both restored the original modeled cost in the four-method API case.
+- Recorded route costs, expanded nodes and repeated method timings. The Student Union tunnel landing floor remains inferred. See [the milestone report](docs/UNION_PASSAGES.md).
+
 ## Floor transfers and connected outdoor expansion
 
 - Activated v5 with 1,948 nodes and 2,290 edges. Added 153 OSM walking segments and split existing ways at shared nodes.
