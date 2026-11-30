@@ -37,7 +37,7 @@ Use one API worker for this local milestone. Synthetic experiments use their own
 - `trials.py` / `jobs.py`: deterministic synthetic workload and a separate-process job runner.
 - `app/api.mjs`: browser HTTP transport only. `app/app.mjs` handles display and interaction.
 
-The active dataset is `data/datasets/north-campus-union-v6.json`. Check reproducibility with `python scripts/build_union_passages.py --check`. Run `python -m backend.union_passage_case` for the simultaneous closure case. The v5 floor-transfer and v4 walking experiments remain reproducible with `python -m backend.floor_transfer_cases` and `python -m backend.walking_cases`.
+The active dataset is `data/datasets/north-campus-spine-v7.json`. Check reproducibility with `python scripts/build_spine_expansion.py --check`. Run `python -m backend.spine_case` for the Commons-to-Furnas closure and Bell elevator experiment. Earlier experiments remain reproducible with their original datasets.
 
 ## HTTP contract
 

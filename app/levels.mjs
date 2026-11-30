@@ -38,7 +38,7 @@ export function edgeDescription(index,edge,fromId,toId){
       'historical-reference-estimated-endpoint':'historical reference, estimated endpoint',
       'public-reference-inferred-floor':'estimated landing floor, distance and time',
     }[edge.topologySource]??'estimated distance and time';
-    return `Building passage · ${label(from)} → ${label(to)} · ${evidence}`;
+    return `Building passage · ${label(from)} → ${label(to)} · ${evidence}${edge.evidenceNote?' · '+edge.evidenceNote:''}`;
   }
   if(edge.connectionType==='outdoor-steps')return `Mapped outdoor steps · ${Math.round(edge.lengthM)} m · estimated time`;
   if(['stairs','elevator'].includes(edge.connectionType))

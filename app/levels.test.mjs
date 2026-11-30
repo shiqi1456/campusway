@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
-const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-union-v6.json',import.meta.url)));
+const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-spine-v7.json',import.meta.url)));
 const index=levelIndex(dataset),campus={mode:'campus'},floor={mode:'floor',buildingId:'jarvis',floorId:'jarvis:2'};
 test('campus and floor views show only their own topology',()=>{
   assert.equal(nodeInView(index,index.nodes.get('jarvis-2-study'),campus),false);
@@ -37,4 +37,12 @@ test('the closure control groups both Union passages and labels their floors',()
   assert.deepEqual(routeClosure([tunnel.id,stairs,bridge.id],edges),{edges:[tunnel.id,bridge.id],label:'Close building passages'});
   assert.deepEqual(routeClosure([stairs],edges).edges,[stairs]);
   assert.deepEqual(routeClosure([],edges).edges,[]);
+});
+test('Commons, Bell and Furnas expose their distinct floor labels and closure batch',()=>{
+  const edges=new Map(dataset.edges.map(edge=>[edge.id,edge]));
+  const ids=['union-commons-l2','union-bell-l2','bell-furnas-l3-l2'];
+  const commons=edges.get(ids[0]),furnas=edges.get(ids[2]);
+  assert.match(edgeDescription(index,commons,commons.b,commons.a),/UB Commons Level 2 → Student Union Level 2.*availability is unverified/);
+  assert.match(edgeDescription(index,furnas,furnas.a,furnas.b),/Bell Level 3 → Furnas Level 2/);
+  assert.deepEqual(routeClosure([...ids,'bell-2-3-lift'],edges).edges,ids);
 });

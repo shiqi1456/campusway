@@ -1,0 +1,631 @@
+{
+  "datasetSha256": "9f44248dce3b061fc8f91c718adab655d5f1d9e3297597ffee8278759b128833",
+  "origin": "ub-commons-1-place",
+  "destination": "furnas-2-study",
+  "weather": "snow",
+  "passages": [
+    "union-commons-l2",
+    "union-bell-l2",
+    "bell-furnas-l3-l2"
+  ],
+  "results": {
+    "normal": {
+      "dijkstra": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 90
+      },
+      "astar": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 82
+      },
+      "lpa": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 99
+      },
+      "hybrid": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 0
+      }
+    },
+    "passagesClosed": {
+      "dijkstra": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 221
+      },
+      "astar": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 197
+      },
+      "lpa": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 229
+      },
+      "hybrid": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 320
+      }
+    },
+    "passagesReopened": {
+      "dijkstra": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 90
+      },
+      "astar": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 82
+      },
+      "lpa": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 57
+      },
+      "hybrid": {
+        "cost": 303.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-lift-access",
+          "bell-2-3-lift",
+          "bell-3-lift-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 57
+      }
+    },
+    "liftOutage": {
+      "dijkstra": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 412
+      },
+      "astar": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 371
+      },
+      "lpa": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 256
+      },
+      "hybrid": {
+        "cost": 606.252,
+        "path": [
+          "ub-commons-1-place-access",
+          "ub-commons-1-lift-access",
+          "ub-commons-G-1-lift",
+          "ub-commons-G-lift-access",
+          "ub-commons-G-place-access",
+          "entry-ub-commons-osm-n6032650306",
+          "osm-w1532303780-1",
+          "osm-w1488864600-3",
+          "osm-w1488864600-4",
+          "osm-w1523800624-2",
+          "osm-w1523800624-1",
+          "osm-w1092931791-1",
+          "approach-furnas",
+          "entry-furnas-furnas-outdoor-access",
+          "furnas-G-lift-access",
+          "furnas-G-1-lift",
+          "furnas-1-2-lift",
+          "furnas-2-lift-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "ub-commons:G",
+          null,
+          "furnas:G",
+          "furnas:1",
+          "furnas:2"
+        ],
+        "outdoorM": 143.109,
+        "expanded": 256
+      }
+    },
+    "liftOutageStairsAllowed": {
+      "dijkstra": {
+        "cost": 289.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-stairs-access",
+          "bell-2-3-stairs",
+          "bell-3-stairs-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 89
+      },
+      "astar": {
+        "cost": 289.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-stairs-access",
+          "bell-2-3-stairs",
+          "bell-3-stairs-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 80
+      },
+      "lpa": {
+        "cost": 289.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-stairs-access",
+          "bell-2-3-stairs",
+          "bell-3-stairs-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 52
+      },
+      "hybrid": {
+        "cost": 289.521,
+        "path": [
+          "ub-commons-1-place-access",
+          "union-commons-l2-b-access",
+          "union-commons-l2",
+          "union-commons-l2-a-access",
+          "union-bell-l2-a-access",
+          "union-bell-l2",
+          "union-bell-l2-b-access",
+          "bell-2-stairs-access",
+          "bell-2-3-stairs",
+          "bell-3-stairs-access",
+          "bell-furnas-l3-l2-a-access",
+          "bell-furnas-l3-l2",
+          "bell-furnas-l3-l2-b-access",
+          "furnas-2-study-access"
+        ],
+        "levels": [
+          "ub-commons:2",
+          "student_union:2",
+          "bell:2",
+          "bell:3",
+          "furnas:2"
+        ],
+        "outdoorM": 0,
+        "expanded": 52
+      }
+    }
+  }
+}

@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Commons, Bell and Furnas passages
+
+- Activated v7 with the Commons bridge, Student Union–Bell walkway and Bell–Furnas bridge. Added Bell Level 3 and corrected the Commons upper-level label.
+- Replaced the two modeled ground-floor shortcuts through Bell and tested a three-passage closure, reopening and simulated elevator outage with all four methods.
+- Added evidence notes for the Commons bridge and Knox Tunnel. Some landing floors are inferred and availability remains unverified. See [the milestone report](docs/SPINE_EXPANSION.md).
+
 ## Student Union passages and simultaneous closures
 
 - Activated v6 with floor-specific portals for the Student Union–Lockwood bridge and Knox Tunnel. Added public landmarks in Knox Hall and Student Union and replaced the old Knox–Union shortcut.

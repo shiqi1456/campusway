@@ -12,19 +12,13 @@ UNION_LOWER = 'https://ubstudenttip.wordpress.com/2012/09/'
 BRIDGE_PHOTO = 'https://www.buffalo.edu/ubnow/ub-seen/photos/2023/11/Eye-spy-UB-139-answer.html'
 
 
-def build():
-    data = json.loads(BASE.read_text(encoding='utf-8'))
+def model_helpers(data):
     nodes = {n['id']: n for n in data['nodes']}
     buildings = {b['id']: b['short'] for b in data['buildings']}
-    maps = json.loads((ROOT/'editor/maps.json').read_text(encoding='utf-8'))['maps']
-    union_maps = {sheet['floor']: sheet['source_url'] for sheet in maps if sheet['id'].startswith('student-union-')}
-    removed_edges = {'knox-union', 'lockwood-l2-union-reference-access'}
-    data['edges'] = [e for e in data['edges'] if e['id'] not in removed_edges]
-    data['nodes'].remove(nodes.pop('lockwood-l2-union-reference'))
 
-    def add_place(identifier, anchor, offset, label, source, role):
+    def add_place(identifier, anchor, offset, label, source, role, *, floor=None):
         neighbor = nodes[anchor]
-        node = dict(id=identifier, building=neighbor['building'], floorId=neighbor['floorId'],
+        node = dict(id=identifier, building=neighbor['building'], floorId=floor or neighbor['floorId'],
                     label=f'{buildings[neighbor["building"]]} · {label}', spaceType=role,
                     kind='destination' if role == 'public-place' else 'junction',
                     x=round(neighbor['x']+offset[0], 5), y=round(neighbor['y']+offset[1], 5),
@@ -32,18 +26,31 @@ def build():
         nodes[identifier] = node
         data['nodes'].append(node)
 
-    def link(identifier, a, b, label, source, *, references=(), estimated_floor=False):
+    def link(identifier, a, b, label, source, *, references=(), estimated_floor=False, kind='corridor',
+             vertical_seconds=None):
         points = [[nodes[key]['x'], nodes[key]['y']] for key in (a, b)]
-        meters = max(1, geometric_length(points))
+        meters = 4 if vertical_seconds is not None else max(1, geometric_length(points))
         edge = dict(id=identifier, a=a, b=b, label=label, points=points, lengthM=meters, outdoorM=0,
-                    baseTimeS=round(meters/1.25, 3), direction='both', verification='unverified',
+                    baseTimeS=vertical_seconds if vertical_seconds is not None else round(meters/1.25, 3),
+                    direction='both', verification='unverified',
                     geometryBasis='estimate', accessibility='unverified', weightSource='estimate',
-                    sourceUrl=source, connectionType='corridor')
+                    sourceUrl=source, connectionType=kind)
         if references:
             edge.update(connectionType='building-passage', fromFloorId=nodes[a]['floorId'], toFloorId=nodes[b]['floorId'],
                         referenceUrls=list(references),
                         topologySource='public-reference-inferred-floor' if estimated_floor else 'public-floor-reference')
         data['edges'].append(edge)
+    return nodes, add_place, link
+
+
+def build():
+    data = json.loads(BASE.read_text(encoding='utf-8'))
+    maps = json.loads((ROOT/'editor/maps.json').read_text(encoding='utf-8'))['maps']
+    union_maps = {sheet['floor']: sheet['source_url'] for sheet in maps if sheet['id'].startswith('student-union-')}
+    removed_edges = {'knox-union', 'lockwood-l2-union-reference-access'}
+    data['edges'] = [e for e in data['edges'] if e['id'] not in removed_edges]
+    data['nodes'] = [n for n in data['nodes'] if n['id'] != 'lockwood-l2-union-reference']
+    _, add_place, link = model_helpers(data)
 
     knox, union1 = 'knox-g-union-portal', 'union-l1-knox-portal'
     add_place(knox, 'k-east', (12, -18), 'Knox Tunnel to Student Union', KNOX_MAP, 'transfer-portal')
