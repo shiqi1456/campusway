@@ -8,7 +8,8 @@ Entries are appended per milestone. Completed work, validation and external evid
 - Covered localized closures/congestion, reopening and distributed changes at configurable fractions.
 - Recorded correctness against fresh Dijkstra, operation counts, separate kernel/graph-update times and separate-replay peak traced Python allocations.
 - JSON/CSV reports preserve configuration, workload hashes, source revision and environment. Memory is not process RSS; timing excludes the oracle and HTTP/SQLite/UI.
-- Initial results are a reproducible synthetic baseline, not a general speedup claim.
+- Baseline: 64 method runs across 8x8/16x16 grids, seeds 7/19, fractions 0.05/0.30 and two repetitions; every checked query agreed with fresh Dijkstra. JSON and CSV are versioned in data/experiments/evaluation-baseline.*.
+- Results are a reproducible synthetic baseline, not a general speedup claim.
 
 ## 2026-11-30 — Phase 2: routing constraints (`2fad6a6`)
 
