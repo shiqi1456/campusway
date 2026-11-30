@@ -26,8 +26,6 @@ Thumbs.db
 !/data/derived/ub_north_capen/indoor_pages/
 !/data/derived/ub_north_capen/indoor_index.json
 !/data/derived/ub_north_capen/capen_centered_study_area_basemap.png
-/七栋楼室内参考图册.pdf
-/地图资料目录.html
 
 # Local verification output; keep fixtures and one product screenshot.
 /data/testing/*
@@ -36,3 +34,5 @@ Thumbs.db
 !/data/testing/campusway-navigation.jpg
 /data/experiments/python-grid-*.json
 /data/experiments/synthetic-grid-*.json
+/Indoor Reference Atlas.pdf
+/Map Reference Catalog.html

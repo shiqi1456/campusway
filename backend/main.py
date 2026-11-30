@@ -121,17 +121,17 @@ def create_app(database_path: Path | None = None):
     def home():
         return RedirectResponse('/app/')
 
-    @application.get('/地图资料目录.html', include_in_schema=False)
+    @application.get('/Map Reference Catalog.html', include_in_schema=False)
     def map_catalog():
-        return FileResponse(ROOT / '地图资料目录.html')
+        return FileResponse(ROOT / 'Map Reference Catalog.html')
 
-    @application.get('/地图资料说明.md', include_in_schema=False)
+    @application.get('/docs/history/MAP_COLLECTION_NOTES.md', include_in_schema=False)
     def map_notes():
-        return FileResponse(ROOT / '地图资料说明.md')
+        return FileResponse(ROOT / 'docs/history/MAP_COLLECTION_NOTES.md')
 
-    @application.get('/七栋楼室内参考图册.pdf', include_in_schema=False)
+    @application.get('/Indoor Reference Atlas.pdf', include_in_schema=False)
     def atlas():
-        return FileResponse(ROOT / '七栋楼室内参考图册.pdf')
+        return FileResponse(ROOT / 'Indoor Reference Atlas.pdf')
 
     for url, directory in [('/app', ROOT/'app'), ('/editor', ROOT/'editor'),
                            ('/data/raw', ROOT/'data/raw'), ('/data/derived', ROOT/'data/derived')]:

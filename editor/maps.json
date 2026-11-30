@@ -13,15 +13,15 @@
   "maps": [
     {
       "id": "complex-G-2020",
-      "label": "Capen / Talbert / Norton · G 层",
+      "label": "capen / talbert / norton · Floor G",
       "building_ids": [
         "capen",
         "talbert",
         "norton"
       ],
       "floor": "G",
-      "vintage": "2020 年施工期",
-      "kind": "历史共用楼层导览；含旧施工区域",
+      "vintage": "2020 construction guide",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
       "source_url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
       "source_pdf_page": 1,
@@ -37,15 +37,15 @@
     },
     {
       "id": "complex-1-2020",
-      "label": "Capen / Talbert / Norton · 1 层",
+      "label": "capen / talbert / norton · Floor 1",
       "building_ids": [
         "capen",
         "talbert",
         "norton"
       ],
       "floor": "1",
-      "vintage": "2020 年施工期",
-      "kind": "历史共用楼层导览；含旧施工区域",
+      "vintage": "2020 construction guide",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
       "source_url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
       "source_pdf_page": 2,
@@ -61,15 +61,15 @@
     },
     {
       "id": "complex-2-2020",
-      "label": "Capen / Talbert / Norton · 2 层",
+      "label": "capen / talbert / norton · Floor 2",
       "building_ids": [
         "capen",
         "talbert",
         "norton"
       ],
       "floor": "2",
-      "vintage": "2020 年施工期",
-      "kind": "历史共用楼层导览；含旧施工区域",
+      "vintage": "2020 construction guide",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
       "source_url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
       "source_pdf_page": 3,
@@ -85,13 +85,13 @@
     },
     {
       "id": "complex-3-2020",
-      "label": "Capen · 3 层",
+      "label": "capen · Floor 3",
       "building_ids": [
         "capen"
       ],
       "floor": "3",
-      "vintage": "2020 年施工期",
-      "kind": "历史共用楼层导览；含旧施工区域",
+      "vintage": "2020 construction guide",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
       "source_url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
       "source_pdf_page": 4,
@@ -107,13 +107,13 @@
     },
     {
       "id": "complex-4-2020",
-      "label": "Capen · 4 层",
+      "label": "capen · Floor 4",
       "building_ids": [
         "capen"
       ],
       "floor": "4",
-      "vintage": "2020 年施工期",
-      "kind": "历史共用楼层导览；含旧施工区域",
+      "vintage": "2020 construction guide",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
       "source_url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
       "source_pdf_page": 5,
@@ -129,13 +129,13 @@
     },
     {
       "id": "capen-ugl-1-1991",
-      "label": "Capen 旧 Undergraduate Library · 1 层",
+      "label": "capen · Floor 1",
       "building_ids": [
         "capen"
       ],
       "floor": "1",
-      "vintage": "图注 CBP 6.1991；载于 1993 年手册",
-      "kind": "历史图书馆平面扫描图；局部区域",
+      "vintage": "1991 drawing in a 1993 handbook",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "historical/capen_undergraduate_library_1991.pdf",
       "source_url": "https://files.eric.ed.gov/fulltext/ED359983.pdf",
       "source_pdf_page": 13,
@@ -151,13 +151,13 @@
     },
     {
       "id": "capen-ugl-G-1991",
-      "label": "Capen 旧 Undergraduate Library · G 层",
+      "label": "capen · Floor G",
       "building_ids": [
         "capen"
       ],
       "floor": "G",
-      "vintage": "图注 CBP 6.1991；载于 1993 年手册",
-      "kind": "历史图书馆平面扫描图；局部区域",
+      "vintage": "1991 drawing in a 1993 handbook",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "historical/capen_undergraduate_library_1991.pdf",
       "source_url": "https://files.eric.ed.gov/fulltext/ED359983.pdf",
       "source_pdf_page": 14,
@@ -173,13 +173,13 @@
     },
     {
       "id": "capen-2",
-      "label": "Capen / Silverman · 2 层",
+      "label": "capen · Floor 2",
       "building_ids": [
         "capen"
       ],
       "floor": "2",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/capen/silverman-2flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/silverman-2flr.pdf",
       "source_pdf_page": 1,
@@ -195,13 +195,13 @@
     },
     {
       "id": "capen-3",
-      "label": "Capen / Silverman · 3 层",
+      "label": "capen · Floor 3",
       "building_ids": [
         "capen"
       ],
       "floor": "3",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/capen/silverman-3flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/silverman-3flr.pdf",
       "source_pdf_page": 1,
@@ -217,13 +217,13 @@
     },
     {
       "id": "lockwood-B",
-      "label": "Lockwood · B 层",
+      "label": "lockwood · Floor B",
       "building_ids": [
         "lockwood"
       ],
       "floor": "B",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/lockwood/lockwood-B.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-B.pdf",
       "source_pdf_page": 1,
@@ -239,13 +239,13 @@
     },
     {
       "id": "lockwood-1",
-      "label": "Lockwood · 1 层",
+      "label": "lockwood · Floor 1",
       "building_ids": [
         "lockwood"
       ],
       "floor": "1",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/lockwood/lockwood-1flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-1flr.pdf",
       "source_pdf_page": 1,
@@ -261,13 +261,13 @@
     },
     {
       "id": "lockwood-2",
-      "label": "Lockwood · 2 层",
+      "label": "lockwood · Floor 2",
       "building_ids": [
         "lockwood"
       ],
       "floor": "2",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/lockwood/lockwood-2flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-2flr.pdf",
       "source_pdf_page": 1,
@@ -283,13 +283,13 @@
     },
     {
       "id": "lockwood-3",
-      "label": "Lockwood · 3 层",
+      "label": "lockwood · Floor 3",
       "building_ids": [
         "lockwood"
       ],
       "floor": "3",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/lockwood/lockwood-3flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-3flr.pdf",
       "source_pdf_page": 1,
@@ -305,13 +305,13 @@
     },
     {
       "id": "lockwood-4",
-      "label": "Lockwood · 4 层",
+      "label": "lockwood · Floor 4",
       "building_ids": [
         "lockwood"
       ],
       "floor": "4",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/lockwood/lockwood-4flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-4flr.pdf",
       "source_pdf_page": 1,
@@ -327,13 +327,13 @@
     },
     {
       "id": "lockwood-5",
-      "label": "Lockwood · 5 层",
+      "label": "lockwood · Floor 5",
       "building_ids": [
         "lockwood"
       ],
       "floor": "5",
       "vintage": "2025-01-02",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/lockwood/lockwood-5flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-5flr.pdf",
       "source_pdf_page": 1,
@@ -349,13 +349,13 @@
     },
     {
       "id": "obrian-2",
-      "label": "O'Brian / Law Library · 2 层",
+      "label": "obrian · Floor 2",
       "building_ids": [
         "obrian"
       ],
       "floor": "2",
       "vintage": "2025-08-26",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/obrian/law-2flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-2flr.pdf",
       "source_pdf_page": 1,
@@ -371,13 +371,13 @@
     },
     {
       "id": "obrian-3",
-      "label": "O'Brian / Law Library · 3 层",
+      "label": "obrian · Floor 3",
       "building_ids": [
         "obrian"
       ],
       "floor": "3",
       "vintage": "2025-08-26",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/obrian/law-3flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
       "source_pdf_page": 1,
@@ -393,13 +393,13 @@
     },
     {
       "id": "obrian-4",
-      "label": "O'Brian / Law Library · 4 层",
+      "label": "obrian · Floor 4",
       "building_ids": [
         "obrian"
       ],
       "floor": "4",
       "vintage": "2022-08-15",
-      "kind": "关闭提示图，仅外轮廓及楼梯电梯，无详细室内布局",
+      "kind": "Closure outline only; no detailed interior plan",
       "source_path": "buildings/obrian/law-4flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-4flr.pdf",
       "source_pdf_page": 1,
@@ -415,13 +415,13 @@
     },
     {
       "id": "obrian-5",
-      "label": "O'Brian / Law Library · 5 层",
+      "label": "obrian · Floor 5",
       "building_ids": [
         "obrian"
       ],
       "floor": "5",
       "vintage": "2026-09-03",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/obrian/law-5flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-5flr.pdf",
       "source_pdf_page": 1,
@@ -437,13 +437,13 @@
     },
     {
       "id": "obrian-6",
-      "label": "O'Brian / Law Library · 6 层",
+      "label": "obrian · Floor 6",
       "building_ids": [
         "obrian"
       ],
       "floor": "6",
       "vintage": "2026-09-03",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/obrian/law-6flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
       "source_pdf_page": 1,
@@ -459,13 +459,13 @@
     },
     {
       "id": "obrian-7",
-      "label": "O'Brian / Law Library · 7 层",
+      "label": "obrian · Floor 7",
       "building_ids": [
         "obrian"
       ],
       "floor": "7",
       "vintage": "2026-08-26",
-      "kind": "图书馆区域楼层导览平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/obrian/law-7flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-7flr.pdf",
       "source_pdf_page": 1,
@@ -481,13 +481,13 @@
     },
     {
       "id": "capen-special-4",
-      "label": "Capen / Special Collections · 4 层",
+      "label": "capen · Floor 4",
       "building_ids": [
         "capen"
       ],
       "floor": "4",
       "vintage": "2025-01-02",
-      "kind": "4 层 Special Collections 局部平面图",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/capen/specialcollections-4flr.pdf",
       "source_url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/specialcollections-4flr.pdf",
       "source_pdf_page": 1,
@@ -503,13 +503,13 @@
     },
     {
       "id": "knox-G-1-2012",
-      "label": "Knox · G / 1 层简化图",
+      "label": "knox · Floor G / 1",
       "building_ids": [
         "knox"
       ],
       "floor": "G / 1",
-      "vintage": "PDF 制作于 2012 年；修订日期不明",
-      "kind": "活动简化示意图，不是详细建筑平面图",
+      "vintage": "2012 PDF; revision date unknown",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "events/science_exploration_knox_nsc_maps.pdf",
       "source_url": "https://scienceexplorationday.us/wp-content/uploads/2025/06/SED_Maps_8_5x11.pdf",
       "source_pdf_page": 1,
@@ -530,13 +530,13 @@
     },
     {
       "id": "student-union-1",
-      "label": "Student Union · 1 层活动图",
+      "label": "student_union · Floor 1",
       "building_ids": [
         "student_union"
       ],
       "floor": "1",
-      "vintage": "2025 年活动图；1、2 层含夏季施工标注",
-      "kind": "活动楼层导览；部分区域未标注",
+      "vintage": "2025 event guide; historical summer construction notes",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/student_union/floor_1_event_map.png",
       "source_url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/column1/image_640284490.img.926.auto.png/1749586076077.png",
       "source_pdf_page": null,
@@ -552,13 +552,13 @@
     },
     {
       "id": "student-union-2",
-      "label": "Student Union · 2 层活动图",
+      "label": "student_union · Floor 2",
       "building_ids": [
         "student_union"
       ],
       "floor": "2",
-      "vintage": "2025 年活动图；1、2 层含夏季施工标注",
-      "kind": "活动楼层导览；部分区域未标注",
+      "vintage": "2025 event guide; historical summer construction notes",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/student_union/floor_2_event_map.png",
       "source_url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/col_break17495860429370/image_640284490_copy.img.926.auto.png/1749586093185.png",
       "source_pdf_page": null,
@@ -574,13 +574,13 @@
     },
     {
       "id": "student-union-3",
-      "label": "Student Union · 3 层活动图",
+      "label": "student_union · Floor 3",
       "building_ids": [
         "student_union"
       ],
       "floor": "3",
-      "vintage": "2025 年活动图；1、2 层含夏季施工标注",
-      "kind": "活动楼层导览；部分区域未标注",
+      "vintage": "2025 event guide; historical summer construction notes",
+      "kind": "Historical or partial public reference; current conditions unverified",
       "source_path": "buildings/student_union/floor_3_event_map.png",
       "source_url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/col_break17495860429371/image_640284490_copy_1475192890.img.926.auto.png/1749586110112.png",
       "source_pdf_page": null,

@@ -1,0 +1,24 @@
+# Change history
+
+Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
+
+## 2026-11-30 — Phase 1: English baseline and pilot preparation
+
+- Converted the legacy annotation UI, validation messages, guide, reference labels and startup notes to English.
+- Renamed legacy documents and launchers to English names. Historical originals remain in commit `d6d43c4`.
+- Consolidated historical plan/map notes into English summaries with links to their original revision.
+- Reference catalog/atlas utilities now assemble versioned selected assets with English descriptions; original raw-source extraction logic remains in initial history.
+- Added a pilot evidence template, a strict verified-only import gate and a field collection checklist.
+- Pending: physical route collection. No measured route or real-floor layout has been claimed.
+
+## 2026-11-30 — Multi-level model (`ca1d7e6`)
+
+- Added six buildings, 39 modeled levels, explicit stairs/elevator links and level itineraries.
+- Added campus/floor views, a building/place tree and missing-reference states.
+- Validation: 17 backend tests, two view tests, two launcher tests and four-event replay passed. Live browser results agreed across all four algorithms.
+- Dataset remains synthetic and unverified; native Mac validation remains pending.
+
+## Initial prototype (`d6d43c4`)
+
+- Python/FastAPI routing, SQLite sessions, export/replay and isolated experiments.
+- Windows/macOS startup entry points, seven-building synthetic graph and public reference assets.

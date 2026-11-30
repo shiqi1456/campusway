@@ -1,5 +1,3 @@
-# 标注数据备份
+# Annotation exports
 
-请把工作台导出的 JSON 保存到这里。浏览器自动保存的是草稿，不会自动写入本文件夹。
-
-所有新通道默认待核实。图纸年代、连接现状、长度和时间依据分别记录，不要混淆。
+Save exported JSON here. Drafts in browser localStorage are not written to this folder automatically. Connection evidence and weight evidence must be recorded separately.

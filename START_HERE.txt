@@ -1,5 +1,4 @@
-CampusWay - Local startup / 本地启动
-==================================
+CampusWay - Local startup
 
 WINDOWS
 Double-click: Start CampusWay.cmd
@@ -46,10 +45,3 @@ Local DB:  data/runtime/campusway.sqlite3
 Closing the browser does not stop the backend. Use the Stop launcher.
 Stopping preserves saved sessions and graph data.
 If another application occupies port 8765, the launcher reports the conflict.
-
-Windows 启动：双击 Start CampusWay.cmd；停止：Stop CampusWay.cmd。
-Mac 启动：双击 Start CampusWay.command；停止：Stop CampusWay.command。
-复制到 Mac 时请带上整个文件夹。首次需安装 Python（建议 3.12）并联网。
-若提示文件没有执行权限，按上面的 chmod 步骤设置一次，之后即可双击。
-这是本地运行的网页界面和 Python 后端，尚未制作 .app、DMG 或安装包。
-已在 Windows 实测；Mac 已提供兼容启动流程，尚未在真实 Mac 上验证。

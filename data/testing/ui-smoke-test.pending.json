@@ -9,7 +9,7 @@
       "x": 0.4086108505382683,
       "y": 0.7109659980887716,
       "type": "junction",
-      "label": "测试 A（待核实）",
+      "label": "Synthetic test fixture; not field-verified",
       "notes": ""
     },
     {
@@ -20,7 +20,7 @@
       "x": 0.32326154780803207,
       "y": 0.8079663777905203,
       "type": "junction",
-      "label": "测试 B（待核实）",
+      "label": "Synthetic test fixture; not field-verified",
       "notes": ""
     }
   ],
@@ -44,7 +44,7 @@
           "y": 0.8079663777905203
         }
       ],
-      "label": "通道 1",
+      "label": "Synthetic test fixture; not field-verified",
       "kind": "indoor",
       "direction": "both",
       "connectionVerification": "pending",
@@ -64,7 +64,7 @@
   "maps": [
     {
       "id": "complex-1-2020",
-      "label": "Capen / Talbert / Norton · 1 层",
+      "label": "Synthetic test fixture; not field-verified",
       "floor": "1",
       "source_path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
       "source_url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
@@ -72,7 +72,7 @@
       "crop_fractions": null,
       "additional_rotation_degrees": 0,
       "preview": "data/derived/ub_north_capen/indoor_pages/complex-1-2020.png",
-      "vintage": "2020 年施工期",
+      "vintage": "Synthetic test fixture; not field-verified",
       "source_sha256": "33ad4c98ee8bc1b214661ff0e2a7243f339a56f7ff99e099307194f082cb9313",
       "preview_sha256": "f30cbeed174717d19bb69ad383ce3b08498d0d468c4bbf662a374e3b0c160a84",
       "image_width": 1800,
