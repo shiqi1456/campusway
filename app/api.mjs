@@ -2,6 +2,17 @@
 export class ApiError extends Error {
   constructor(message,status=0){super(message);this.status=status;}
 }
+export function sessionNeedsReplacement(error){
+  return error.status===404||error.status===409;
+}
+export async function restoreSavedSession(id,loadSession){
+  if(!id)return {snapshot:null,replaced:false};
+  try{return {snapshot:await loadSession(id),replaced:false};}
+  catch(error){
+    if(!sessionNeedsReplacement(error))throw error;
+    return {snapshot:null,replaced:true};
+  }
+}
 async function request(path,{method='GET',body,timeout=15000}={}){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
   const started=performance.now();

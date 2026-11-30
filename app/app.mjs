@@ -1,14 +1,15 @@
-import {api} from './api.mjs';
+import {api,restoreSavedSession,sessionNeedsReplacement} from './api.mjs';
 import {levelIndex,placeLabel,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',svg=$('campus-map');
 const METHODS={dijkstra:'Dijkstra',astar:'A*',lpa:'LPA*',hybrid:'Hybrid'};
 const ACTIONS={initialize:'Initialized',reuse:'Reused',repair:'Repaired',recompute:'Recomputed',fresh:'Fresh search'};
 const formatMs=value=>value===0?'≈ 0':value.toFixed(3);
-let dataset=null,nodes=[],edges=[],buildings=[],destinations=[],graph=null,conditions=new Map(),penalty=0,weather='clear',algorithm='hybrid',record=null;
+let dataset=null,datasetHash=null,nodes=[],edges=[],buildings=[],destinations=[],graph=null,conditions=new Map(),penalty=0,weather='clear',algorithm='hybrid',record=null;
 let sessionId=null,revision=0,engine=null,busy=false,historyTotal=0,transport={httpMs:0,serverMs:0};
 const SESSION_KEY='campusway:python-session:v1';
 const routeSummary=result=>result.summary;
-let origin='cp-lobby',destination='lockwood-services',previousRoute=null,walkIndex=null,records=[],trial=null;
+const DEFAULT_ORIGIN='cp-lobby',DEFAULT_DESTINATION='lockwood-services';
+let origin=DEFAULT_ORIGIN,destination=DEFAULT_DESTINATION,previousRoute=null,walkIndex=null,records=[],trial=null;
 let camera={x:0,y:0,s:1},drag=null,dragMoved=false,mapCatalog=[],toastTimer;
 let levels=null,view={mode:'campus',buildingId:'capen',floorId:'capen:G'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +30,8 @@ function setBackendStatus(kind,message){
 }
 function setBusy(value){
   busy=value;
-  for(const element of document.querySelectorAll('#journey-form button,#journey-form select,#algorithm,[data-weather],#close-segment,#off-route-delay,#reset-conditions,#export-session,#route-preference,#route-time,#elevator-hours,#elevator-outage'))element.disabled=value||!record;
+  const offline=$('backend-status').classList.contains('offline');
+  for(const element of document.querySelectorAll('#journey-form button,#journey-form select,#algorithm,[data-weather],#close-segment,#off-route-delay,#reset-conditions,#export-session,#route-preference,#route-time,#elevator-hours,#elevator-outage'))element.disabled=value||!record||offline;
   $('reconnect-backend').disabled=value;
   if(value)setBackendStatus('busy','Python is computing…');
   else if(record){if(!$('backend-status').classList.contains('offline'))setBackendStatus('online','Python backend connected');renderUpdate();}
@@ -61,9 +63,14 @@ async function withCalculation(operation){
   setBusy(true);
   try{applySnapshot(await operation());}
   catch(error){
-    if(error.status===409&&sessionId){
-      try{applySnapshot(await api.session(sessionId));toast('Session changed elsewhere. Loaded the confirmed state; please retry your change.',true);}
-      catch{showBackendError(error);}
+    if(sessionId&&sessionNeedsReplacement(error)){
+      try{
+        const saved=await restoreSavedSession(sessionId,api.session);
+        if(saved.snapshot){
+          applySnapshot(saved.snapshot);
+          toast('Session changed elsewhere. Loaded the confirmed state; please retry your change.');
+        }else await connect({replaceSession:true});
+      }catch(recoveryError){showBackendError(recoveryError);}
     }else if(error.status>=400&&error.status<500){
       $('origin').value=origin;$('destination').value=destination;setBackendStatus('online','Python backend connected');toast(error.message,true);
     }else showBackendError(error);
@@ -82,24 +89,38 @@ function findRoute(description='Navigation query'){
 function updateConditions(description,change){
   return withCalculation(()=>api.update({requestId:crypto.randomUUID(),sessionId,expectedRevision:revision,description,...change}));
 }
-async function initialize(){
-  if(busy)return;setBusy(true);
-  try{
-    const descriptor=await api.graph();dataset=descriptor.data.dataset;engine=descriptor.data.engine;
+async function connect({replaceSession=false}={}){
+  const descriptor=(await api.graph()).data;
+  const preferences=record?.preferences;
+  if(datasetHash!==descriptor.datasetSha256){
+    record=null;previousRoute=null;walkIndex=null;
+    dataset=descriptor.dataset;datasetHash=descriptor.datasetSha256;
     ({nodes,edges,buildings}=dataset);destinations=nodes.filter(n=>n.kind==='destination');
     graph={nodes:new Map(nodes.map(n=>[n.id,n])),edges:new Map(edges.map(e=>[e.id,e])),version:0};levels=levelIndex(dataset);
-    populateLocations();$('view-building').replaceChildren(...dataset.areas.map(area=>{const group=document.createElement('optgroup');group.label=area.name;group.append(...buildings.filter(b=>b.areaId===area.id).map(b=>new Option(b.name,b.id)));return group;}));syncLevelControls();
-    drawSchematic();
-    let remembered=null;try{remembered=localStorage.getItem(SESSION_KEY);}catch{}
-    if(remembered){
-      try{applySnapshot(await api.session(remembered));}
-      catch(error){if(error.status!==404&&error.status!==409)throw error;sessionId=null;revision=0;if(error.status===409)toast('Campus model updated. Starting a new session; older sessions remain in the local database.');}
-    }
-    if(!sessionId){$('origin').value=origin;$('destination').value=destination;}
-    applySnapshot(await api.route({requestId:crypto.randomUUID(),sessionId,expectedRevision:sessionId?revision:null,
-      origin:$('origin').value,destination:$('destination').value,description:'Browser connected; compute navigation query'}));
-    fitMap();
-  }catch(error){showBackendError(error);}
+    if(levels.floors.get(view.floorId)?.buildingId!==view.buildingId)view={mode:'campus',buildingId:'capen',floorId:'capen:G'};
+    populateLocations();
+    $('view-building').replaceChildren(...dataset.areas.map(area=>{const group=document.createElement('optgroup');group.label=area.name;group.append(...buildings.filter(b=>b.areaId===area.id).map(b=>new Option(b.name,b.id)));return group;}));
+    syncLevelControls();drawSchematic();
+  }
+  let remembered=sessionId;
+  if(!remembered){try{remembered=localStorage.getItem(SESSION_KEY);}catch{}}
+  const saved=replaceSession?{snapshot:null,replaced:true}:await restoreSavedSession(remembered,api.session);
+  if(saved.snapshot){
+    applySnapshot(saved.snapshot);
+  }else{
+    sessionId=null;revision=0;
+    origin=graph.nodes.has(origin)?origin:DEFAULT_ORIGIN;
+    destination=graph.nodes.has(destination)?destination:DEFAULT_DESTINATION;
+    applySnapshot(await api.route({requestId:crypto.randomUUID(),origin,destination,preferences,
+      description:saved.replaced?'Start a new routing session on the active campus graph':'Browser connected; compute navigation query'}));
+    if(saved.replaced)toast('Started a new routing session on the active campus map.');
+  }
+  fitMap();
+}
+async function initialize(){
+  if(busy)return;setBusy(true);
+  try{await connect();}
+  catch(error){showBackendError(error);}
   finally{setBusy(false);}
 }
 $('reconnect-backend').onclick=initialize;

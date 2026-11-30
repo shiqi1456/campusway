@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Browser recovery after a dataset update
+
+- Recover an incompatible or expired navigation session by loading the active graph and starting a new session.
+- Keep confirmed endpoints still present on the active graph and distinguish saved-session conflicts from service failures.
+- Verified recovery of an older tab and a fresh route calculation against the running Python server.
+
 ## Clemens, Baird and Slee passages
 
 - Activated v8 with two modeled Level 2 transitions, new Slee and Center for the Arts floor records and four sourced arts waypoints.
