@@ -3,7 +3,7 @@ from copy import deepcopy
 
 
 def validate_hierarchy(dataset):
-    if dataset.get('schemaVersion') not in (2, 3, 4, 5, 6, 7):
+    if dataset.get('schemaVersion') not in (2, 3, 4, 5, 6, 7, 8):
         raise ValueError('Unsupported campus dataset schema version.')
     campus = dataset['campus']['id']
     buildings = {item['id']: item for item in dataset['buildings']}

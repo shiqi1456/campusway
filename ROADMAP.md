@@ -2,7 +2,7 @@
 
 ## Current direction
 
-The active model includes [Commons, Bell and Furnas passages](docs/SPINE_EXPANSION.md) and a route that changes floors inside Bell. Continue with the Baird–Slee and Center for the Arts–Alumni connections where references identify the landings. The Commons bridge's current availability and the step-free status of Knox Tunnel still need confirmation. See the [Student Union closure experiment](docs/UNION_PASSAGES.md) and [mapped network milestone](docs/MAPPED_WALKING_NETWORK.md) for earlier results.
+The active model extends through [Clemens, Baird and Slee](docs/ARTS_EXPANSION.md) and has [Commons, Bell and Furnas passages](docs/SPINE_EXPANSION.md). The Center for the Arts–Alumni tunnel is documented at the arts end. Its public access and arena landing still need confirmation, as do step-free access through Knox Tunnel and current Commons bridge availability. The [mapped network milestone](docs/MAPPED_WALKING_NETWORK.md) preserves the earlier walking experiments.
 
 The North Campus v3 milestone uses public references and explicit estimates. The earlier field-first plan remains below for traceability. See [coverage](docs/NORTH_CAMPUS_MODEL.md) and [Capen closure results](docs/CAPEN_CLOSURE_CASE.md). Next, replace schematic outdoor distances with source-backed pedestrian geometry and expand the evaluation across campus areas, while retaining the same floor and node schema.
 

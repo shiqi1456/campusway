@@ -1,0 +1,469 @@
+{
+  "datasetSha256": "2488ebdcaa50593f2692ce8ae6d702b6031c28a19d28a375023a8954de9bdc69",
+  "origin": "clemens-2-hall",
+  "destination": "slee-l2-stage-approach",
+  "weather": "snow",
+  "avoidStairs": true,
+  "stages": {
+    "normal": {
+      "dijkstra": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 24
+      },
+      "astar": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 21
+      },
+      "lpa": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 0
+      },
+      "hybrid": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 0
+      }
+    },
+    "clemensClosed": {
+      "dijkstra": {
+        "cost": 619.785,
+        "outdoorM": 121.703,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "baird:G",
+          "baird:1",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-8",
+          "osm-w640397370-14",
+          "osm-w1532303764-1",
+          "entry-baird-osm-n6032975736",
+          "baird-G-place-access",
+          "baird-G-lift-access",
+          "baird-G-1-lift",
+          "baird-1-2-lift",
+          "baird-2-lift-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 440
+      },
+      "astar": {
+        "cost": 619.785,
+        "outdoorM": 121.703,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "baird:G",
+          "baird:1",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-8",
+          "osm-w640397370-14",
+          "osm-w1532303764-1",
+          "entry-baird-osm-n6032975736",
+          "baird-G-place-access",
+          "baird-G-lift-access",
+          "baird-G-1-lift",
+          "baird-1-2-lift",
+          "baird-2-lift-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 397
+      },
+      "lpa": {
+        "cost": 619.785,
+        "outdoorM": 121.703,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "baird:G",
+          "baird:1",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-8",
+          "osm-w640397370-14",
+          "osm-w1532303764-1",
+          "entry-baird-osm-n6032975736",
+          "baird-G-place-access",
+          "baird-G-lift-access",
+          "baird-G-1-lift",
+          "baird-1-2-lift",
+          "baird-2-lift-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 394
+      },
+      "hybrid": {
+        "cost": 619.785,
+        "outdoorM": 121.703,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "baird:G",
+          "baird:1",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-8",
+          "osm-w640397370-14",
+          "osm-w1532303764-1",
+          "entry-baird-osm-n6032975736",
+          "baird-G-place-access",
+          "baird-G-lift-access",
+          "baird-G-1-lift",
+          "baird-1-2-lift",
+          "baird-2-lift-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 394
+      }
+    },
+    "bothClosed": {
+      "dijkstra": {
+        "cost": 686.612,
+        "outdoorM": 155.7,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "slee:G",
+          "slee:1",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-7",
+          "osm-w640399452-6",
+          "osm-w640399452-5",
+          "osm-w640399452-4",
+          "osm-w640399452-3",
+          "osm-w640399732-1",
+          "entry-slee-osm-n1109903004",
+          "slee-G-place-access",
+          "slee-G-lift-access",
+          "slee-G-1-lift",
+          "slee-1-2-lift",
+          "slee-2-lift-access",
+          "baird-slee-l2-b-access",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 536
+      },
+      "astar": {
+        "cost": 686.612,
+        "outdoorM": 155.7,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "slee:G",
+          "slee:1",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-7",
+          "osm-w640399452-6",
+          "osm-w640399452-5",
+          "osm-w640399452-4",
+          "osm-w640399452-3",
+          "osm-w640399732-1",
+          "entry-slee-osm-n1109903004",
+          "slee-G-place-access",
+          "slee-G-lift-access",
+          "slee-G-1-lift",
+          "slee-1-2-lift",
+          "slee-2-lift-access",
+          "baird-slee-l2-b-access",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 471
+      },
+      "lpa": {
+        "cost": 686.612,
+        "outdoorM": 155.7,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "slee:G",
+          "slee:1",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-7",
+          "osm-w640399452-6",
+          "osm-w640399452-5",
+          "osm-w640399452-4",
+          "osm-w640399452-3",
+          "osm-w640399732-1",
+          "entry-slee-osm-n1109903004",
+          "slee-G-place-access",
+          "slee-G-lift-access",
+          "slee-G-1-lift",
+          "slee-1-2-lift",
+          "slee-2-lift-access",
+          "baird-slee-l2-b-access",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 78
+      },
+      "hybrid": {
+        "cost": 686.612,
+        "outdoorM": 155.7,
+        "levels": [
+          "clemens:2",
+          "clemens:1",
+          "clemens:G",
+          null,
+          "slee:G",
+          "slee:1",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-2-lift-access",
+          "clemens-1-2-lift",
+          "clemens-G-1-lift",
+          "clemens-G-lift-access",
+          "clemens-G-place-access",
+          "entry-clemens-osm-n6032975686",
+          "osm-w1523800591-1",
+          "osm-w640399441-2",
+          "osm-w640399442-1",
+          "osm-w640399452-7",
+          "osm-w640399452-6",
+          "osm-w640399452-5",
+          "osm-w640399452-4",
+          "osm-w640399452-3",
+          "osm-w640399732-1",
+          "entry-slee-osm-n1109903004",
+          "slee-G-place-access",
+          "slee-G-lift-access",
+          "slee-G-1-lift",
+          "slee-1-2-lift",
+          "slee-2-lift-access",
+          "baird-slee-l2-b-access",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 78
+      }
+    },
+    "reopened": {
+      "dijkstra": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 24
+      },
+      "astar": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 21
+      },
+      "lpa": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 9
+      },
+      "hybrid": {
+        "cost": 97.574,
+        "outdoorM": 0,
+        "levels": [
+          "clemens:2",
+          "baird:2",
+          "slee:2"
+        ],
+        "edges": [
+          "clemens-baird-l2-a-access",
+          "clemens-baird-l2",
+          "clemens-baird-l2-b-access",
+          "baird-slee-l2-a-access",
+          "baird-slee-l2",
+          "slee-l2-stage-approach-access"
+        ],
+        "expanded": 9
+      }
+    }
+  }
+}

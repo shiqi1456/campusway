@@ -45,6 +45,7 @@ jobs:
           python scripts/build_floor_transfers.py --check
           python scripts/build_union_passages.py --check
           python scripts/build_spine_expansion.py --check
+          python scripts/build_arts_expansion.py --check
       - name: Backend and launcher tests
         run: |
           python -m unittest discover -s backend/tests -v
@@ -59,6 +60,7 @@ jobs:
           python -m backend.floor_transfer_cases
           python -m backend.union_passage_case
           python -m backend.spine_case
+          python -m backend.arts_case
           python -m backend.evaluate --sizes 4 --seeds 7 --fractions 0.3 --repeats 1 --updates 4 --warmups 0 --output data/testing/ci-evaluation.json
       - name: Native launcher lifecycle
         run: python scripts/smoke_backend.py

@@ -13,7 +13,7 @@ A campus navigation research prototype with a **Python/FastAPI backend** for dyn
 - Covers 59 buildings and arrivals in 13 areas, with mapped pedestrian paths, crossing points, building floors and explicit stairs and elevator transitions.
 - Switches between a campus overview and a single modeled level; browse the place tree or select an entrance, landing, corridor junction or study point.
 
-**Research prototype:** the active v7 model contains 160 level or approach records, 1,966 nodes and 2,311 edges. It connects UB Commons and the engineering buildings through Student Union, including a floor change inside Bell. Indoor geometry, approach gaps, current access and travel times remain unverified. See [Academic Spine expansion](docs/SPINE_EXPANSION.md) for source evidence and the closure and elevator experiments.
+**Research prototype:** the active v8 model contains 162 level or approach records, 1,980 nodes and 2,329 edges. It extends indoor routing through Clemens, Baird and Slee and adds gallery and basement waypoints at the Center for the Arts. Indoor geometry, approach gaps, current access and travel times remain unverified. See [Arts-area expansion](docs/ARTS_EXPANSION.md) for sources and detours.
 
 Browse by area in the app. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for source data and [Capen closure case](docs/CAPEN_CLOSURE_CASE.md) for a reproducible cross-building, cross-level example.
 
@@ -84,6 +84,8 @@ python scripts/build_union_passages.py --check
 python -m backend.union_passage_case
 python scripts/build_spine_expansion.py --check
 python -m backend.spine_case
+python scripts/build_arts_expansion.py --check
+python -m backend.arts_case
 python -m backend.benchmark --size 20 --updates 40 --seed 7
 python -m backend.replay data/experiments/python-backend-ui-session.json
 ```

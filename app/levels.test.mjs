@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
-const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-spine-v7.json',import.meta.url)));
+const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-arts-v8.json',import.meta.url)));
 const index=levelIndex(dataset),campus={mode:'campus'},floor={mode:'floor',buildingId:'jarvis',floorId:'jarvis:2'};
 test('campus and floor views show only their own topology',()=>{
   assert.equal(nodeInView(index,index.nodes.get('jarvis-2-study'),campus),false);
@@ -45,4 +45,10 @@ test('Commons, Bell and Furnas expose their distinct floor labels and closure ba
   assert.match(edgeDescription(index,commons,commons.b,commons.a),/UB Commons Level 2 → Student Union Level 2.*availability is unverified/);
   assert.match(edgeDescription(index,furnas,furnas.a,furnas.b),/Bell Level 3 → Furnas Level 2/);
   assert.deepEqual(routeClosure([...ids,'bell-2-3-lift'],edges).edges,ids);
+});
+test('the Slee bridge points to Level 2 and the CFA kiosk retains its basement scope',()=>{
+  const passage=dataset.edges.find(edge=>edge.id==='baird-slee-l2');
+  assert.match(edgeDescription(index,passage,passage.a,passage.b),/Baird Hall Level 2 → Slee Hall Level 2/);
+  assert.equal(index.nodes.get('cfa-b-print-kiosk').floorId,'cfa:B');
+  assert.equal(nodeInView(index,index.nodes.get('cfa-b-print-kiosk'),campus),false);
 });

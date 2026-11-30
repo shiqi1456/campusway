@@ -37,7 +37,7 @@ Use one API worker for this local milestone. Synthetic experiments use their own
 - `trials.py` / `jobs.py`: deterministic synthetic workload and a separate-process job runner.
 - `app/api.mjs`: browser HTTP transport only. `app/app.mjs` handles display and interaction.
 
-The active dataset is `data/datasets/north-campus-spine-v7.json`. Check reproducibility with `python scripts/build_spine_expansion.py --check`. Run `python -m backend.spine_case` for the Commons-to-Furnas closure and Bell elevator experiment. Earlier experiments remain reproducible with their original datasets.
+The active dataset is `data/datasets/north-campus-arts-v8.json`. Check reproducibility with `python scripts/build_arts_expansion.py --check`. Run `python -m backend.arts_case` for the Clemens-to-Slee closure experiment. Earlier experiments remain reproducible with their original datasets.
 
 ## HTTP contract
 

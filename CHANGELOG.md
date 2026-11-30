@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Clemens, Baird and Slee passages
+
+- Activated v8 with two modeled Level 2 transitions, new Slee and Center for the Arts floor records and four sourced arts waypoints.
+- Added progressive closure and reopening tests. The four methods agree and preserve the remaining bridge when it still reduces routing cost.
+- Documented the Center for the Arts–Alumni tunnel as an access and floor evidence gap. See [the milestone report](docs/ARTS_EXPANSION.md).
+
 ## Commons, Bell and Furnas passages
 
 - Activated v7 with the Commons bridge, Student Union–Bell walkway and Bell–Furnas bridge. Added Bell Level 3 and corrected the Commons upper-level label.
