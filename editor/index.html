@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UB 路网工作台 · 地图标注</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">UB</span><div><strong>路网工作台</strong><span class="subtitle">NORTH CAMPUS · 地图标注</span></div></div>
+    <div class="header-right"><span id="save-state" role="status">正在加载…</span><button id="import-button">导入 JSON</button><button id="export-button" class="primary">导出 JSON</button></div>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+  </header>
+  <main class="workspace">
+    <aside class="library panel">
+      <div class="panel-title"><span>图纸资料</span><span class="tag">7 栋楼</span></div>
+      <label class="field">建筑<select id="building-select" aria-label="选择建筑"></select></label>
+      <label class="field">楼层与图纸版本<select id="map-select" aria-label="选择楼层图"></select></label>
+      <div id="source-info" class="source-info"></div>
+      <div class="source-links"><a id="source-pdf" target="_blank" rel="noopener">查看原图</a><a id="source-web" target="_blank" rel="noopener">原始来源</a><a href="../地图资料目录.html" target="_blank" rel="noopener">全部资料</a></div>
+      <div class="section-label">当前图纸</div>
+      <div class="stats"><div><strong id="node-count">0</strong><span>节点</span></div><div><strong id="edge-count">0</strong><span>通道</span></div></div>
+      <div class="list-head"><span>标注列表</span><span id="project-count"></span></div>
+      <div id="annotation-list" class="annotation-list"></div>
+      <div class="local-note">草稿自动保存在当前浏览器。<br>完成一段标注后，请导出 JSON 备份。</div>
+    </aside>
+    <section class="map-panel" aria-label="地图标注区域">
+      <div class="map-heading"><div><div class="eyebrow">FLOOR PLAN</div><h1 id="map-title">加载楼层图…</h1></div><span id="floor-tag" class="tag"></span></div>
+      <div class="map-notice" id="map-notice">图纸与通道现状尚未核实。历史施工标注不代表当前封路。</div>
+      <div class="tools" role="toolbar" aria-label="标注工具">
+        <div class="tool-group"><button data-tool="select" class="active" aria-pressed="true">选择 / 移动</button><button data-tool="node" aria-pressed="false">添加节点</button><button data-tool="edge" aria-pressed="false">连接通道</button><button data-tool="pan" aria-pressed="false">平移地图</button></div>
+        <button id="undo" title="撤销上一步（Ctrl+Z）" disabled>撤销</button>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="楼层图。使用工具在原图上标记节点和通道。">
+          <defs><marker id="oneway" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8Z" fill="#304fd3"/></marker></defs>
+          <g id="viewport"><image id="floor-image" x="0" y="0"/><g id="edge-layer"></g><g id="draft-layer"></g><g id="node-layer"></g></g>
+        </svg>
+        <div id="loading" class="loading">正在加载真实楼层图…</div>
+        <div class="zoom-tools"><button id="zoom-out" aria-label="缩小">−</button><output id="zoom-value">100%</output><button id="zoom-in" aria-label="放大">+</button><button id="fit" title="让整张图适应画布">适应</button></div>
+      </div>
+      <div class="canvas-footer"><span id="tool-hint">选择节点或通道，右侧编辑属性；拖动节点可调整位置。</span><button id="cancel-draft" class="text-button" hidden>取消连线（Esc）</button></div>
+      <div class="legend"><span><i class="legend-node"></i>节点</span><span><i class="legend-line pending"></i>待核实通道</span><span><i class="legend-line verified"></i>连接已核实</span><span><i class="legend-line closed"></i>已关闭</span><span class="legend-note">图上位置不等于实际距离</span></div>
+    </section>
+    <aside class="inspector panel">
+      <div class="panel-title"><span>标注属性</span><span id="selection-tag" class="tag">未选择</span></div>
+      <div id="inspector-content"></div>
+      <div class="workflow-note"><strong>这一阶段做什么？</strong><p>把原图上的公共通道变成节点和边。先标注，再核实，之后才接入路径计算。</p><a href="./guide.html" target="_blank" rel="noopener">阅读使用与开发说明</a></div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirm-dialog"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-body"></p><div class="dialog-actions"><button value="cancel">取消</button><button id="dialog-confirm" value="confirm" class="primary">确认</button></div></form></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

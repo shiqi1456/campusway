@@ -1,0 +1,10 @@
+import {runTrial} from './trial.mjs';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const args=process.argv.slice(2),get=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
+const result=runTrial({seed:get('--seed',7),size:get('--size',20),updates:get('--updates',40)});
+result.environment={runtime:process.version,platform:process.platform,architecture:process.arch};
+const out=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../data/experiments');await mkdir(out,{recursive:true});const file=path.join(out,`synthetic-grid-${result.size}-seed-${result.seed}-${Date.now()}.json`);
+await writeFile(file,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({file,correctnessPassed:result.correctnessPassed,nodes:result.nodes,edges:result.edges,updates:result.updates,summary:result.summary},null,2));
+if(!result.correctnessPassed)process.exitCode=1;

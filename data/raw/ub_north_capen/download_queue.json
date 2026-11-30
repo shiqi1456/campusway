@@ -1,0 +1,426 @@
+[
+  {
+    "url": "https://www.buffalo.edu/content/dam/www/administrative-services/facilities/Campus-Maps/North Campus Project Map.pdf",
+    "path": "campus/north_campus_basemap.pdf",
+    "metadata": {
+      "kind": "campus_map",
+      "buildings": [
+        "all_seven"
+      ],
+      "source_page": "https://www.buffalo.edu/administrative-services/managing-facilities/planning-designing-and-construction/campus-maps.html",
+      "notes": "Official linked campus map; not an indoor floor plan or an elevation/contour survey.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/administrative-services/public/bits-of-info/facilities/pkg-campus-buses-and-shuttles-maps/_jcr_content/par/download_858189433/file.res/North Campus Parking Map 11x17.pdf",
+    "path": "campus/north_campus_transportation_map.pdf",
+    "metadata": {
+      "kind": "campus_map",
+      "buildings": [
+        "all_seven"
+      ],
+      "source_page": "https://www.buffalo.edu/administrative-services/managing-facilities/planning-designing-and-construction/campus-maps.html",
+      "notes": "Official linked campus map; not an indoor floor plan or an elevation/contour survey.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/capen/ar/_jcr_content/par/collapsible/container_922453/colctrl/col_break16708620763370/image.img.original.png/1674765662758.png",
+    "path": "buildings/capen/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "capen"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/knox/ar/_jcr_content/par/collapsible/container_924337/colctrl/col_break16708620763370/image.img.original.png/1674433193123.png",
+    "path": "buildings/knox/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/lockwood/ar/_jcr_content/par/collapsible/container_924338/colctrl/col_break16708620763370/image.img.original.png/1674433284785.png",
+    "path": "buildings/lockwood/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "lockwood"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/nsc/ar/_jcr_content/par/collapsible/container_924708/colctrl/col_break16708620763370/image.img.original.png/1674526213487.png",
+    "path": "buildings/nsc/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "nsc"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/norton/ar/_jcr_content/par/collapsible/container_924709/colctrl/col_break16708620763370/image.img.original.png/1674526350417.png",
+    "path": "buildings/norton/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "norton"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/obrian/ar/_jcr_content/par/collapsible/container_924710/colctrl/col_break16708620763370/image.img.original.png/1674526413802.png",
+    "path": "buildings/obrian/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "obrian"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/su/ar/_jcr_content/par/collapsible/container_924714/colctrl/col_break16708620763370/image.img.original.png/1674526755861.png",
+    "path": "buildings/student_union/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "student_union"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/talbert/ar/_jcr_content/par/collapsible/container_924715/colctrl/col_break16708620763370/image.img.original.png/1674526837818.png",
+    "path": "buildings/talbert/accessible_entrance_map.png",
+    "metadata": {
+      "kind": "exterior_entrance_map",
+      "buildings": [
+        "talbert"
+      ],
+      "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+      "notes": "Exterior accessible-parking approach map; not an indoor floor plan.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/silverman-2flr.pdf",
+    "path": "buildings/capen/silverman-2flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "capen"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/silverman.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/silverman-3flr.pdf",
+    "path": "buildings/capen/silverman-3flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "capen"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/silverman.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-2flr.pdf",
+    "path": "buildings/lockwood/lockwood-2flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "lockwood"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-1flr.pdf",
+    "path": "buildings/lockwood/lockwood-1flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "lockwood"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-3flr.pdf",
+    "path": "buildings/lockwood/lockwood-3flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "lockwood"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-4flr.pdf",
+    "path": "buildings/lockwood/lockwood-4flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "lockwood"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-5flr.pdf",
+    "path": "buildings/lockwood/lockwood-5flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "lockwood"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-B.pdf",
+    "path": "buildings/lockwood/lockwood-B.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "lockwood"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/specialcollections-4flr.pdf",
+    "path": "buildings/capen/specialcollections-4flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "capen"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/special.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-2flr.pdf",
+    "path": "buildings/obrian/law-2flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "obrian"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "path": "buildings/obrian/law-3flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "obrian"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-4flr.pdf",
+    "path": "buildings/obrian/law-4flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "obrian"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-5flr.pdf",
+    "path": "buildings/obrian/law-5flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "obrian"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "path": "buildings/obrian/law-6flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "obrian"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-7flr.pdf",
+    "path": "buildings/obrian/law-7flr.pdf",
+    "metadata": {
+      "kind": "public_floor_plan",
+      "buildings": [
+        "obrian"
+      ],
+      "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+      "notes": "Public library visitor plan; coverage is the library area, not necessarily the entire building.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/column1/image_640284490.img.926.auto.png/1749586076077.png",
+    "path": "buildings/student_union/floor_1_event_map.png",
+    "metadata": {
+      "kind": "public_floor_map_image",
+      "buildings": [
+        "student_union"
+      ],
+      "source_page": "https://www.buffalo.edu/vpsl/professional-development-day.html",
+      "notes": "Event wayfinding image from a 2026 page; image path timestamps are from 2025. Check the image itself for layout vintage.",
+      "field_verified": false,
+      "floor": "1"
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/col_break17495860429370/image_640284490_copy.img.926.auto.png/1749586093185.png",
+    "path": "buildings/student_union/floor_2_event_map.png",
+    "metadata": {
+      "kind": "public_floor_map_image",
+      "buildings": [
+        "student_union"
+      ],
+      "source_page": "https://www.buffalo.edu/vpsl/professional-development-day.html",
+      "notes": "Event wayfinding image from a 2026 page; image path timestamps are from 2025. Check the image itself for layout vintage.",
+      "field_verified": false,
+      "floor": "2"
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/col_break17495860429371/image_640284490_copy_1475192890.img.926.auto.png/1749586110112.png",
+    "path": "buildings/student_union/floor_3_event_map.png",
+    "metadata": {
+      "kind": "public_floor_map_image",
+      "buildings": [
+        "student_union"
+      ],
+      "source_page": "https://www.buffalo.edu/vpsl/professional-development-day.html",
+      "notes": "Event wayfinding image from a 2026 page; image path timestamps are from 2025. Check the image itself for layout vintage.",
+      "field_verified": false,
+      "floor": "3"
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/dam/www/studentlife/units/uls/orientation-transition-parent-programs/documents/explore-map.pdf",
+    "path": "campus/explore_campus_map.pdf",
+    "metadata": {
+      "kind": "campus_map",
+      "buildings": [
+        "all_seven"
+      ],
+      "source_page": null,
+      "notes": "Official student orientation map; supplementary exterior reference.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
+    "path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
+    "metadata": {
+      "kind": "historical_floor_wayfinding",
+      "buildings": [
+        "capen",
+        "talbert",
+        "norton"
+      ],
+      "source_page": null,
+      "notes": "Historical One World Cafe construction map hosted by an external calendar CDN. Not a current floor plan; construction closures must not be imported as current.",
+      "field_verified": false,
+      "historical": true,
+      "current_geometry_verified": false
+    }
+  },
+  {
+    "url": "https://scienceexplorationday.us/wp-content/uploads/2025/06/SED_Maps_8_5x11.pdf",
+    "path": "events/science_exploration_knox_nsc_maps.pdf",
+    "metadata": {
+      "kind": "event_floor_diagrams",
+      "buildings": [
+        "knox",
+        "nsc"
+      ],
+      "source_page": null,
+      "notes": "Science Exploration Day organizer map. Knox ground/first-floor diagrams and an NSC teaching-area diagram; simplified, partial, and layout date unconfirmed.",
+      "field_verified": false
+    }
+  },
+  {
+    "url": "https://cse.buffalo.edu/~nasrinak/cse331/SP24/lectures/lect10.pdf",
+    "path": "references/cse331_2024_building_connection_diagram.pdf",
+    "metadata": {
+      "kind": "teaching_reference",
+      "buildings": [
+        "all_seven"
+      ],
+      "source_page": null,
+      "notes": "2024 lecture slides include a simplified building-connection graph. Candidate topology only; no surveyed corridors or lengths.",
+      "field_verified": false
+    }
+  }
+]

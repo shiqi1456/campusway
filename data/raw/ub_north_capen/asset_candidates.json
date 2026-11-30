@@ -1,0 +1,538 @@
+[
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/dam/www/administrative-services/facilities/Campus-Maps/North Campus Project Map.pdf",
+    "text": "North Campus Basemap",
+    "heading": " North Campus ",
+    "source_page": "https://www.buffalo.edu/administrative-services/managing-facilities/planning-designing-and-construction/campus-maps.html",
+    "page_name": "campus_maps"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/administrative-services/public/bits-of-info/facilities/pkg-campus-buses-and-shuttles-maps/_jcr_content/par/download_858189433/file.res/North Campus Parking Map 11x17.pdf",
+    "text": "North Campus Transportation Routes",
+    "heading": " Building Directory and Shuttle Route Maps ",
+    "source_page": "https://www.buffalo.edu/administrative-services/managing-facilities/planning-designing-and-construction/campus-maps.html",
+    "page_name": "campus_maps"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/capen/ar/_jcr_content/par/collapsible/container_922453/colctrl/col_break16708620763370/image.img.680.244.png/1674765662758.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in Capen Hall from accessible parking spaces. ",
+    "heading": " Alternative outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/capen/ar/_jcr_content/par/collapsible/container_922453/colctrl/col_break16708620763370/image.img.original.png/1674765662758.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in Capen Hall from accessible parking spaces.  ",
+    "heading": " Alternative outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/knox/ar/_jcr_content/par/collapsible/container_924337/colctrl/col_break16708620763370/image.img.680.244.png/1674433193123.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in Knox from accessible parking spaces. ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/knox/ar/_jcr_content/par/collapsible/container_924337/colctrl/col_break16708620763370/image.img.original.png/1674433193123.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in Knox from accessible parking spaces.  ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/lockwood/ar/_jcr_content/par/collapsible/container_924338/colctrl/col_break16708620763370/image.img.680.244.png/1674433284785.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in Lockwood from accessible parking spaces. ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/lockwood/ar/_jcr_content/par/collapsible/container_924338/colctrl/col_break16708620763370/image.img.original.png/1674433284785.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in Lockwood from accessible parking spaces.  ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/nsc/ar/_jcr_content/par/collapsible/container_924708/colctrl/col_break16708620763370/image.img.680.244.png/1674526213487.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in Natural Sciences Complex from accessible parking spaces. ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/nsc/ar/_jcr_content/par/collapsible/container_924708/colctrl/col_break16708620763370/image.img.original.png/1674526213487.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in Natural Sciences Complex from accessible parking spaces.  ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/norton/ar/_jcr_content/par/collapsible/container_924709/colctrl/col_break16708620763370/image.img.680.244.png/1674526350417.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in Norton Hall from accessible parking spaces. ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/norton/ar/_jcr_content/par/collapsible/container_924709/colctrl/col_break16708620763370/image.img.original.png/1674526350417.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in Norton Hall from accessible parking spaces.  ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/obrian/ar/_jcr_content/par/collapsible/container_924710/colctrl/col_break16708620763370/image.img.680.244.png/1674526413802.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in O'Brian from accessible parking spaces. ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/obrian/ar/_jcr_content/par/collapsible/container_924710/colctrl/col_break16708620763370/image.img.original.png/1674526413802.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in O'Brian from accessible parking spaces.  ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/su/ar/_jcr_content/par/collapsible/container_924714/colctrl/col_break16708620763370/image.img.680.244.png/1674526755861.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in Student Union from accessible parking spaces. ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/su/ar/_jcr_content/par/collapsible/container_924714/colctrl/col_break16708620763370/image.img.original.png/1674526755861.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in Student Union from accessible parking spaces.  ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/talbert/ar/_jcr_content/par/collapsible/container_924715/colctrl/col_break16708620763370/image.img.680.244.png/1674526837818.png",
+    "alt": "Map showing the shortest path to barrier-free entrances in Talbert from accessible parking spaces. ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://www.buffalo.edu/content/shared/www/access/accessible-routes/north/talbert/ar/_jcr_content/par/collapsible/container_924715/colctrl/col_break16708620763370/image.img.original.png/1674526837818.png",
+    "text": "        \n                    if (lazySizes) {\n                        const img = document.currentScript?.parentElement?.querySelector('img');\n                        setTimeout(() => { // Wait a tick to ensure HTML context is setup.\n                            lazySizes.loader?.unveil(img);\n                        });\n                    }\n                 Map showing the shortest path to barrier-free entrances in Talbert from accessible parking spaces.  ",
+    "heading": " Outside approach ",
+    "source_page": "https://www.buffalo.edu/access/physical/routes/north.html",
+    "page_name": "north_accessible_routes"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/silverman-2flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 2 (PDF)11/9/26",
+    "heading": " Oscar A. Silverman Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/silverman.html",
+    "page_name": "silverman_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/silverman-3flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 3 (PDF)11/9/26",
+    "heading": " Oscar A. Silverman Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/silverman.html",
+    "page_name": "silverman_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-2flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 2 (PDF)11/9/26",
+    "heading": " Lockwood Memorial Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-1flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 1 (PDF)11/9/26",
+    "heading": " Lockwood Memorial Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-3flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 3 (PDF)11/9/26",
+    "heading": " Lockwood Memorial Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-4flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 4 (PDF)11/9/26",
+    "heading": " Lockwood Memorial Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-5flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 5 (PDF)11/9/26",
+    "heading": " Lockwood Memorial Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-B.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Basement (PDF)11/9/26",
+    "heading": " Lockwood Memorial Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-3flr.pdf",
+    "text": "Floor 3",
+    "heading": " By Call Number ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-4flr.pdf",
+    "text": "Floor 4",
+    "heading": " By Call Number ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-3flr.pdf",
+    "text": "Floor 3",
+    "heading": " By Call Number ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-5flr.pdf",
+    "text": "Floor 5",
+    "heading": " By Call Number ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/lockwood-3flr.pdf",
+    "text": "Floor 3",
+    "heading": " By Call Number ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/lockwood.html",
+    "page_name": "lockwood_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/specialcollections-4flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Capen Floor 411/9/26",
+    "heading": " Special Collections Floor Plan ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/special.html",
+    "page_name": "special_collections_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-2flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 2: Main Entrance (PDF)11/9/26",
+    "heading": " Charles B. Sears Law Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 3 (PDF)11/9/26",
+    "heading": " Charles B. Sears Law Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-4flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 4 (PDF)11/9/26",
+    "heading": " Charles B. Sears Law Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-5flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 5 (PDF)11/9/26",
+    "heading": " Charles B. Sears Law Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 6 (PDF)11/9/26",
+    "heading": " Charles B. Sears Law Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-7flr.pdf",
+    "text": "jQuery('picture.no-display').removeClass('no-display');\n        if (lazySizes) {\n            const img = document.currentScript?.parentElement?.getElementsByTagName('img')?.[0];\n            setTimeout(() => {\n                if (img) lazySizes.loader?.unveil(img);\n            });\n        }\n    Floor 7 (PDF)11/9/26",
+    "heading": " Charles B. Sears Law Library Floor Plans ",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-2flr.pdf",
+    "text": "Floor 2",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-7flr.pdf",
+    "text": "Floor 7",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-3flr.pdf",
+    "text": "Floor 3",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-2flr.pdf",
+    "text": "Floor 2",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-2flr.pdf",
+    "text": "Floor 2",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-2flr.pdf",
+    "text": "Floor 2",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "a",
+    "url": "https://library.buffalo.edu/content/dam/library/pdf/libraries/floor-plans/law-6flr.pdf",
+    "text": "Floor 6",
+    "heading": "By Call Number",
+    "source_page": "https://library.buffalo.edu/use/floor-plans/law.html",
+    "page_name": "law_floor_plan_index"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/column1/image_640284490.img.926.auto.png/1749586076077.png",
+    "alt": "Map of first floor of the UB Student Union. ",
+    "heading": " First Floor, SU ",
+    "source_page": "https://www.buffalo.edu/vpsl/professional-development-day.html",
+    "page_name": "student_union_event_floor_maps"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/col_break17495860429370/image_640284490_copy.img.926.auto.png/1749586093185.png",
+    "alt": "Map of second floor of the UB Student Union. ",
+    "heading": " Second Floor, SU ",
+    "source_page": "https://www.buffalo.edu/vpsl/professional-development-day.html",
+    "page_name": "student_union_event_floor_maps"
+  },
+  {
+    "tag": "img",
+    "url": "https://www.buffalo.edu/content/shared/www/vpsl/core-page-content/student-life-professional-development-day/bettering-us-2026/_jcr_content/par/colctrl_1209950270/col_break17495860429371/image_640284490_copy_1475192890.img.926.auto.png/1749586110112.png",
+    "alt": "Map of third floor of the UB Student Union. ",
+    "heading": " Third Floor, SU ",
+    "source_page": "https://www.buffalo.edu/vpsl/professional-development-day.html",
+    "page_name": "student_union_event_floor_maps"
+  }
+]

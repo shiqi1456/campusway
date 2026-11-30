@@ -1,0 +1,16 @@
+{
+  "checked_on_local": "2026-11-29",
+  "additional_room_plan_files": 3,
+  "additional_room_count": 2,
+  "added_whole_floor_plans": 0,
+  "additional_event_program": "events/science_exploration_day_2018_program.pdf",
+  "restricted_lead": "CSE Floor Plans link redirects to university sign-in; no documents retrieved.",
+  "public_seating_spreadsheet": "Contains seat numbering, not whole-building plans; not used as corridor data.",
+  "remaining_main_gaps": [
+    "Detailed Knox floor/corridor plans",
+    "Complete current Talbert and Norton plans",
+    "Capen fifth floor and current ground/first/non-library areas",
+    "O Brian basement/first floor and fourth-floor details"
+  ],
+  "all_seven_complete": false
+}

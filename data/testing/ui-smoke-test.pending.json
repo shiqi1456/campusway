@@ -1,0 +1,83 @@
+{
+  "schema": "ub-route-annotations/v1",
+  "nodes": [
+    {
+      "id": "n-dfb1dd2c-5911-41b5-a552-3d7f83d6e546",
+      "mapId": "complex-1-2020",
+      "buildingId": "capen",
+      "floor": "1",
+      "x": 0.4086108505382683,
+      "y": 0.7109659980887716,
+      "type": "junction",
+      "label": "测试 A（待核实）",
+      "notes": ""
+    },
+    {
+      "id": "n-0d4b7f41-3ee6-4e19-b71f-196117feaa70",
+      "mapId": "complex-1-2020",
+      "buildingId": "talbert",
+      "floor": "1",
+      "x": 0.32326154780803207,
+      "y": 0.8079663777905203,
+      "type": "junction",
+      "label": "测试 B（待核实）",
+      "notes": ""
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-5577337e-05df-4145-940e-031a96dc51fd",
+      "mapId": "complex-1-2020",
+      "from": "n-dfb1dd2c-5911-41b5-a552-3d7f83d6e546",
+      "to": "n-0d4b7f41-3ee6-4e19-b71f-196117feaa70",
+      "points": [
+        {
+          "x": 0.4086108505382683,
+          "y": 0.7109659980887716
+        },
+        {
+          "x": 0.35430459259717356,
+          "y": 0.7614018106068081
+        },
+        {
+          "x": 0.32326154780803207,
+          "y": 0.8079663777905203
+        }
+      ],
+      "label": "通道 1",
+      "kind": "indoor",
+      "direction": "both",
+      "connectionVerification": "pending",
+      "evidence": "",
+      "verifiedAt": "",
+      "availability": "unknown",
+      "lengthM": null,
+      "baseTimeS": null,
+      "outdoorLengthM": null,
+      "weightSource": "unknown",
+      "weightEvidence": "",
+      "notes": ""
+    }
+  ],
+  "exportedAt": "2026-11-29T06:33:26.896Z",
+  "coordinateSystem": "normalized-per-map-image",
+  "maps": [
+    {
+      "id": "complex-1-2020",
+      "label": "Capen / Talbert / Norton · 1 层",
+      "floor": "1",
+      "source_path": "historical/capen_talbert_norton_construction_wayfinding.pdf",
+      "source_url": "https://calendarmedia.blob.core.windows.net/assets/8cf81900-25b7-4b54-904b-127c7a08496b.pdf",
+      "source_pdf_page": 2,
+      "crop_fractions": null,
+      "additional_rotation_degrees": 0,
+      "preview": "data/derived/ub_north_capen/indoor_pages/complex-1-2020.png",
+      "vintage": "2020 年施工期",
+      "source_sha256": "33ad4c98ee8bc1b214661ff0e2a7243f339a56f7ff99e099307194f082cb9313",
+      "preview_sha256": "f30cbeed174717d19bb69ad383ce3b08498d0d468c4bbf662a374e3b0c160a84",
+      "image_width": 1800,
+      "image_height": 1200
+    }
+  ],
+  "notes": "Annotations are drafts unless individually verified. Map coordinates are not measured distances."
+}

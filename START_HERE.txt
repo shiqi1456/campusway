@@ -1,0 +1,55 @@
+CampusWay - Local startup / 本地启动
+==================================
+
+WINDOWS
+Double-click: Start CampusWay.cmd
+To stop:      Stop CampusWay.cmd
+
+macOS
+Copy the ENTIRE dataBuilding folder to your Mac, not just the launchers.
+Install Python 3.12 for macOS first if needed:
+https://www.python.org/downloads/macos/
+Python 3.11+ is required; 3.12 is the tested backend version on Windows.
+No Node.js, npm, Docker, or separate database installation is required.
+
+Double-click: Start CampusWay.command
+To stop:      Stop CampusWay.command
+
+If macOS says the .command file is not executable, do this ONCE:
+1. Open Terminal and type cd followed by a space.
+2. Drag the dataBuilding folder into Terminal, then press Return.
+3. Run:
+   chmod +x "Start CampusWay.command" "Stop CampusWay.command"
+4. Double-click Start CampusWay.command again.
+
+You can also start and stop from Terminal without changing permissions:
+   /bin/bash "Start CampusWay.command"
+   /bin/bash "Stop CampusWay.command"
+
+FIRST START
+The launcher creates an isolated Python environment in this project, installs
+the pinned dependencies, starts the Python/FastAPI backend and opens the app.
+First setup needs internet and may take a few minutes. Later starts reuse the
+environment. A changed requirements.lock triggers a dependency installation.
+Launching again reuses this folder's live service instead of starting another.
+
+Windows environment: .venv/
+Mac environment:     .venv-macos/ (created on the Mac, not copied from Windows)
+Keep app/, backend/, scripts/ and data/ together inside the project folder.
+All runtime environments, SQLite state and logs remain inside this folder.
+
+App:       http://127.0.0.1:8765/app/
+API docs:  http://127.0.0.1:8765/docs
+Logs:      data/runtime/backend-server.log
+Local DB:  data/runtime/campusway.sqlite3
+
+Closing the browser does not stop the backend. Use the Stop launcher.
+Stopping preserves saved sessions and graph data.
+If another application occupies port 8765, the launcher reports the conflict.
+
+Windows 启动：双击 Start CampusWay.cmd；停止：Stop CampusWay.cmd。
+Mac 启动：双击 Start CampusWay.command；停止：Stop CampusWay.command。
+复制到 Mac 时请带上整个文件夹。首次需安装 Python（建议 3.12）并联网。
+若提示文件没有执行权限，按上面的 chmod 步骤设置一次，之后即可双击。
+这是本地运行的网页界面和 Python 后端，尚未制作 .app、DMG 或安装包。
+已在 Windows 实测；Mac 已提供兼容启动流程，尚未在真实 Mac 上验证。

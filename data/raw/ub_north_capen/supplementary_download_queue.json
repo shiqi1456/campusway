@@ -1,0 +1,221 @@
+[
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-1-2048x1536.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-1-2048x1536.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-2-2048x1536.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-2-2048x1536.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-3-2048x1536.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-3-2048x1536.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-4-2048x1536.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-4-2048x1536.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-5.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-5.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-6-2048x1536.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-6-2048x1536.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-7-2048x1536.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-7-2048x1536.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://hhlarchitects.com/wp-content/uploads/suny-university-at-buffalo-knox-lecture-hall-8-2048x1536.jpg",
+    "path": "references/knox_architect/suny-university-at-buffalo-knox-lecture-hall-8-2048x1536.jpg",
+    "metadata": {
+      "kind": "reference_photo",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://hhlarchitects.com/portfolio/suny-university-at-buffalo-knox-lecture-hall/",
+      "notes": "Architect portfolio photograph, visually inspected. Not a floor plan and excluded from floor-map counts."
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/dam/www/administrative-services/BusinessDay/ub-business-day-2025/presentations/Re-Imagining%20North%20Campus%20The%20Next%20Phase%20of%20the%20Comprehensive%20Master%20Plan.pdf",
+    "path": "references/north_campus_master_plan_2025.pdf",
+    "metadata": {
+      "kind": "planning_reference",
+      "buildings": [
+        "all_seven"
+      ],
+      "notes": "Campus planning presentation; inspect drawing coverage. Proposed development is not existing geometry."
+    }
+  },
+  {
+    "url": "https://arts-sciences.buffalo.edu/content/dam/arts-sciences/history/documents/Ding-Thesis.pdf",
+    "path": "references/ding_thesis_campus_history.pdf",
+    "metadata": {
+      "kind": "historical_research_reference",
+      "buildings": [
+        "all_seven"
+      ],
+      "notes": "Campus history thesis; inspect figure coverage before using as a map."
+    }
+  },
+  {
+    "url": "https://files.eric.ed.gov/fulltext/ED359983.pdf",
+    "path": "historical/capen_undergraduate_library_1991.pdf",
+    "metadata": {
+      "kind": "historical_library_guide",
+      "buildings": [
+        "capen"
+      ],
+      "notes": "1993 UB Library Skills Workbook. PDF pages 13/14 (printed pages 6/7) contain 1/G floor plans with CBP 6.1991 map date. Original file retained unchanged.",
+      "map_pages": [
+        13,
+        14
+      ]
+    }
+  },
+  {
+    "url": "https://www.buffalo.edu/content/dam/www/administrative-services/facilities/Facilities-Master-Plan/UB_FMP_PhaseV-Facilities-Master-Plan-Final-Recommendation-E-North-Campus.pdf",
+    "path": "references/north_campus_master_plan_2013.pdf",
+    "metadata": {
+      "kind": "planning_reference",
+      "buildings": [
+        "all_seven"
+      ],
+      "max_download_mib": 300,
+      "notes": "2013 campus planning report. Proposed development is not existing geometry."
+    }
+  },
+  {
+    "url": "https://cit.suny.edu/wp-content/uploads/2024/06/CIT-Book-for-Web-with-Update.pdf",
+    "path": "events/cit_2024_conference_book.pdf",
+    "metadata": {
+      "kind": "conference_guide",
+      "buildings": [
+        "nsc",
+        "capen"
+      ],
+      "notes": "2024 conference program. Inspect map pages; program content is not routing data."
+    }
+  },
+  {
+    "url": "https://esd.ny.gov/sites/default/files/media/document/University-at-Buffalo-Campus-Plan-Aug-2025.pdf",
+    "path": "references/startup_ny_ub_campus_plan_2025.pdf",
+    "metadata": {
+      "kind": "economic_development_plan",
+      "buildings": [
+        "study_area_candidates"
+      ],
+      "notes": "Published state economic-development campus plan. Inspect which buildings and floors actually appear before counting map coverage."
+    }
+  },
+  {
+    "url": "https://scienceexplorationday.us/wp-content/uploads/2025/06/SED2018.pdf",
+    "path": "events/science_exploration_day_2018_program.pdf",
+    "metadata": {
+      "kind": "conference_guide",
+      "buildings": [
+        "knox",
+        "nsc",
+        "capen",
+        "talbert",
+        "norton"
+      ],
+      "notes": "2018 program; inspect maps for any additional indoor coverage. Upload date does not establish drawing revision date."
+    }
+  },
+  {
+    "url": "https://engineering.buffalo.edu/content/dam/engineering/computer-science-engineering/info-for/facilities/classrooms/classroom-seating-charts/Knox_104.pdf",
+    "path": "buildings/knox/room_plans/Knox_104.pdf",
+    "metadata": {
+      "kind": "room_seating_plan",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://engineering.buffalo.edu/computer-science-engineering/information-for-faculty-and-staff/facilities/cse-classrooms/classroom-seating-charts.html",
+      "notes": "Single classroom seating/layout reference only. Not a whole-building floor plan; not evidence of connections between floors."
+    }
+  },
+  {
+    "url": "https://engineering.buffalo.edu/content/engineering/computer-science-engineering/information-for-faculty-and-staff/facilities/cse-classrooms/classroom-seating-charts/_jcr_content/par/download_998704048/file.res/Knox-20-xinhe.pdf",
+    "path": "buildings/knox/room_plans/Knox-20-xinhe.pdf",
+    "metadata": {
+      "kind": "room_seating_plan",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://engineering.buffalo.edu/computer-science-engineering/information-for-faculty-and-staff/facilities/cse-classrooms/classroom-seating-charts.html",
+      "notes": "Single classroom seating/layout reference only. Not a whole-building floor plan; not evidence of connections between floors."
+    }
+  },
+  {
+    "url": "https://engineering.buffalo.edu/content/dam/engineering/computer-science-engineering/info-for/facilities/classrooms/classroom-seating-charts/Knox20Layout.pdf",
+    "path": "buildings/knox/room_plans/Knox20Layout.pdf",
+    "metadata": {
+      "kind": "room_seating_plan",
+      "buildings": [
+        "knox"
+      ],
+      "source_page": "https://engineering.buffalo.edu/computer-science-engineering/information-for-faculty-and-staff/facilities/cse-classrooms/classroom-seating-charts.html",
+      "notes": "Single classroom seating/layout reference only. Not a whole-building floor plan; not evidence of connections between floors."
+    }
+  }
+]

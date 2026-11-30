@@ -1,0 +1,1001 @@
+{
+  "id": "capen-area-synthetic-demo-v1",
+  "name": "Capen-area research simulation",
+  "status": "synthetic-unverified",
+  "nodes": [
+    {
+      "id": "cp-lobby",
+      "label": "Capen Hall · lobby",
+      "building": "capen",
+      "x": 1020,
+      "y": 450,
+      "kind": "destination"
+    },
+    {
+      "id": "cp-east",
+      "label": "Capen · east connector",
+      "building": "capen",
+      "x": 1128,
+      "y": 417,
+      "kind": "entrance"
+    },
+    {
+      "id": "cp-south",
+      "label": "Capen · south entrance",
+      "building": "capen",
+      "x": 1045,
+      "y": 563,
+      "kind": "entrance"
+    },
+    {
+      "id": "cp-west",
+      "label": "Capen · west connector",
+      "building": "capen",
+      "x": 953,
+      "y": 500,
+      "kind": "entrance"
+    },
+    {
+      "id": "t-lobby",
+      "label": "Talbert Hall · lobby",
+      "building": "talbert",
+      "x": 800,
+      "y": 510,
+      "kind": "destination"
+    },
+    {
+      "id": "t-east",
+      "label": "Talbert · east connector",
+      "building": "talbert",
+      "x": 896,
+      "y": 500,
+      "kind": "entrance"
+    },
+    {
+      "id": "t-south",
+      "label": "Talbert · south entrance",
+      "building": "talbert",
+      "x": 820,
+      "y": 563,
+      "kind": "entrance"
+    },
+    {
+      "id": "n-west",
+      "label": "Norton · west connector",
+      "building": "norton",
+      "x": 1130,
+      "y": 360,
+      "kind": "entrance"
+    },
+    {
+      "id": "n-lobby",
+      "label": "Norton Hall · lobby",
+      "building": "norton",
+      "x": 1250,
+      "y": 360,
+      "kind": "destination"
+    },
+    {
+      "id": "n-south",
+      "label": "Norton · south connector",
+      "building": "norton",
+      "x": 1250,
+      "y": 430,
+      "kind": "entrance"
+    },
+    {
+      "id": "n-east",
+      "label": "Norton · east connector",
+      "building": "norton",
+      "x": 1395,
+      "y": 360,
+      "kind": "entrance"
+    },
+    {
+      "id": "k-west",
+      "label": "Knox · west connector",
+      "building": "knox",
+      "x": 1425,
+      "y": 360,
+      "kind": "entrance"
+    },
+    {
+      "id": "k-lobby",
+      "label": "Knox Hall · lobby",
+      "building": "knox",
+      "x": 1480,
+      "y": 375,
+      "kind": "destination"
+    },
+    {
+      "id": "k-east",
+      "label": "Knox · east connector",
+      "building": "knox",
+      "x": 1555,
+      "y": 410,
+      "kind": "entrance"
+    },
+    {
+      "id": "su-west",
+      "label": "Student Union · west connector",
+      "building": "student_union",
+      "x": 1756,
+      "y": 410,
+      "kind": "entrance"
+    },
+    {
+      "id": "su-lobby",
+      "label": "Student Union · lobby",
+      "building": "student_union",
+      "x": 1860,
+      "y": 390,
+      "kind": "destination"
+    },
+    {
+      "id": "su-south",
+      "label": "Student Union · south connector",
+      "building": "student_union",
+      "x": 1920,
+      "y": 445,
+      "kind": "entrance"
+    },
+    {
+      "id": "o-north",
+      "label": "O’Brian · north entrance",
+      "building": "obrian",
+      "x": 1390,
+      "y": 525,
+      "kind": "entrance"
+    },
+    {
+      "id": "o-lobby",
+      "label": "O’Brian Hall · lobby",
+      "building": "obrian",
+      "x": 1420,
+      "y": 590,
+      "kind": "destination"
+    },
+    {
+      "id": "o-east",
+      "label": "O’Brian · east entrance",
+      "building": "obrian",
+      "x": 1545,
+      "y": 590,
+      "kind": "entrance"
+    },
+    {
+      "id": "l-north",
+      "label": "Lockwood · north connector",
+      "building": "lockwood",
+      "x": 1900,
+      "y": 620,
+      "kind": "entrance"
+    },
+    {
+      "id": "l-lobby",
+      "label": "Lockwood Library · lobby",
+      "building": "lockwood",
+      "x": 1930,
+      "y": 710,
+      "kind": "destination"
+    },
+    {
+      "id": "p-west",
+      "label": "West promenade junction",
+      "building": null,
+      "x": 900,
+      "y": 580,
+      "kind": "junction"
+    },
+    {
+      "id": "p-talbert",
+      "label": "Talbert promenade junction",
+      "building": null,
+      "x": 820,
+      "y": 580,
+      "kind": "junction"
+    },
+    {
+      "id": "p-capen",
+      "label": "Capen plaza junction",
+      "building": null,
+      "x": 1145,
+      "y": 580,
+      "kind": "junction"
+    },
+    {
+      "id": "p-plaza",
+      "label": "Founders Plaza junction",
+      "building": null,
+      "x": 1270,
+      "y": 565,
+      "kind": "junction"
+    },
+    {
+      "id": "p-obrian",
+      "label": "O’Brian promenade junction",
+      "building": null,
+      "x": 1370,
+      "y": 490,
+      "kind": "junction"
+    },
+    {
+      "id": "p-mid",
+      "label": "Central promenade junction",
+      "building": null,
+      "x": 1600,
+      "y": 490,
+      "kind": "junction"
+    },
+    {
+      "id": "p-east",
+      "label": "East promenade junction",
+      "building": null,
+      "x": 1780,
+      "y": 490,
+      "kind": "junction"
+    },
+    {
+      "id": "p-su",
+      "label": "Union walkway junction",
+      "building": null,
+      "x": 1870,
+      "y": 550,
+      "kind": "junction"
+    },
+    {
+      "id": "p-lockwood",
+      "label": "Lockwood walkway junction",
+      "building": null,
+      "x": 1850,
+      "y": 620,
+      "kind": "junction"
+    }
+  ],
+  "edges": [
+    {
+      "id": "cp-inner-east",
+      "a": "cp-lobby",
+      "b": "cp-east",
+      "label": "Capen east corridor",
+      "baseTimeS": 30,
+      "lengthM": 38,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "cp-inner-south",
+      "a": "cp-lobby",
+      "b": "cp-south",
+      "label": "Capen south corridor",
+      "baseTimeS": 30,
+      "lengthM": 38,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "cp-inner-west",
+      "a": "cp-lobby",
+      "b": "cp-west",
+      "label": "Capen west corridor",
+      "baseTimeS": 26,
+      "lengthM": 34,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "talbert-link",
+      "a": "t-east",
+      "b": "cp-west",
+      "label": "Talbert–Capen connector",
+      "baseTimeS": 24,
+      "lengthM": 30,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "talbert-east",
+      "a": "t-lobby",
+      "b": "t-east",
+      "label": "Talbert east corridor",
+      "baseTimeS": 24,
+      "lengthM": 32,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "talbert-south",
+      "a": "t-lobby",
+      "b": "t-south",
+      "label": "Talbert south corridor",
+      "baseTimeS": 20,
+      "lengthM": 26,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "capen-norton",
+      "a": "cp-east",
+      "b": "n-west",
+      "label": "Capen–Norton connector",
+      "baseTimeS": 25,
+      "lengthM": 32,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "norton-west",
+      "a": "n-west",
+      "b": "n-lobby",
+      "label": "Norton west corridor",
+      "baseTimeS": 35,
+      "lengthM": 45,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "norton-east",
+      "a": "n-lobby",
+      "b": "n-east",
+      "label": "Norton east corridor",
+      "baseTimeS": 35,
+      "lengthM": 45,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "norton-south",
+      "a": "n-lobby",
+      "b": "n-south",
+      "label": "Norton south corridor",
+      "baseTimeS": 25,
+      "lengthM": 32,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "norton-knox",
+      "a": "n-east",
+      "b": "k-west",
+      "label": "Norton–Knox connector",
+      "baseTimeS": 10,
+      "lengthM": 13,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "knox-west",
+      "a": "k-west",
+      "b": "k-lobby",
+      "label": "Knox west corridor",
+      "baseTimeS": 24,
+      "lengthM": 31,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "knox-east",
+      "a": "k-lobby",
+      "b": "k-east",
+      "label": "Knox east corridor",
+      "baseTimeS": 26,
+      "lengthM": 33,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "knox-union",
+      "a": "k-east",
+      "b": "su-west",
+      "label": "Knox–Union connector",
+      "baseTimeS": 100,
+      "lengthM": 120,
+      "outdoorM": 0,
+      "points": [
+        [
+          1555,
+          410
+        ],
+        [
+          1640,
+          445
+        ],
+        [
+          1756,
+          445
+        ],
+        [
+          1756,
+          410
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "union-west",
+      "a": "su-west",
+      "b": "su-lobby",
+      "label": "Union west corridor",
+      "baseTimeS": 30,
+      "lengthM": 39,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "union-south",
+      "a": "su-lobby",
+      "b": "su-south",
+      "label": "Union south corridor",
+      "baseTimeS": 20,
+      "lengthM": 27,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "union-lockwood",
+      "a": "su-south",
+      "b": "l-north",
+      "label": "Union–Lockwood connector",
+      "baseTimeS": 90,
+      "lengthM": 110,
+      "outdoorM": 0,
+      "points": [
+        [
+          1920,
+          445
+        ],
+        [
+          1975,
+          480
+        ],
+        [
+          2030,
+          535
+        ],
+        [
+          1975,
+          590
+        ],
+        [
+          1900,
+          620
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "lockwood-inner",
+      "a": "l-north",
+      "b": "l-lobby",
+      "label": "Lockwood entry corridor",
+      "baseTimeS": 30,
+      "lengthM": 39,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "norton-obrian",
+      "a": "n-south",
+      "b": "o-north",
+      "label": "Norton–O’Brian connector",
+      "baseTimeS": 85,
+      "lengthM": 100,
+      "outdoorM": 0,
+      "points": [
+        [
+          1250,
+          430
+        ],
+        [
+          1340,
+          430
+        ],
+        [
+          1340,
+          525
+        ],
+        [
+          1390,
+          525
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "obrian-north",
+      "a": "o-north",
+      "b": "o-lobby",
+      "label": "O’Brian north corridor",
+      "baseTimeS": 25,
+      "lengthM": 33,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "obrian-east",
+      "a": "o-lobby",
+      "b": "o-east",
+      "label": "O’Brian east corridor",
+      "baseTimeS": 30,
+      "lengthM": 40,
+      "outdoorM": 0,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "capen-exit",
+      "a": "cp-south",
+      "b": "p-capen",
+      "label": "Capen south approach",
+      "baseTimeS": 12,
+      "lengthM": 16,
+      "outdoorM": 16,
+      "points": [
+        [
+          1045,
+          563
+        ],
+        [
+          1045,
+          580
+        ],
+        [
+          1145,
+          580
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "capen-west-exit",
+      "a": "cp-west",
+      "b": "p-west",
+      "label": "Capen west approach",
+      "baseTimeS": 22,
+      "lengthM": 30,
+      "outdoorM": 30,
+      "points": [
+        [
+          953,
+          500
+        ],
+        [
+          930,
+          500
+        ],
+        [
+          930,
+          580
+        ],
+        [
+          900,
+          580
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "talbert-exit",
+      "a": "t-south",
+      "b": "p-talbert",
+      "label": "Talbert south approach",
+      "baseTimeS": 8,
+      "lengthM": 11,
+      "outdoorM": 11,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "west-walk",
+      "a": "p-talbert",
+      "b": "p-west",
+      "label": "West promenade",
+      "baseTimeS": 20,
+      "lengthM": 27,
+      "outdoorM": 27,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "capen-walk",
+      "a": "p-west",
+      "b": "p-capen",
+      "label": "Capen promenade",
+      "baseTimeS": 50,
+      "lengthM": 67,
+      "outdoorM": 67,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "plaza-west",
+      "a": "p-capen",
+      "b": "p-plaza",
+      "label": "Founders Plaza · west",
+      "baseTimeS": 20,
+      "lengthM": 27,
+      "outdoorM": 27,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "plaza-east",
+      "a": "p-plaza",
+      "b": "p-obrian",
+      "label": "Founders Plaza · east",
+      "baseTimeS": 18,
+      "lengthM": 24,
+      "outdoorM": 24,
+      "points": [
+        [
+          1270,
+          565
+        ],
+        [
+          1270,
+          490
+        ],
+        [
+          1370,
+          490
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "promenade-central",
+      "a": "p-obrian",
+      "b": "p-mid",
+      "label": "Founders Promenade · central",
+      "baseTimeS": 42,
+      "lengthM": 57,
+      "outdoorM": 57,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "promenade-east",
+      "a": "p-mid",
+      "b": "p-east",
+      "label": "Founders Promenade · east",
+      "baseTimeS": 38,
+      "lengthM": 51,
+      "outdoorM": 51,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "union-walk",
+      "a": "p-east",
+      "b": "p-su",
+      "label": "Union south walkway",
+      "baseTimeS": 21,
+      "lengthM": 28,
+      "outdoorM": 28,
+      "points": [
+        [
+          1780,
+          490
+        ],
+        [
+          1870,
+          490
+        ],
+        [
+          1870,
+          550
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "lockwood-approach",
+      "a": "p-su",
+      "b": "l-north",
+      "label": "Lockwood north approach",
+      "baseTimeS": 22,
+      "lengthM": 30,
+      "outdoorM": 30,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "union-entry",
+      "a": "p-east",
+      "b": "su-west",
+      "label": "Union west approach",
+      "baseTimeS": 24,
+      "lengthM": 32,
+      "outdoorM": 32,
+      "points": [
+        [
+          1780,
+          490
+        ],
+        [
+          1720,
+          490
+        ],
+        [
+          1720,
+          410
+        ],
+        [
+          1756,
+          410
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "obrian-entry",
+      "a": "p-obrian",
+      "b": "o-north",
+      "label": "O’Brian north approach",
+      "baseTimeS": 10,
+      "lengthM": 14,
+      "outdoorM": 14,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "obrian-walk",
+      "a": "o-east",
+      "b": "p-mid",
+      "label": "O’Brian east walkway",
+      "baseTimeS": 22,
+      "lengthM": 30,
+      "outdoorM": 30,
+      "points": [
+        [
+          1545,
+          590
+        ],
+        [
+          1570,
+          590
+        ],
+        [
+          1570,
+          490
+        ],
+        [
+          1600,
+          490
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "lockwood-west-walk",
+      "a": "p-mid",
+      "b": "p-lockwood",
+      "label": "Library west walkway",
+      "baseTimeS": 58,
+      "lengthM": 78,
+      "outdoorM": 78,
+      "points": [
+        [
+          1600,
+          490
+        ],
+        [
+          1800,
+          490
+        ],
+        [
+          1850,
+          540
+        ],
+        [
+          1850,
+          620
+        ]
+      ],
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    },
+    {
+      "id": "lockwood-west-entry",
+      "a": "p-lockwood",
+      "b": "l-north",
+      "label": "Library north approach",
+      "baseTimeS": 15,
+      "lengthM": 20,
+      "outdoorM": 20,
+      "points": null,
+      "verification": "unverified",
+      "weightSource": "synthetic-assumption",
+      "floor": null,
+      "direction": "both"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "capen",
+      "name": "Capen Hall",
+      "short": "Capen",
+      "x": 1037,
+      "y": 392,
+      "points": "954,300 1130,300 1130,563 954,563"
+    },
+    {
+      "id": "talbert",
+      "name": "Talbert Hall",
+      "short": "Talbert",
+      "x": 814,
+      "y": 467,
+      "points": "750,416 815,416 815,447 897,447 897,503 870,503 870,563 750,563"
+    },
+    {
+      "id": "norton",
+      "name": "Norton Hall",
+      "short": "Norton",
+      "x": 1255,
+      "y": 320,
+      "points": "1130,300 1394,300 1394,358 1366,358 1366,420 1190,420 1190,476 1130,476"
+    },
+    {
+      "id": "knox",
+      "name": "Knox Hall",
+      "short": "Knox",
+      "x": 1480,
+      "y": 325,
+      "points": "1425,296 1548,296 1562,314 1562,432 1542,462 1400,462 1370,434 1370,420 1394,420 1394,358 1425,358"
+    },
+    {
+      "id": "student_union",
+      "name": "Student Union",
+      "short": "Student Union",
+      "x": 1885,
+      "y": 320,
+      "points": "1760,200 1890,200 1890,221 1947,221 2010,266 2040,316 2040,445 1757,445 1757,313 1760,313"
+    },
+    {
+      "id": "obrian",
+      "name": "O’Brian Hall",
+      "short": "O’Brian",
+      "x": 1425,
+      "y": 558,
+      "points": "1364,516 1507,516 1507,546 1545,546 1545,650 1310,650 1310,590 1335,590 1335,540 1364,540"
+    },
+    {
+      "id": "lockwood",
+      "name": "Lockwood Library",
+      "short": "Lockwood",
+      "x": 1954,
+      "y": 752,
+      "points": "1856,535 2032,535 2032,780 1856,780"
+    }
+  ],
+  "provenance": {
+    "basemap": "data/derived/ub_north_capen/capen_centered_study_area_basemap.png",
+    "basemapSource": "https://www.buffalo.edu/administrative-services/managing-facilities/planning-designing-and-construction/campus-maps.html",
+    "floorPlanIndex": "editor/maps.json",
+    "note": "Approximate building placement follows the official basemap. All node locations, connectivity, lengths, walking times and indoor classifications are synthetic hypotheses, not field-verified campus data. The diagram is not a floor plan."
+  }
+}

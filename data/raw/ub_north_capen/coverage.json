@@ -1,0 +1,213 @@
+{
+  "collection_date_local": "2026-11-28",
+  "timezone": "America/New_York",
+  "scope": "Seven primary Capen-area buildings with indoor references; NSC retained as supplemental",
+  "complete_current_building_plan_sets_obtained": false,
+  "field_verified": false,
+  "buildings": [
+    {
+      "id": "capen",
+      "name": "Capen Hall",
+      "public_library_plan_floors": [
+        "2",
+        "3",
+        "4"
+      ],
+      "plan_coverage": "Silverman Library on floors 2 and 3; Special Collections area on floor 4. Not every room or the whole building.",
+      "public_plan_vintage": "Library maps visibly marked UPDATED: 01/02/2025",
+      "historical_diagram_floors": [
+        "G",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "historical_source": "historical/capen_talbert_norton_construction_wayfinding.pdf",
+      "historical_vintage": "2020 construction period",
+      "current_plan_gaps": "Current ground/first/fifth-floor plans and complete non-library areas; reconcile 2020 construction diagrams with later renovations.",
+      "entrance_map": "buildings/capen/accessible_entrance_map.png",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": true,
+      "additional_historical_plan_floors": [
+        "G",
+        "1"
+      ],
+      "additional_historical_source": "historical/capen_undergraduate_library_1991.pdf",
+      "additional_historical_vintage": "1993 workbook, PDF pages 13/14, printed pages 6/7; map bears CBP 6.1991"
+    },
+    {
+      "id": "talbert",
+      "name": "Talbert Hall",
+      "public_library_plan_floors": [],
+      "historical_diagram_floors": [
+        "G",
+        "1",
+        "2"
+      ],
+      "historical_source": "historical/capen_talbert_norton_construction_wayfinding.pdf",
+      "historical_vintage": "2020 construction period",
+      "current_plan_gaps": "No current complete indoor floor plans obtained. Historical diagrams are partial wayfinding references, not as-built plans.",
+      "entrance_map": "buildings/talbert/accessible_entrance_map.png",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": true
+    },
+    {
+      "id": "norton",
+      "name": "Norton Hall",
+      "public_library_plan_floors": [],
+      "historical_diagram_floors": [
+        "G",
+        "1",
+        "2"
+      ],
+      "historical_source": "historical/capen_talbert_norton_construction_wayfinding.pdf",
+      "historical_vintage": "2020 construction period",
+      "current_plan_gaps": "No current complete indoor floor plans obtained. Construction zones and route restrictions in the old map are historical.",
+      "entrance_map": "buildings/norton/accessible_entrance_map.png",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": true
+    },
+    {
+      "id": "knox",
+      "name": "Knox Lecture Hall",
+      "event_diagram_floors": [
+        "G",
+        "1"
+      ],
+      "event_source": "events/science_exploration_knox_nsc_maps.pdf",
+      "event_vintage": "PDF creation metadata: 2012-03-05; hosted under a 2025 upload path. Revision date unconfirmed.",
+      "current_plan_gaps": "No current complete indoor plan obtained; diagrams show selected lecture rooms and corridor directions only.",
+      "entrance_map": "buildings/knox/accessible_entrance_map.png",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": true,
+      "single_room_supplements": {
+        "rooms": [
+          "20",
+          "104"
+        ],
+        "files": [
+          "buildings/knox/room_plans/Knox_104.pdf",
+          "buildings/knox/room_plans/Knox-20-xinhe.pdf",
+          "buildings/knox/room_plans/Knox20Layout.pdf"
+        ],
+        "files_visually_reviewed": true,
+        "whole_floor_coverage": false,
+        "drawing_revision_date_confirmed": false,
+        "notes": "Knox 104 room layout/seating chart; two seating-number versions for Knox 20. Not corridor or inter-floor evidence."
+      }
+    },
+    {
+      "id": "nsc",
+      "name": "Natural Sciences Complex",
+      "event_diagram_floors": [
+        "200-series teaching area; floor designation inferred, not explicitly labeled"
+      ],
+      "event_source": "events/science_exploration_knox_nsc_maps.pdf",
+      "event_vintage": "PDF creation metadata: 2012-03-05; hosted under a 2025 upload path. Revision date unconfirmed.",
+      "current_plan_gaps": "Only a simplified teaching-area corridor diagram obtained; all complete current floor plans remain missing.",
+      "entrance_map": "buildings/nsc/accessible_entrance_map.png",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": false
+    },
+    {
+      "id": "student_union",
+      "name": "Student Union",
+      "event_diagram_floors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "event_vintage": "Images linked on a 2026 event page; floors 1 and 2 visibly contain Summer 2025 Construction Area labels.",
+      "plan_coverage": "Event wayfinding images with selected rooms, stairs, elevators and connections. Not a verified complete building plan set.",
+      "current_plan_gaps": "Complete current layouts and confirmation of former construction areas and connection endpoints.",
+      "entrance_map": "buildings/student_union/accessible_entrance_map.png",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": true
+    },
+    {
+      "id": "lockwood",
+      "name": "Lockwood Memorial Library",
+      "public_library_plan_floors": [
+        "B",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "public_plan_vintage": "Maps visibly marked UPDATED: 01/02/2025",
+      "plan_coverage": "All six floor maps listed on the public library index were obtained. Visitor navigation plans, not full architectural as-built drawings.",
+      "current_plan_gaps": "Verify current passage availability, restricted areas and geometry/scale before route digitization.",
+      "entrance_map": "buildings/lockwood/accessible_entrance_map.png",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": true
+    },
+    {
+      "id": "obrian",
+      "name": "O'Brian Hall",
+      "public_library_plan_floors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detailed_library_plan_floors": [
+        "2",
+        "3",
+        "5",
+        "6",
+        "7"
+      ],
+      "public_plan_vintage": {
+        "2": "2025-08-26",
+        "3": "2025-08-26",
+        "4": "2022-08-15",
+        "5": "2026-09-03",
+        "6": "2026-09-03",
+        "7": "2026-08-26"
+      },
+      "plan_coverage": "Law Library areas. Floor 4 is a CLOSED sheet with perimeter/vertical circulation only, not a detailed interior layout.",
+      "current_plan_gaps": "Ground/basement, first-floor and non-library areas not obtained.",
+      "complete_current_building_plan_set": false,
+      "primary_study_building": true,
+      "entrance_map": "buildings/obrian/accessible_entrance_map.png"
+    }
+  ],
+  "date_rules": [
+    "Retrieval date and HTTP Last-Modified do not establish a drawing's revision date.",
+    "A source linked today may contain historical geometry or construction information.",
+    "Accessible entrance maps have no confirmed current drawing revision date; a 2026 webpage date is not proof of map geometry currency."
+  ],
+  "excluded_search_hits": [
+    {
+      "url": "https://www.dasny.org/index.php/opportunities/rfps-bids/2025/suny-new-paltz-capen-hall-renovations-cm-build",
+      "reason": "Capen Hall at SUNY New Paltz, not University at Buffalo; no drawings from this project were included."
+    },
+    {
+      "url": "https://hayesbuild.com/wp-content/uploads/2025/09/Drawings.pdf",
+      "reason": "Search match is a Furnas 514 laboratory renovation, not complete floor plans of the seven selected buildings; not included."
+    },
+    {
+      "url": "https://lavertylab.org/attachments/Knox%20floor%20plan%20%281%29.pdf",
+      "reason": "Knox Hall at New Mexico State University, not UB. Excluded."
+    }
+  ],
+  "official_access_policy": "https://www.buffalo.edu/administrative-services/managing-facilities/planning-designing-and-construction/psi/ub-building-floor-plans.html",
+  "next_step_for_complete_plans": "The UB policy directs student project floor-plan requests through the professor, using the university's formal request process. No request was sent or submitted.",
+  "last_updated_local": "2026-11-29",
+  "acceptance_criterion": "Public indoor plans or historical wayfinding for seven nearby buildings; old sources accepted by the user. Complete all-floor architectural sets remain a separate unresolved requirement.",
+  "primary_building_ids": [
+    "capen",
+    "talbert",
+    "norton",
+    "knox",
+    "student_union",
+    "obrian",
+    "lockwood"
+  ],
+  "supplemental_building_ids": [
+    "nsc"
+  ]
+}

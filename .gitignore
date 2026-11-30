@@ -1,0 +1,38 @@
+.venv/
+.venv-macos/
+.venv-linux/
+__pycache__/
+*.pyc
+data/runtime/
+
+# Machine-specific configuration and local state
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-*
+*.log
+.DS_Store
+Thumbs.db
+
+# Original downloaded archives stay local; keep source URLs and metadata.
+/data/raw/*
+!/data/raw/ub_north_capen/
+/data/raw/ub_north_capen/*
+!/data/raw/ub_north_capen/*.json
+
+# Keep the assets needed by the app and its reference viewer.
+/data/derived/ub_north_capen/*
+!/data/derived/ub_north_capen/indoor_pages/
+!/data/derived/ub_north_capen/indoor_index.json
+!/data/derived/ub_north_capen/capen_centered_study_area_basemap.png
+/七栋楼室内参考图册.pdf
+/地图资料目录.html
+
+# Local verification output; keep fixtures and one product screenshot.
+/data/testing/*
+!/data/testing/README.md
+!/data/testing/ui-smoke-test.pending.json
+!/data/testing/campusway-navigation.jpg
+/data/experiments/python-grid-*.json
+/data/experiments/synthetic-grid-*.json
