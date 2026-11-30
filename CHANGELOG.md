@@ -2,7 +2,14 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
-## 2026-11-30 — Phase 3: research evaluation
+## 2026-11-30 — Phase 4: engineering checks and versioning
+
+- Added GitHub Actions for Windows, Linux and native macOS: locked installation, English guard, dataset reproducibility, backend/frontend/launcher tests, replay, evaluation smoke check and service lifecycle/persistence.
+- Defined dataset/session version compatibility and rejection of unknown schemas. Legacy sessions default to standard preferences.
+- Added an explicit desktop Mac checklist. Automated runner validation and manual Finder validation are recorded separately; desktop observations remain pending.
+- Evaluation follow-up: timed Dijkstra now stops at the goal, matching A*'s point-to-point query scope; the correctness oracle still builds a full tree outside timing. The earlier baseline remains available in commit `7054478`; a regenerated baseline records the corrected source revision.
+
+## 2026-11-30 — Phase 3: research evaluation (`71b341c`, `7054478`)
 
 - Added a multi-size, multi-seed, repeated evaluation runner with seeded method-order shuffling and warmups.
 - Covered localized closures/congestion, reopening and distributed changes at configurable fractions.

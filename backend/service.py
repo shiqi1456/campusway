@@ -64,6 +64,8 @@ class RoutingService:
         return Session(str(uuid4()), graph, {e: {'closed': False, 'delayS': 0.0} for e in graph.edges}, origin, destination)
 
     def _restore(self, state):
+        if state.get('stateSchemaVersion', 1) not in (1, 2):
+            raise ServiceError(409, 'Unsupported session schema version. Start a new session; saved data is preserved.')
         if state['datasetSha256'] != self.dataset_sha:
             raise ServiceError(409, 'Stored graph belongs to another dataset version. Start a new session.')
         session = self._new_session(state['origin'], state['destination'])
@@ -105,7 +107,7 @@ class RoutingService:
         return result
 
     def _state(self, session):
-        return {'id': session.id, 'revision': session.revision, 'graphVersion': session.graph.version,
+        return {'stateSchemaVersion': 2, 'id': session.id, 'revision': session.revision, 'graphVersion': session.graph.version,
                 'datasetSha256': self.dataset_sha, 'origin': session.origin, 'destination': session.destination,
                 'conditions': session.conditions, 'penalty': session.penalty, 'weather': session.weather,
                 'record': session.record, 'preferences': session.preferences}

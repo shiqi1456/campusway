@@ -23,3 +23,14 @@ The current campus → building → floor → node model is a data hierarchy. Se
 Add automated checks for Python on Windows, macOS and Linux, plus frontend view tests. Version dataset schemas and document compatible session migrations. Create a small release checklist covering clean-checkout startup, missing map references, offline behavior, vertical closures and export/replay. Run a native Mac test before marking macOS as verified.
 
 Recommended immediate deliverable: one documented, field-verified multi-floor route, with a reproducible closure/elevator-outage scenario and an algorithm comparison report.
+
+## Status snapshot — 2026-11-30
+
+| Phase | Implemented | Evidence still pending |
+| --- | --- | --- |
+| 1. Verified pilot | English collection checklist, empty template, verified-only evidence gate (`ea54a1d`) | Physical observations, measurements and a second walkthrough |
+| 2. Constraints | Stairs/elevator preferences, service intervals, outages, persistence and tests (`2fad6a6`) | Actual opening-hour and accessibility evidence |
+| 3. Evaluation | Repeated multi-size/seed/fraction runner, separate memory replay, versioned JSON/CSV (`71b341c`, `7054478`) | Larger held-out workloads and independent replication |
+| 4. Engineering | Cross-platform CI, schema compatibility rules, English guard and native launcher smoke test | CI results to be recorded; desktop Finder validation remains pending |
+
+The plan above is retained as the original milestone intent. Later status snapshots and CHANGELOG.md document actual progress without rewriting prior updates. Current data remain synthetic until physical evidence passes review.

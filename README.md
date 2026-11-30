@@ -87,3 +87,13 @@ Backend tests compare results with independent shortest-path checks and cover co
 The v2 dataset is generated reproducibly by `scripts/build_hierarchical_dataset.py`; v1 remains unchanged for regression/replay. Changing dataset versions starts a new browser session rather than reinterpreting old graph state. Older sessions remain in the local database.
 
 The next milestone is a small field-verified network with documented entrances, floors, connections and measured edge weights. See [ROADMAP.md](ROADMAP.md) for the implementation and research plan.
+
+## Milestone history and validation
+
+See [CHANGELOG.md](CHANGELOG.md) for append-only milestone notes and [the commit history](https://github.com/shiqi1456/campusway/commits/main/) for exact changes. Current project-owned text is English-only; historical revisions remain intact.
+
+Route preferences support Avoid stairs, Prefer elevators, simulated time, service intervals and elevator outages. These are demo constraints, not actual UB operating hours or accessibility guarantees.
+
+Run `python -m backend.evaluate` for the repeated synthetic evaluation. Versioned baseline reports are in `data/experiments/evaluation-baseline.json` and `.csv`. Timing and traced-memory replays are separate; see the report limitations.
+
+Field collection: [FIELD_PILOT.md](docs/FIELD_PILOT.md). Dataset/session policy: [DATA_VERSIONING.md](docs/DATA_VERSIONING.md). Native desktop Mac checklist: [MAC_VALIDATION.md](docs/MAC_VALIDATION.md). Automated cross-platform results: [GitHub Actions](https://github.com/shiqi1456/campusway/actions).

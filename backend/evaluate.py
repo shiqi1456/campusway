@@ -57,7 +57,7 @@ def run_method(data, batches, method, *, validate=True, collect=True):
         graph_ms=(perf_counter()-before)*1000
         before=perf_counter()
         if method in ('dijkstra','astar'):
-            result=fresh_search(graph,start,goal,astar=method=='astar',full=method=='dijkstra')
+            result=fresh_search(graph,start,goal,astar=method=='astar')
         elif method=='lpa':
             if index==0:
                 planner=LPAStar(graph,start,goal)
@@ -114,6 +114,7 @@ def evaluate(sizes, seeds, fractions, repeats, updates, warmups):
             'configuration':{'sizes':sizes,'seeds':seeds,'fractions':fractions,'repeats':repeats,'updates':updates,'warmups':warmups},
             'correctnessPassed':all(r['correctnessPassed'] for r in runs),'runs':runs,
             'limitations':['Synthetic grids; no measured campus travel claims.',
+                          'Timed Dijkstra and A* both stop at the goal; the untimed oracle builds a full Dijkstra tree.',
                           'Kernel timing includes planner initialization/maintenance/search/path extraction; graph-update time is separate.',
                           'Correctness oracle and HTTP/SQLite/UI are outside kernel timing.',
                           'Memory is a separate replay of traced Python allocations including Graph/planner construction; excludes input data, native memory and process RSS.',
