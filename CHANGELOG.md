@@ -5,6 +5,7 @@ Entries are appended per milestone. Completed work, validation and external evid
 ## 2026-11-30 — Phase 4: engineering checks and versioning
 
 - The first cross-platform lifecycle run exposed missing preference application on initial route queries. Fixed it and added first-query regression coverage; subsequent CI runs must pass before native automated validation is marked complete.
+- A subsequent Linux lifecycle run exposed a POSIX TIME_WAIT false port-conflict on immediate restart. The startup probe now uses POSIX SO_REUSEADDR, matching the backend socket while preserving refusal to take over a live listener.
 
 - Added GitHub Actions for Windows, Linux and native macOS: locked installation, English guard, dataset reproducibility, backend/frontend/launcher tests, replay, evaluation smoke check and service lifecycle/persistence.
 - Defined dataset/session version compatibility and rejection of unknown schemas. Legacy sessions default to standard preferences.

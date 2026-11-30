@@ -16,7 +16,7 @@ function confirmAction(title,body,label='Confirm'){
 }
 function saveLocal(){
   try{localStorage.setItem(STORAGE,JSON.stringify(exportProject(project,catalog)));$('save-state').textContent='Draft saved automatically';}
-  catch{$('save-state').textContent='Local save failed · Please export';toast('Browser storage is unavailable or full. Export JSON。',true);}
+  catch{$('save-state').textContent='Local save failed · Please export';toast('Browser storage is unavailable or full. Export JSON. ',true);}
 }
 function commit(before=copy(project)){
   if(JSON.stringify(before)===JSON.stringify(project))return;
@@ -93,7 +93,7 @@ function renderInspector(){
     content+=field('Node name','label',item.label,'maxlength="160" required')+selectField('Node type','type',NODE_TYPES,item.type)+selectField('Building','buildingId',buildings,item.buildingId)+`<div class="form-note">Floor:${escape(item.floor)}<br>Image coordinates:${item.x.toFixed(4)}, ${item.y.toFixed(4)}<br>In Select / Move mode, drag a node to adjust its position.</div>`;
   }else{
     const a=project.nodes.find(n=>n.id===item.from),b=project.nodes.find(n=>n.id===item.to);
-    content+=field('Passage name','label',item.label,'maxlength="160" required')+`<div class="form-note">Start:${escape(a.label)}<br>End:${escape(b.label)}<br>Polyline points:${item.points.length}（including endpoints)</div>`+selectField('Passage type','kind',EDGE_KINDS,item.kind)+selectField('Direction','direction',DIRECTIONS,item.direction)+selectField('Connection verification','connectionVerification',VERIFICATIONS,item.connectionVerification)+selectField('Current availability','availability',AVAILABILITY,item.availability)+field('Verification date','verifiedAt',item.verifiedAt,'type="date"')+`<label class="field">Connection evidence<textarea name="evidence" maxlength="2000" placeholder="For example: a dated walkthrough or reliable current evidence">${escape(item.evidence)}</textarea><small>A verified connection does not establish measured length. Historical drawings do not prove current availability.</small></label>`+
+    content+=field('Passage name','label',item.label,'maxlength="160" required')+`<div class="form-note">Start:${escape(a.label)}<br>End:${escape(b.label)}<br>Polyline points:${item.points.length}(including endpoints)</div>`+selectField('Passage type','kind',EDGE_KINDS,item.kind)+selectField('Direction','direction',DIRECTIONS,item.direction)+selectField('Connection verification','connectionVerification',VERIFICATIONS,item.connectionVerification)+selectField('Current availability','availability',AVAILABILITY,item.availability)+field('Verification date','verifiedAt',item.verifiedAt,'type="date"')+`<label class="field">Connection evidence<textarea name="evidence" maxlength="2000" placeholder="For example: a dated walkthrough or reliable current evidence">${escape(item.evidence)}</textarea><small>A verified connection does not establish measured length. Historical drawings do not prove current availability.</small></label>`+
     field('Passage length (m)','lengthM',item.lengthM,'type="number" min="0.001" step="any" placeholder="Unknown; leave blank"')+field('Baseline walking time (s)','baseTimeS',item.baseTimeS,'type="number" min="0.001" step="any" placeholder="Unknown; leave blank"')+field('Outdoor length (m)','outdoorLengthM',item.outdoorLengthM,'type="number" min="0" step="any" placeholder="Unknown; leave blank"')+selectField('Length / time source','weightSource',WEIGHT_SOURCES,item.weightSource)+`<label class="field">Length / time evidence<textarea name="weightEvidence" maxlength="2000" placeholder="Record the measurement method, calibration basis or explicit experimental assumption">${escape(item.weightEvidence)}</textarea><small>This tool does not infer real distances from pixel lengths.</small></label>`;
   }
   content+=`<label class="field">Notes<textarea name="notes" maxlength="2000" placeholder="Record questions to verify">${escape(item.notes)}</textarea></label><p class="form-error" id="form-error" role="alert" hidden></p><div class="form-actions"><button type="submit" class="primary">Save properties</button><button type="button" id="delete-object" class="danger">Delete</button></div><button type="button" id="discard-form" class="text-button" hidden style="margin-top:14px">Discard changes</button>`;
@@ -115,12 +115,12 @@ function saveProperties(event){
 async function deleteSelection(){
   const item=getSelected();if(!item)return;
   const linked=selected.type==='node'?project.edges.filter(e=>e.from===item.id||e.to===item.id).length:0;
-  if(!await confirmAction('Delete this annotation?',`Delete annotation: ${item.label}”。${linked?`Also remove its ${linked} connected passages.`:''}\nUndo can restore this deletion.`,'Delete'))return;
+  if(!await confirmAction('Delete this annotation?',`Delete annotation: ${item.label}". ${linked?`Also remove its ${linked} connected passages.`:''}\nUndo can restore this deletion.`,'Delete'))return;
   mutate(()=>{if(selected.type==='node')removeNode(project,item.id);else project.edges=project.edges.filter(e=>e.id!==item.id);});selected=null;formDirty=false;cancelDraft();renderAll();toast('Deleted; Undo is available.');
 }
 function renderAll(){renderAnnotations();renderList();renderInspector();$('undo').disabled=!history.length;}
 function updateHint(){
-  const hints={select:'Select a node or passage to edit properties; drag nodes to move them.',node:`Click the map to add a node. Default building: ${BUILDINGS[$('building-select').value]}；For shared maps, edit the building in Properties.`,edge:draft?'Click empty space to add bends, then another node to finish;Esc to cancel.':'Click the start node, add bends along the passage, then click the end node.',pan:'Drag to pan, scroll to zoom, or choose Fit to show the whole map.'};
+  const hints={select:'Select a node or passage to edit properties; drag nodes to move them.',node:`Click the map to add a node. Default building: ${BUILDINGS[$('building-select').value]}; For shared maps, edit the building in Properties.`,edge:draft?'Click empty space to add bends, then another node to finish;Esc to cancel.':'Click the start node, add bends along the passage, then click the end node.',pan:'Drag to pan, scroll to zoom, or choose Fit to show the whole map.'};
   $('tool-hint').textContent=hints[tool];$('cancel-draft').hidden=!draft;
 }
 function cancelDraft(){draft=null;pointer=null;renderDraft();updateHint();}
@@ -134,7 +134,7 @@ function renderMapChoices(preferred){
 async function loadMap(id){
   const token=++imageToken;map=catalog.find(m=>m.id===id);selected=null;formDirty=false;imageReady=false;cancelDraft();
   $('map-title').textContent=map.label;$('floor-tag').textContent=`${map.floor} Floor`;
-  $('source-info').textContent=`${map.vintage}。${map.kind}。${map.source_pdf_page?`Source PDF page ${map.source_pdf_page} .`:''}`;
+  $('source-info').textContent=`${map.vintage}. ${map.kind}. ${map.source_pdf_page?`Source PDF page ${map.source_pdf_page} .`:''}`;
   $('source-pdf').href='../'+map.pdf;$('source-web').href=map.source_url;
   $('map-notice').textContent=/2020|1991/.test(map.vintage)?'Historical drawing. Construction areas and connections are historical references; annotations remain unverified.':map.id==='obrian-4'?'This sheet contains only a CLOSED outline notice, insufficient for detailed indoor passages.':'Public reference guide; current conditions are unverified. Old construction or closure notices are not current status.';
   $('floor-image').removeAttribute('href');$('edge-layer').replaceChildren();$('node-layer').replaceChildren();$('loading').hidden=false;$('loading').textContent='Loading source floor reference…';renderList();renderInspector();
@@ -203,12 +203,12 @@ window.addEventListener('beforeunload',event=>{if(formDirty){event.preventDefaul
 $('export-button').onclick=()=>{
   if(!started||!guardForm())return;const errors=validateProject(project,catalog);if(errors.length){toast(errors.join('\n'),true);return;}
   const blob=new Blob([JSON.stringify(exportProject(project,catalog),null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=`ub-route-annotations-${new Date().toISOString().replace(/[:.]/g,'-')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Exported JSON，including nodes, passages and source metadata.');
+  a.href=url;a.download=`ub-route-annotations-${new Date().toISOString().replace(/[:.]/g,'-')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Exported JSON, including nodes, passages and source metadata.');
 };
 $('import-button').onclick=()=>{if(started&&guardForm())$('import-file').click();};
 $('import-file').onchange=async event=>{
   const file=event.target.files[0];event.target.value='';if(!file)return;
-  if(file.size>8*1024*1024){toast('File exceeds 8 MiB，Split the project first.',true);return;}
+  if(file.size>8*1024*1024){toast('File exceeds 8 MiB, Split the project first.',true);return;}
   try{
     const incoming=readProject(JSON.parse(await file.text()),catalog);
     if(!await confirmAction('Import and replace the current draft?',`The file contains ${incoming.nodes.length} nodes and${incoming.edges.length} connected passages.\nThis replaces the current draft; Undo remains available. Export a backup first.`,'Import and replace'))return;
@@ -220,8 +220,8 @@ new ResizeObserver(()=>{if(imageReady)fitMap();}).observe($('canvas-wrap'));
 
 async function start(){
   try{
-    if(location.protocol==='file:')throw new Error('Use Start Annotation Editor.cmd”，Do not open HTML。');
-    const response=await fetch('./maps.json');if(!response.ok)throw new Error('Could not read the map index. Run scripts/prepare_editor_manifest.mjs。');const index=await response.json();catalog=index.maps;
+    if(location.protocol==='file:')throw new Error('Use Start Annotation Editor.cmd", Do not open HTML. ');
+    const response=await fetch('./maps.json');if(!response.ok)throw new Error('Could not read the map index. Run scripts/prepare_editor_manifest.mjs. ');const index=await response.json();catalog=index.maps;
     $('building-select').replaceChildren(...index.primary_building_ids.map(id=>new Option(BUILDINGS[id],id)));
     try{const saved=localStorage.getItem(STORAGE);if(saved){project=readProject(JSON.parse(saved),catalog);$('save-state').textContent='Local draft restored';}else $('save-state').textContent='New draft · No annotations';}
     catch(error){$('save-state').textContent='Local draft not restored';toast(`Could not read the existing draft; it was preserved:${error.message}`,true);}

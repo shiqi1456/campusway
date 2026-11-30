@@ -13,7 +13,7 @@
   "maps": [
     {
       "id": "complex-G-2020",
-      "label": "capen / talbert / norton · Floor G",
+      "label": "Capen / Talbert / Norton · Floor G",
       "building_ids": [
         "capen",
         "talbert",
@@ -37,7 +37,7 @@
     },
     {
       "id": "complex-1-2020",
-      "label": "capen / talbert / norton · Floor 1",
+      "label": "Capen / Talbert / Norton · Floor 1",
       "building_ids": [
         "capen",
         "talbert",
@@ -61,7 +61,7 @@
     },
     {
       "id": "complex-2-2020",
-      "label": "capen / talbert / norton · Floor 2",
+      "label": "Capen / Talbert / Norton · Floor 2",
       "building_ids": [
         "capen",
         "talbert",
@@ -85,7 +85,7 @@
     },
     {
       "id": "complex-3-2020",
-      "label": "capen · Floor 3",
+      "label": "Capen · Floor 3",
       "building_ids": [
         "capen"
       ],
@@ -107,7 +107,7 @@
     },
     {
       "id": "complex-4-2020",
-      "label": "capen · Floor 4",
+      "label": "Capen · Floor 4",
       "building_ids": [
         "capen"
       ],
@@ -129,7 +129,7 @@
     },
     {
       "id": "capen-ugl-1-1991",
-      "label": "capen · Floor 1",
+      "label": "Capen · Floor 1",
       "building_ids": [
         "capen"
       ],
@@ -151,7 +151,7 @@
     },
     {
       "id": "capen-ugl-G-1991",
-      "label": "capen · Floor G",
+      "label": "Capen · Floor G",
       "building_ids": [
         "capen"
       ],
@@ -173,7 +173,7 @@
     },
     {
       "id": "capen-2",
-      "label": "capen · Floor 2",
+      "label": "Capen · Floor 2",
       "building_ids": [
         "capen"
       ],
@@ -195,7 +195,7 @@
     },
     {
       "id": "capen-3",
-      "label": "capen · Floor 3",
+      "label": "Capen · Floor 3",
       "building_ids": [
         "capen"
       ],
@@ -217,7 +217,7 @@
     },
     {
       "id": "lockwood-B",
-      "label": "lockwood · Floor B",
+      "label": "Lockwood · Floor B",
       "building_ids": [
         "lockwood"
       ],
@@ -239,7 +239,7 @@
     },
     {
       "id": "lockwood-1",
-      "label": "lockwood · Floor 1",
+      "label": "Lockwood · Floor 1",
       "building_ids": [
         "lockwood"
       ],
@@ -261,7 +261,7 @@
     },
     {
       "id": "lockwood-2",
-      "label": "lockwood · Floor 2",
+      "label": "Lockwood · Floor 2",
       "building_ids": [
         "lockwood"
       ],
@@ -283,7 +283,7 @@
     },
     {
       "id": "lockwood-3",
-      "label": "lockwood · Floor 3",
+      "label": "Lockwood · Floor 3",
       "building_ids": [
         "lockwood"
       ],
@@ -305,7 +305,7 @@
     },
     {
       "id": "lockwood-4",
-      "label": "lockwood · Floor 4",
+      "label": "Lockwood · Floor 4",
       "building_ids": [
         "lockwood"
       ],
@@ -327,7 +327,7 @@
     },
     {
       "id": "lockwood-5",
-      "label": "lockwood · Floor 5",
+      "label": "Lockwood · Floor 5",
       "building_ids": [
         "lockwood"
       ],
@@ -349,7 +349,7 @@
     },
     {
       "id": "obrian-2",
-      "label": "obrian · Floor 2",
+      "label": "O'Brian · Floor 2",
       "building_ids": [
         "obrian"
       ],
@@ -371,7 +371,7 @@
     },
     {
       "id": "obrian-3",
-      "label": "obrian · Floor 3",
+      "label": "O'Brian · Floor 3",
       "building_ids": [
         "obrian"
       ],
@@ -393,7 +393,7 @@
     },
     {
       "id": "obrian-4",
-      "label": "obrian · Floor 4",
+      "label": "O'Brian · Floor 4",
       "building_ids": [
         "obrian"
       ],
@@ -415,7 +415,7 @@
     },
     {
       "id": "obrian-5",
-      "label": "obrian · Floor 5",
+      "label": "O'Brian · Floor 5",
       "building_ids": [
         "obrian"
       ],
@@ -437,7 +437,7 @@
     },
     {
       "id": "obrian-6",
-      "label": "obrian · Floor 6",
+      "label": "O'Brian · Floor 6",
       "building_ids": [
         "obrian"
       ],
@@ -459,7 +459,7 @@
     },
     {
       "id": "obrian-7",
-      "label": "obrian · Floor 7",
+      "label": "O'Brian · Floor 7",
       "building_ids": [
         "obrian"
       ],
@@ -481,7 +481,7 @@
     },
     {
       "id": "capen-special-4",
-      "label": "capen · Floor 4",
+      "label": "Capen · Floor 4",
       "building_ids": [
         "capen"
       ],
@@ -503,7 +503,7 @@
     },
     {
       "id": "knox-G-1-2012",
-      "label": "knox · Floor G / 1",
+      "label": "Knox · Floor G / 1",
       "building_ids": [
         "knox"
       ],
@@ -530,7 +530,7 @@
     },
     {
       "id": "student-union-1",
-      "label": "student_union · Floor 1",
+      "label": "Student Union · Floor 1",
       "building_ids": [
         "student_union"
       ],
@@ -552,7 +552,7 @@
     },
     {
       "id": "student-union-2",
-      "label": "student_union · Floor 2",
+      "label": "Student Union · Floor 2",
       "building_ids": [
         "student_union"
       ],
@@ -574,7 +574,7 @@
     },
     {
       "id": "student-union-3",
-      "label": "student_union · Floor 3",
+      "label": "Student Union · Floor 3",
       "building_ids": [
         "student_union"
       ],

@@ -45,6 +45,10 @@ def main():
         raise RuntimeError('This port serves another project. Stop it or select a different --port.')
     if not existing:
         with socket.socket() as probe:
+            # POSIX may retain TIME_WAIT sockets after a clean stop. Match
+            # the server's reuse behavior without taking over a live listener.
+            if os.name != 'nt':
+                probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
                 probe.bind(('127.0.0.1', options.port))
             except OSError as error:

@@ -22,14 +22,14 @@
       <div class="stats"><div><strong id="node-count">0</strong><span>Node</span></div><div><strong id="edge-count">0</strong><span>Passage</span></div></div>
       <div class="list-head"><span>Annotations</span><span id="project-count"></span></div>
       <div id="annotation-list" class="annotation-list"></div>
-      <div class="local-note">Drafts save automatically in this browser.<br>After annotating a passage, export a JSON a backup.</div>
+      <div class="local-note">Drafts save automatically in this browser.<br>After annotating a passage, export a JSON backup.</div>
     </aside>
     <section class="map-panel" aria-label="Map annotation area">
       <div class="map-heading"><div><div class="eyebrow">FLOOR PLAN</div><h1 id="map-title">Loading floor reference…</h1></div><span id="floor-tag" class="tag"></span></div>
       <div class="map-notice" id="map-notice">Drawings and current passage conditions are unverified. Historical construction notes do not establish current closures.</div>
       <div class="tools" role="toolbar" aria-label="Annotation tools">
         <div class="tool-group"><button data-tool="select" class="active" aria-pressed="true">Select / Move</button><button data-tool="node" aria-pressed="false">Add node</button><button data-tool="edge" aria-pressed="false">Connect nodes</button><button data-tool="pan" aria-pressed="false">Pan map</button></div>
-        <button id="undo" title="Undo last change (Ctrl+Z）" disabled>Undo</button>
+        <button id="undo" title="Undo last change (Ctrl+Z)" disabled>Undo</button>
       </div>
       <div class="canvas-wrap" id="canvas-wrap">
         <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Floor reference. Use the tools to mark nodes and passages.">
@@ -39,7 +39,7 @@
         <div id="loading" class="loading">Loading source floor reference…</div>
         <div class="zoom-tools"><button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-value">100%</output><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit" title="Fit the whole sheet">Fit</button></div>
       </div>
-      <div class="canvas-footer"><span id="tool-hint">Select a node or passage to edit properties; drag nodes to move them.</span><button id="cancel-draft" class="text-button" hidden>Cancel connection (Esc）</button></div>
+      <div class="canvas-footer"><span id="tool-hint">Select a node or passage to edit properties; drag nodes to move them.</span><button id="cancel-draft" class="text-button" hidden>Cancel connection (Esc)</button></div>
       <div class="legend"><span><i class="legend-node"></i>Node</span><span><i class="legend-line pending"></i>Unverified passage</span><span><i class="legend-line verified"></i>Connection verified</span><span><i class="legend-line closed"></i>Closed</span><span class="legend-note">Image positions do not establish real distances</span></div>
     </section>
     <aside class="inspector panel">
