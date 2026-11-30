@@ -96,7 +96,7 @@ class RoutingService:
         result = []
         for edge_id, edge in session.graph.edges.items():
             condition = session.conditions[edge_id]
-            stairs = edge.get('connectionType') == 'stairs'
+            stairs = edge.get('connectionType') in ('stairs', 'outdoor-steps')
             hours = condition.get('openingHours', [])
             outside_hours = bool(hours) and not any(start <= session.preferences['atMinute'] < end for start, end in hours)
             blocked = condition['closed'] or outside_hours or (stairs and session.preferences['avoidStairs'])
@@ -204,7 +204,7 @@ class RoutingService:
                     'distanceM': sum(e.get('lengthM', 0) for e in selected),
                     'outdoorM': sum(e.get('outdoorM', 0) for e in selected),
                     'floorChanges': sum(e.get('connectionType') in ('stairs', 'elevator') for e in selected),
-                    'stairsSegments': sum(e.get('connectionType')=='stairs' for e in selected),
+                    'stairsSegments': sum(e.get('connectionType') in ('stairs', 'outdoor-steps') for e in selected),
                     'elevatorSegments': sum(e.get('connectionType')=='elevator' for e in selected)}
                 result['levelItinerary'] = route_levels(self.dataset, result['nodes'])
             event.update(revision=candidate.revision, description=request.description, origin=candidate.origin,

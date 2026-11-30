@@ -13,7 +13,9 @@ export function nodeInView(index,node,view){
     node.building===view.buildingId&&node.floorId===view.floorId;
 }
 export function edgeInView(index,edge,view){
-  return nodeInView(index,index.nodes.get(edge.a),view)&&nodeInView(index,index.nodes.get(edge.b),view);
+  const a=index.nodes.get(edge.a),b=index.nodes.get(edge.b);
+  if(view.mode==='campus'&&edge.outdoorM>0&&[a,b].some(n=>n.building===null))return true;
+  return nodeInView(index,a,view)&&nodeInView(index,b,view);
 }
 export function mapBounds(dataset,view){
   const selected=view.mode==='floor'?dataset.buildings.filter(b=>b.id===view.buildingId):dataset.buildings;
@@ -25,6 +27,12 @@ export function mapBounds(dataset,view){
 }
 export function edgeDescription(index,edge,fromId,toId){
   const from=index.nodes.get(fromId),to=index.nodes.get(toId);
+  if(edge.connectionType==='building-passage'){
+    const label=node=>`${index.buildings.get(node.building).short} ${index.floors.get(node.floorId).label}`;
+    const evidence=edge.topologySource==='historical-reference-estimated-endpoint'?'historical reference, estimated endpoint':'estimated distance and time';
+    return `Building passage · ${label(from)} → ${label(to)} · ${evidence}`;
+  }
+  if(edge.connectionType==='outdoor-steps')return `Mapped outdoor steps · ${Math.round(edge.lengthM)} m · estimated time`;
   if(['stairs','elevator'].includes(edge.connectionType))
     return `${edge.connectionType==='stairs'?'Stairs':'Elevator'} · ${index.floors.get(from.floorId).label} → ${index.floors.get(to.floorId).label} · modeled`;
   if(edge.geometryBasis==='osm')return `${edge.pathType==='crossing'?'Mapped crossing':'Mapped walk'} · ${Math.round(edge.lengthM)} m · estimated time`;

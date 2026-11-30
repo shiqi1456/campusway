@@ -3,7 +3,7 @@ from copy import deepcopy
 
 
 def validate_hierarchy(dataset):
-    if dataset.get('schemaVersion') not in (2, 3, 4):
+    if dataset.get('schemaVersion') not in (2, 3, 4, 5):
         raise ValueError('Unsupported campus dataset schema version.')
     campus = dataset['campus']['id']
     buildings = {item['id']: item for item in dataset['buildings']}
@@ -37,6 +37,15 @@ def validate_hierarchy(dataset):
             raise ValueError('Node floor belongs to another building or is missing.')
     for edge in dataset['edges']:
         a, b = nodes[edge['a']], nodes[edge['b']]
+        if edge.get('connectionType') == 'building-passage':
+            if (a['building'] == b['building'] or
+                any(n.get('spaceType') != 'transfer-portal' or not n.get('floorId') for n in (a, b)) or
+                (edge.get('fromFloorId'), edge.get('toFloorId')) != (a['floorId'], b['floorId']) or
+                edge.get('outdoorM') != 0 or not edge.get('sourceUrl')):
+                raise ValueError('Building passage must join sourced portals on explicit floors in different buildings.')
+        if edge.get('connectionType') == 'outdoor-steps':
+            if any(n['building'] is not None for n in (a, b)) or edge.get('outdoorM', 0) <= 0:
+                raise ValueError('Outdoor steps must join outdoor nodes and have an outdoor distance.')
         vertical = edge.get('connectionType') in ('stairs', 'elevator')
         changes_floor = a['building'] is not None and a['building']==b['building'] and a['floorId']!=b['floorId']
         if vertical != changes_floor:

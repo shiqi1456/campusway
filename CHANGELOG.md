@@ -2,6 +2,13 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Floor transfers and connected outdoor expansion
+
+- Activated v5 with 1,948 nodes and 2,290 edges. Added 153 OSM walking segments and split existing ways at shared nodes.
+- Added separate Baldy–Lockwood Level 1 and Lockwood–Clemens Level 2 passage endpoints, reworked the Lockwood public Level 2 arrival and removed two unsupported ground-floor shortcuts.
+- Added four-method API replay for detours, disconnection, reopening and outdoor-stairs avoidance. Preserved the earlier datasets and scenario baselines.
+- The Lockwood outdoor approach and Clemens-side landing placement remain modeled. See [the milestone report](docs/FLOOR_TRANSFERS.md).
+
 ## North Campus mapped walking network
 
 - Added a reproducible OpenStreetMap snapshot and v4 routing data with mapped pedestrian paths, crossings and shared entrance nodes.

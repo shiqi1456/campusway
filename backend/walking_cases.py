@@ -16,11 +16,12 @@ CASES = [
     ('Student Union south entrance to Lockwood','osm-n1060725236','osm-n6856381920','osm-w1092937975-8'),
 ]
 REPORT = ROOT/'data/experiments/mapped-walk-closures.json'
+DATASET = ROOT/'data/datasets/north-campus-mapped-v4.json'
 
 
 def run():
     results = []
-    with TemporaryDirectory() as folder, TestClient(create_app(Path(folder)/'cases.sqlite3')) as client:
+    with TemporaryDirectory() as folder, TestClient(create_app(Path(folder)/'cases.sqlite3', dataset_path=DATASET)) as client:
         dataset = client.get('/api/graph').json()['dataset']
         edges = {e['id']:e for e in dataset['edges']}
 
@@ -61,7 +62,7 @@ def run():
             assert all(restored[m]['seconds']==normal[m]['seconds'] for m in restored)
             results.append(dict(name=name,origin=origin,destination=destination,closedEdge=closed,
                 normal=normal,detour=detour,reopened=restored))
-    return {'datasetSha256':dataset_hash(),'scenarios':results}
+    return {'datasetSha256':dataset_hash(DATASET),'scenarios':results}
 
 
 def main():

@@ -8,7 +8,7 @@ let dataset=null,nodes=[],edges=[],buildings=[],destinations=[],graph=null,condi
 let sessionId=null,revision=0,engine=null,busy=false,historyTotal=0,transport={httpMs:0,serverMs:0};
 const SESSION_KEY='campusway:python-session:v1';
 const routeSummary=result=>result.summary;
-let origin='cp-lobby',destination='l-lobby',previousRoute=null,walkIndex=null,records=[],trial=null;
+let origin='cp-lobby',destination='lockwood-services',previousRoute=null,walkIndex=null,records=[],trial=null;
 let camera={x:0,y:0,s:1},drag=null,dragMoved=false,mapCatalog=[],toastTimer;
 let levels=null,view={mode:'campus',buildingId:'capen',floorId:'capen:G'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -123,7 +123,7 @@ function syncLevelControls(){
   $('view-floor').value=view.floorId;$('view-floor').disabled=!inFloor;
   for(const [id,active] of [['campus-view',!inFloor],['building-view',inFloor]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}
   $('level-context').textContent=inFloor?`${levels.buildings.get(view.buildingId).name} › ${levels.floors.get(view.floorId).label} · modeled nodes, not a floor plan`:`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} routing nodes`;
-  $('map-hint').textContent=inFloor?'Modeled floor · select a place · S: stairs / E: elevator':'Campus network · upper-level segments appear in Building levels';
+  $('map-hint').textContent=inFloor?'S: stairs · E: elevator · P: building passage':'Campus network · upper-level segments appear in Building levels';
 }
 function setFloorView(buildingId,floorId){
   if(!levels)return;view={mode:'floor',buildingId,floorId};syncLevelControls();drawSchematic();fitMap();
@@ -188,7 +188,10 @@ function renderUpdate(){
   $('update-banner').innerHTML=`<span class="action-chip ${esc(action)}">${METHODS[algorithm].toUpperCase()} · ${esc(ACTIONS[action].toUpperCase())}</span><span>${record.phase==='initial'?'Your route is ready. Change a condition to explore replanning.':`${record.changes.length} edge${record.changes.length===1?'':'s'} changed · ${esc(reason)}`}</span><button id="inspect-update">Inspect in Research</button>`;
   $('inspect-update').onclick=()=>activatePage('research');
   if($('backend-status').classList.contains('offline')){$('update-banner').textContent='Backend unavailable. No local route was calculated. The faded route is the last confirmed result.';return;}
-  $('close-segment').disabled=busy||!Number.isFinite(route().cost)||!route().edges.length;
+  const closeButton=$('close-segment');
+  closeButton.disabled=busy||!Number.isFinite(route().cost)||!route().edges.length;
+  const passage=route().edges.find(id=>graph.edges.get(id).connectionType==='building-passage');
+  closeButton.querySelector('strong').textContent=passage?'Close building passage':'Close a route segment';
   $('off-route-delay').disabled=busy||!Number.isFinite(route().cost);
 }
 function renderResearch(){
@@ -244,10 +247,10 @@ function renderMap(){
     if(selected)g.append(el('circle',{cx:0,cy:0,r:18,fill:'#1761eb',opacity:.11}));
     g.append(el('circle',{cx:0,cy:0,r:selected?9:isOrigin?7:5.5,fill:selected?'#1761eb':'white',stroke:isOrigin?'#1761eb':selected?'white':'#9cb6d0','stroke-width':selected?2.5:2}));
     if(selected)g.append(el('circle',{cx:0,cy:0,r:2.8,fill:'white'}));
-    const vertical=place.spaceType==='stairs-landing'||place.spaceType==='elevator-landing';
+    const symbol={'stairs-landing':'S','elevator-landing':'E','transfer-portal':'P'}[place.spaceType];
     const label=view.mode==='floor'?place.spaceType==='stairs-landing'?'Stairs':place.spaceType==='elevator-landing'?'Elevator':place.label.split(' · ').at(-1):levels.buildings.get(place.building).short+(selected||isOrigin?' · '+levels.floors.get(place.floorId).key:'');
     if(selected||isOrigin){const width=label.length*6.7+19,labelY=view.mode==='floor'&&place.kind==='destination'?14:-39;g.append(el('rect',{x:-width/2,y:labelY,width,height:23,rx:6,fill:'white',stroke:'#d4e1ee','stroke-width':1}));g.append(el('text',{x:0,y:labelY+16,'text-anchor':'middle','font-size':12,'font-weight':600,fill:selected?'#1c5ed1':'#52769d'},label));}
-    else if(view.mode==='floor'){g.append(el('text',{x:0,y:22,'text-anchor':'middle','font-size':11,fill:vertical?'#805fb2':'#52769d'},label));if(vertical)g.append(el('text',{x:0,y:4,'text-anchor':'middle','font-size':9,fill:'#805fb2'},place.spaceType==='stairs-landing'?'S':'E'));}
+    else if(view.mode==='floor'){g.append(el('text',{x:0,y:22,'text-anchor':'middle','font-size':11,fill:symbol?'#805fb2':'#52769d'},label));if(symbol)g.append(el('text',{x:0,y:4,'text-anchor':'middle','font-size':9,fill:'#805fb2'},symbol));}
     else{const title=el('title',{},label);g.append(title);}
     places.append(g);
   }
@@ -273,7 +276,12 @@ $('algorithm').onchange=()=>{algorithm=$('algorithm').value;walkIndex=null;rende
 document.querySelectorAll('[data-weather]').forEach(button=>button.onclick=()=>{
   updateConditions(`Simulated ${button.dataset.weather} conditions`,{weather:button.dataset.weather});
 });
-$('close-segment').onclick=()=>{const ids=route().edges;if(!ids.length)return;const id=ids[Math.floor(ids.length/2)];updateConditions(`Closed ${graph.edges.get(id).label}`,{edgeUpdates:[{edgeId:id,closed:true}]});};
+$('close-segment').onclick=()=>{
+  const ids=route().edges;
+  if(!ids.length)return;
+  const id=ids.find(id=>graph.edges.get(id).connectionType==='building-passage')??ids[Math.floor(ids.length/2)];
+  updateConditions(`Closed ${graph.edges.get(id).label}`,{edgeUpdates:[{edgeId:id,closed:true}]});
+};
 $('off-route-delay').onclick=()=>{const used=new Set(route().edges),edge=edges.find(e=>!used.has(e.id)&&!conditions.get(e.id).closed);if(!edge){toast('No open off-route edge is available.');return;}updateConditions(`Added 60 s off-route delay: ${edge.label}`,{edgeUpdates:[{edgeId:edge.id,delayS:conditions.get(edge.id).delayS+60}]});};
 $('reset-conditions').onclick=()=>updateConditions('Reset closures, delays and outdoor penalty',{reset:true});
 function selectedPreferences(){const [hour,minute]=$('route-time').value.split(':').map(Number);return {avoidStairs:$('route-preference').value==='avoid',preferElevators:$('route-preference').value==='prefer',atMinute:hour*60+minute};}
@@ -282,7 +290,7 @@ $('elevator-hours').onclick=()=>updateConditions('Set simulated elevator service
 $('elevator-outage').onclick=()=>updateConditions('Simulated outage of all modeled elevators',{edgeUpdates:edges.filter(e=>e.connectionType==='elevator').map(e=>({edgeId:e.id,closed:true}))});
 function download(data,filename){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('export-session').onclick=async()=>{if(!sessionId)return;try{const response=await api.exportSession(sessionId);download(response.data,`campusway-python-session-${Date.now()}.json`);}catch(error){toast(error.message,true);}};
-function openAbout(){$('dataset-counts').textContent=`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} nodes · ${edges.length} undirected edges`;$('about-dialog').showModal();}
+function openAbout(){$('dataset-counts').textContent=`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} nodes · ${edges.length} edges`;$('about-dialog').showModal();}
 $('about-button').onclick=openAbout;$('data-info').onclick=openAbout;
 document.querySelectorAll('[data-close-dialog]').forEach(b=>b.onclick=()=>$(b.dataset.closeDialog).close());
 function floorVersion(m){if(m.id.includes('2020'))return '2020 construction guide';if(m.id.includes('1991'))return '1991 historical plan';if(m.id.startsWith('student-union'))return '2025 event guide';if(m.id.startsWith('knox'))return 'Historical simplified diagram';return m.vintage.match(/\d{4}[-/]\d{2}[-/]\d{2}/)?.[0]||'Public reference';}

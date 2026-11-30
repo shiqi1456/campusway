@@ -1,0 +1,655 @@
+{
+  "datasetSha256": "c7077c7a23ca115222e4385164ce760176b75b418bc25d434cc6248832b846b1",
+  "scenarios": {
+    "baldyToLockwood": {
+      "normal": {
+        "dijkstra": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "astar": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "lpa": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "hybrid": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        }
+      },
+      "passageClosed": {
+        "dijkstra": {
+          "seconds": 202.049,
+          "outdoorMeters": 23.494,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            null,
+            "lockwood:2",
+            "lockwood:1"
+          ],
+          "edges": [
+            "entry-baldy-osm-n2409975688",
+            "osm-w1523800602-1",
+            "osm-w1523800601-1",
+            "lockwood-l2-outdoor-approach",
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-2-lift-access",
+            "lockwood-1-2-lift",
+            "lockwood-1-lift-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "astar": {
+          "seconds": 202.049,
+          "outdoorMeters": 23.494,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            null,
+            "lockwood:2",
+            "lockwood:1"
+          ],
+          "edges": [
+            "entry-baldy-osm-n2409975688",
+            "osm-w1523800602-1",
+            "osm-w1523800601-1",
+            "lockwood-l2-outdoor-approach",
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-2-lift-access",
+            "lockwood-1-2-lift",
+            "lockwood-1-lift-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "lpa": {
+          "seconds": 202.049,
+          "outdoorMeters": 23.494,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            null,
+            "lockwood:2",
+            "lockwood:1"
+          ],
+          "edges": [
+            "entry-baldy-osm-n2409975688",
+            "osm-w1523800602-1",
+            "osm-w1523800601-1",
+            "lockwood-l2-outdoor-approach",
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-2-lift-access",
+            "lockwood-1-2-lift",
+            "lockwood-1-lift-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "hybrid": {
+          "seconds": 202.049,
+          "outdoorMeters": 23.494,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            null,
+            "lockwood:2",
+            "lockwood:1"
+          ],
+          "edges": [
+            "entry-baldy-osm-n2409975688",
+            "osm-w1523800602-1",
+            "osm-w1523800601-1",
+            "lockwood-l2-outdoor-approach",
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-2-lift-access",
+            "lockwood-1-2-lift",
+            "lockwood-1-lift-access",
+            "lockwood-l1-group-study-access"
+          ]
+        }
+      },
+      "entriesClosed": {
+        "dijkstra": {
+          "seconds": null,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [],
+          "edges": []
+        },
+        "astar": {
+          "seconds": null,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [],
+          "edges": []
+        },
+        "lpa": {
+          "seconds": null,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [],
+          "edges": []
+        },
+        "hybrid": {
+          "seconds": null,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [],
+          "edges": []
+        }
+      },
+      "reopened": {
+        "dijkstra": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "astar": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "lpa": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        },
+        "hybrid": {
+          "seconds": 142.848,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 1,
+          "levels": [
+            "baldy:G",
+            "baldy:1",
+            "lockwood:1"
+          ],
+          "edges": [
+            "baldy-G-lift-access",
+            "baldy-G-1-lift",
+            "baldy-l1-portal-access",
+            "baldy-lockwood-l1",
+            "lockwood-l1-portal-access",
+            "lockwood-l1-group-study-access"
+          ]
+        }
+      }
+    },
+    "lockwoodToClemens": {
+      "normal": {
+        "dijkstra": {
+          "seconds": 167.917,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            "lockwood:2",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-l2-clemens-access",
+            "lockwood-clemens-l2",
+            "clemens-l2-lockwood-access"
+          ]
+        },
+        "astar": {
+          "seconds": 167.917,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            "lockwood:2",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-l2-clemens-access",
+            "lockwood-clemens-l2",
+            "clemens-l2-lockwood-access"
+          ]
+        },
+        "lpa": {
+          "seconds": 167.917,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            "lockwood:2",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-l2-clemens-access",
+            "lockwood-clemens-l2",
+            "clemens-l2-lockwood-access"
+          ]
+        },
+        "hybrid": {
+          "seconds": 167.917,
+          "outdoorMeters": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            "lockwood:2",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-main-entry-access",
+            "lockwood-l2-entry-junction-access",
+            "lockwood-l2-clemens-access",
+            "lockwood-clemens-l2",
+            "clemens-l2-lockwood-access"
+          ]
+        }
+      },
+      "passageClosed": {
+        "dijkstra": {
+          "seconds": 320.588,
+          "outdoorMeters": 220.445,
+          "stairsSegments": 0,
+          "elevatorSegments": 2,
+          "levels": [
+            "lockwood:2",
+            null,
+            "clemens:G",
+            "clemens:1",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-outdoor-approach",
+            "osm-w1523800601-1",
+            "osm-w1523800601-2",
+            "osm-w1092937975-8",
+            "osm-w1092937987-16",
+            "osm-w1092937987-17",
+            "osm-w1092937987-18",
+            "osm-w1092937986-1",
+            "osm-w1092239704-3",
+            "osm-w1092239705-1",
+            "osm-w1092239705-2",
+            "osm-w640399441-5",
+            "osm-w640399441-4",
+            "osm-w640399441-3",
+            "osm-w1523800591-1",
+            "entry-clemens-osm-n6032975686",
+            "clemens-G-place-access",
+            "clemens-G-lift-access",
+            "clemens-G-1-lift",
+            "clemens-1-2-lift",
+            "clemens-2-lift-access"
+          ]
+        },
+        "astar": {
+          "seconds": 320.588,
+          "outdoorMeters": 220.445,
+          "stairsSegments": 0,
+          "elevatorSegments": 2,
+          "levels": [
+            "lockwood:2",
+            null,
+            "clemens:G",
+            "clemens:1",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-outdoor-approach",
+            "osm-w1523800601-1",
+            "osm-w1523800601-2",
+            "osm-w1092937975-8",
+            "osm-w1092937987-16",
+            "osm-w1092937987-17",
+            "osm-w1092937987-18",
+            "osm-w1092937986-1",
+            "osm-w1092239704-3",
+            "osm-w1092239705-1",
+            "osm-w1092239705-2",
+            "osm-w640399441-5",
+            "osm-w640399441-4",
+            "osm-w640399441-3",
+            "osm-w1523800591-1",
+            "entry-clemens-osm-n6032975686",
+            "clemens-G-place-access",
+            "clemens-G-lift-access",
+            "clemens-G-1-lift",
+            "clemens-1-2-lift",
+            "clemens-2-lift-access"
+          ]
+        },
+        "lpa": {
+          "seconds": 320.588,
+          "outdoorMeters": 220.445,
+          "stairsSegments": 0,
+          "elevatorSegments": 2,
+          "levels": [
+            "lockwood:2",
+            null,
+            "clemens:G",
+            "clemens:1",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-outdoor-approach",
+            "osm-w1523800601-1",
+            "osm-w1523800601-2",
+            "osm-w1092937975-8",
+            "osm-w1092937987-16",
+            "osm-w1092937987-17",
+            "osm-w1092937987-18",
+            "osm-w1092937986-1",
+            "osm-w1092239704-3",
+            "osm-w1092239705-1",
+            "osm-w1092239705-2",
+            "osm-w640399441-5",
+            "osm-w640399441-4",
+            "osm-w640399441-3",
+            "osm-w1523800591-1",
+            "entry-clemens-osm-n6032975686",
+            "clemens-G-place-access",
+            "clemens-G-lift-access",
+            "clemens-G-1-lift",
+            "clemens-1-2-lift",
+            "clemens-2-lift-access"
+          ]
+        },
+        "hybrid": {
+          "seconds": 320.588,
+          "outdoorMeters": 220.445,
+          "stairsSegments": 0,
+          "elevatorSegments": 2,
+          "levels": [
+            "lockwood:2",
+            null,
+            "clemens:G",
+            "clemens:1",
+            "clemens:2"
+          ],
+          "edges": [
+            "lockwood-l2-outdoor-approach",
+            "osm-w1523800601-1",
+            "osm-w1523800601-2",
+            "osm-w1092937975-8",
+            "osm-w1092937987-16",
+            "osm-w1092937987-17",
+            "osm-w1092937987-18",
+            "osm-w1092937986-1",
+            "osm-w1092239704-3",
+            "osm-w1092239705-1",
+            "osm-w1092239705-2",
+            "osm-w640399441-5",
+            "osm-w640399441-4",
+            "osm-w640399441-3",
+            "osm-w1523800591-1",
+            "entry-clemens-osm-n6032975686",
+            "clemens-G-place-access",
+            "clemens-G-lift-access",
+            "clemens-G-1-lift",
+            "clemens-1-2-lift",
+            "clemens-2-lift-access"
+          ]
+        }
+      }
+    },
+    "outdoorStairs": {
+      "normal": {
+        "dijkstra": {
+          "seconds": 15.209,
+          "outdoorMeters": 9.886,
+          "stairsSegments": 1,
+          "elevatorSegments": 0,
+          "levels": [
+            null
+          ],
+          "edges": [
+            "osm-extension-97047578-6044321529-6044321528"
+          ]
+        },
+        "astar": {
+          "seconds": 15.209,
+          "outdoorMeters": 9.886,
+          "stairsSegments": 1,
+          "elevatorSegments": 0,
+          "levels": [
+            null
+          ],
+          "edges": [
+            "osm-extension-97047578-6044321529-6044321528"
+          ]
+        },
+        "lpa": {
+          "seconds": 15.209,
+          "outdoorMeters": 9.886,
+          "stairsSegments": 1,
+          "elevatorSegments": 0,
+          "levels": [
+            null
+          ],
+          "edges": [
+            "osm-extension-97047578-6044321529-6044321528"
+          ]
+        },
+        "hybrid": {
+          "seconds": 15.209,
+          "outdoorMeters": 9.886,
+          "stairsSegments": 1,
+          "elevatorSegments": 0,
+          "levels": [
+            null
+          ],
+          "edges": [
+            "osm-extension-97047578-6044321529-6044321528"
+          ]
+        }
+      },
+      "avoidStairs": {
+        "dijkstra": {
+          "seconds": 173.303,
+          "outdoorMeters": 133.185,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            null,
+            "student_union:G",
+            null
+          ],
+          "edges": [
+            "osm-w1092937980-1",
+            "osm-w1092937987-13",
+            "osm-w1092937979-1",
+            "entry-student_union-osm-n1060725236",
+            "entry-student_union-osm-n1899393245",
+            "osm-w1092958142-7",
+            "osm-w1092958135-1",
+            "osm-w180513238-1",
+            "osm-w641916128-2"
+          ]
+        },
+        "astar": {
+          "seconds": 173.303,
+          "outdoorMeters": 133.185,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            null,
+            "student_union:G",
+            null
+          ],
+          "edges": [
+            "osm-w1092937980-1",
+            "osm-w1092937987-13",
+            "osm-w1092937979-1",
+            "entry-student_union-osm-n1060725236",
+            "entry-student_union-osm-n1899393245",
+            "osm-w1092958142-7",
+            "osm-w1092958135-1",
+            "osm-w180513238-1",
+            "osm-w641916128-2"
+          ]
+        },
+        "lpa": {
+          "seconds": 173.303,
+          "outdoorMeters": 133.185,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            null,
+            "student_union:G",
+            null
+          ],
+          "edges": [
+            "osm-w1092937980-1",
+            "osm-w1092937987-13",
+            "osm-w1092937979-1",
+            "entry-student_union-osm-n1060725236",
+            "entry-student_union-osm-n1899393245",
+            "osm-w1092958142-7",
+            "osm-w1092958135-1",
+            "osm-w180513238-1",
+            "osm-w641916128-2"
+          ]
+        },
+        "hybrid": {
+          "seconds": 173.303,
+          "outdoorMeters": 133.185,
+          "stairsSegments": 0,
+          "elevatorSegments": 0,
+          "levels": [
+            null,
+            "student_union:G",
+            null
+          ],
+          "edges": [
+            "osm-w1092937980-1",
+            "osm-w1092937987-13",
+            "osm-w1092937979-1",
+            "entry-student_union-osm-n1060725236",
+            "entry-student_union-osm-n1899393245",
+            "osm-w1092958142-7",
+            "osm-w1092958135-1",
+            "osm-w180513238-1",
+            "osm-w641916128-2"
+          ]
+        }
+      }
+    }
+  }
+}

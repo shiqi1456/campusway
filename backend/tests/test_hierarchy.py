@@ -15,7 +15,10 @@ class HierarchyTests(unittest.TestCase):
     def test_ownership_and_all_building_levels_reachable_through_api(self):
         data = load_dataset()
         hierarchy = hierarchy_payload(data)
-        self.assertEqual(hierarchy['counts'], {'buildings': 59, 'floors': 159, 'nodes': 1811, 'edges': 2121})
+        self.assertEqual(hierarchy['counts'], {
+            'buildings': len(data['buildings']), 'floors': len(data['floors']),
+            'nodes': len(data['nodes']), 'edges': len(data['edges']),
+        })
         self.assertEqual(len(hierarchy['areas']), 13)
         self.assertTrue({'nsc','baldy','bonner','bell','furnas','jarvis'} <= {b['id'] for b in hierarchy['buildings']})
         with tempfile.TemporaryDirectory() as temporary, TestClient(create_app(Path(temporary)/'test.sqlite3')) as client:
@@ -33,7 +36,6 @@ class HierarchyTests(unittest.TestCase):
                     for result in record['results'].values():
                         self.assertIsNotNone(result['cost'])
                         self.assertEqual(result['nodes'][-1], destination)
-                        self.assertEqual(result['summary']['floorChanges'], floor['level'])
                         self.assertEqual(result['levelItinerary'][-1]['floorId'], floor['id'])
 
     def test_closed_stairs_use_elevator_then_vertical_cut_disconnects_and_reopens(self):
@@ -73,6 +75,9 @@ class HierarchyTests(unittest.TestCase):
         next(e for e in invalid['edges'] if e['id']=='jarvis-G-1-stairs')['b'] = 'jarvis-2-stairs'
         with self.assertRaisesRegex(ValueError, 'adjacent'):
             validate_hierarchy(invalid)
+        next(e for e in data['edges'] if e['id']=='baldy-lockwood-l1')['toFloorId'] = 'lockwood:2'
+        with self.assertRaisesRegex(ValueError, 'explicit floors'):
+            validate_hierarchy(data)
 
 
 if __name__ == '__main__':

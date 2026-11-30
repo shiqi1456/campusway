@@ -37,7 +37,7 @@ Use one API worker for this local milestone. Synthetic experiments use their own
 - `trials.py` / `jobs.py`: deterministic synthetic workload and a separate-process job runner.
 - `app/api.mjs`: browser HTTP transport only. `app/app.mjs` handles display and interaction.
 
-The active dataset is `data/datasets/north-campus-mapped-v4.json`. Check reproducibility with `python scripts/build_mapped_campus.py --check`. Earlier datasets remain versioned. Use `python -m backend.walking_cases` to check the mapped closure baseline.
+The active dataset is `data/datasets/north-campus-transfers-v5.json`. Check reproducibility with `python scripts/build_floor_transfers.py --check`. Run `python -m backend.floor_transfer_cases` for the active transfer and outdoor-stairs cases, or `python -m backend.walking_cases` for the preserved v4 walking closure baseline.
 
 ## HTTP contract
 
