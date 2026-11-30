@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Ellicott public circulation
+
+- Activated v9 with Fargo reception, the Katharine Cornell Theatre, the Social Stairs and the Level 2 Area Office.
+- Added the modeled Fargo–Academic Center passage, Blake Center, Registrar and C3 dining arrival with public source references.
+- Replayed passage closure, a stairs-only modeled branch and the Greiner-to-theatre route across all four methods. See [the milestone report](docs/ELLICOTT_EXPANSION.md).
+
 ## Browser recovery after a dataset update
 
 - Recover an incompatible or expired navigation session by loading the active graph and starting a new session.

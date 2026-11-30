@@ -1,0 +1,545 @@
+{
+  "datasetSha256": "b530f91a4f5b427eb13ab3baa89c70ed20d85faf87fb201622530b796f57249f",
+  "scenarios": {
+    "landingToRegistrar": {
+      "normal": {
+        "dijkstra": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "astar": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "lpa": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "hybrid": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        }
+      },
+      "passageClosed": {
+        "dijkstra": {
+          "cost": 845.727,
+          "outdoorM": 887.634,
+          "floors": [
+            "fargo:G",
+            null,
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-reception-access",
+            "entry-fargo-fargo-outdoor-access",
+            "approach-fargo",
+            "osm-w1557724572-1",
+            "osm-w639724398-8",
+            "osm-w639724398-7",
+            "osm-w639724398-6",
+            "osm-w639724398-5",
+            "osm-w639724398-4",
+            "osm-w639724398-3",
+            "osm-w639724398-2",
+            "osm-w639724398-1",
+            "osm-w1092918449-1",
+            "osm-w1092918449-2",
+            "osm-w639730059-1",
+            "osm-w1092239387-2",
+            "osm-w1092239383-1",
+            "osm-w1092239383-2",
+            "osm-w1092239383-3",
+            "osm-w1092239382-1",
+            "osm-w1092239382-2",
+            "osm-w639781743-1",
+            "osm-w639508137-1",
+            "osm-w639508137-2",
+            "osm-w639508137-3",
+            "osm-w639508137-4",
+            "osm-w639508137-5",
+            "osm-w639508137-6",
+            "osm-w639508137-7",
+            "osm-w639508140-4",
+            "osm-w639508140-3",
+            "approach-academic-center",
+            "entry-academic-center-osm-n6027629277",
+            "academic-center-G-place-access",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "astar": {
+          "cost": 845.727,
+          "outdoorM": 887.634,
+          "floors": [
+            "fargo:G",
+            null,
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-reception-access",
+            "entry-fargo-fargo-outdoor-access",
+            "approach-fargo",
+            "osm-w1557724572-1",
+            "osm-w639724398-8",
+            "osm-w639724398-7",
+            "osm-w639724398-6",
+            "osm-w639724398-5",
+            "osm-w639724398-4",
+            "osm-w639724398-3",
+            "osm-w639724398-2",
+            "osm-w639724398-1",
+            "osm-w1092918449-1",
+            "osm-w1092918449-2",
+            "osm-w639730059-1",
+            "osm-w1092239387-2",
+            "osm-w1092239383-1",
+            "osm-w1092239383-2",
+            "osm-w1092239383-3",
+            "osm-w1092239382-1",
+            "osm-w1092239382-2",
+            "osm-w639781743-1",
+            "osm-w639508137-1",
+            "osm-w639508137-2",
+            "osm-w639508137-3",
+            "osm-w639508137-4",
+            "osm-w639508137-5",
+            "osm-w639508137-6",
+            "osm-w639508137-7",
+            "osm-w639508140-4",
+            "osm-w639508140-3",
+            "approach-academic-center",
+            "entry-academic-center-osm-n6027629277",
+            "academic-center-G-place-access",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "lpa": {
+          "cost": 845.727,
+          "outdoorM": 887.634,
+          "floors": [
+            "fargo:G",
+            null,
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-reception-access",
+            "entry-fargo-fargo-outdoor-access",
+            "approach-fargo",
+            "osm-w1557724572-1",
+            "osm-w639724398-8",
+            "osm-w639724398-7",
+            "osm-w639724398-6",
+            "osm-w639724398-5",
+            "osm-w639724398-4",
+            "osm-w639724398-3",
+            "osm-w639724398-2",
+            "osm-w639724398-1",
+            "osm-w1092918449-1",
+            "osm-w1092918449-2",
+            "osm-w639730059-1",
+            "osm-w1092239387-2",
+            "osm-w1092239383-1",
+            "osm-w1092239383-2",
+            "osm-w1092239383-3",
+            "osm-w1092239382-1",
+            "osm-w1092239382-2",
+            "osm-w639781743-1",
+            "osm-w639508137-1",
+            "osm-w639508137-2",
+            "osm-w639508137-3",
+            "osm-w639508137-4",
+            "osm-w639508137-5",
+            "osm-w639508137-6",
+            "osm-w639508137-7",
+            "osm-w639508140-4",
+            "osm-w639508140-3",
+            "approach-academic-center",
+            "entry-academic-center-osm-n6027629277",
+            "academic-center-G-place-access",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "hybrid": {
+          "cost": 845.727,
+          "outdoorM": 887.634,
+          "floors": [
+            "fargo:G",
+            null,
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-reception-access",
+            "entry-fargo-fargo-outdoor-access",
+            "approach-fargo",
+            "osm-w1557724572-1",
+            "osm-w639724398-8",
+            "osm-w639724398-7",
+            "osm-w639724398-6",
+            "osm-w639724398-5",
+            "osm-w639724398-4",
+            "osm-w639724398-3",
+            "osm-w639724398-2",
+            "osm-w639724398-1",
+            "osm-w1092918449-1",
+            "osm-w1092918449-2",
+            "osm-w639730059-1",
+            "osm-w1092239387-2",
+            "osm-w1092239383-1",
+            "osm-w1092239383-2",
+            "osm-w1092239383-3",
+            "osm-w1092239382-1",
+            "osm-w1092239382-2",
+            "osm-w639781743-1",
+            "osm-w639508137-1",
+            "osm-w639508137-2",
+            "osm-w639508137-3",
+            "osm-w639508137-4",
+            "osm-w639508137-5",
+            "osm-w639508137-6",
+            "osm-w639508137-7",
+            "osm-w639508140-4",
+            "osm-w639508140-3",
+            "approach-academic-center",
+            "entry-academic-center-osm-n6027629277",
+            "academic-center-G-place-access",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        }
+      },
+      "reopened": {
+        "dijkstra": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "astar": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "lpa": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        },
+        "hybrid": {
+          "cost": 170.217,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "academic-center:G",
+            "academic-center:1"
+          ],
+          "edges": [
+            "fargo-l1-corridor-access",
+            "fargo-academic-approach",
+            "fargo-academic-l1",
+            "academic-fargo-approach",
+            "academic-center-G-lift-access",
+            "academic-center-G-1-lift",
+            "academic-registrar-220-access"
+          ]
+        }
+      }
+    },
+    "landingAreaOffice": {
+      "stairsAllowed": {
+        "dijkstra": {
+          "cost": 58.811,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "fargo:2"
+          ],
+          "edges": [
+            "fargo-l1-social-stairs-access",
+            "fargo-social-stairs-l1-l2",
+            "fargo-l2-area-office-access"
+          ]
+        },
+        "astar": {
+          "cost": 58.811,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "fargo:2"
+          ],
+          "edges": [
+            "fargo-l1-social-stairs-access",
+            "fargo-social-stairs-l1-l2",
+            "fargo-l2-area-office-access"
+          ]
+        },
+        "lpa": {
+          "cost": 58.811,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "fargo:2"
+          ],
+          "edges": [
+            "fargo-l1-social-stairs-access",
+            "fargo-social-stairs-l1-l2",
+            "fargo-l2-area-office-access"
+          ]
+        },
+        "hybrid": {
+          "cost": 58.811,
+          "outdoorM": 0,
+          "floors": [
+            "fargo:G",
+            "fargo:2"
+          ],
+          "edges": [
+            "fargo-l1-social-stairs-access",
+            "fargo-social-stairs-l1-l2",
+            "fargo-l2-area-office-access"
+          ]
+        }
+      },
+      "avoidStairs": {
+        "dijkstra": {
+          "cost": null,
+          "outdoorM": 0,
+          "floors": [],
+          "edges": []
+        },
+        "astar": {
+          "cost": null,
+          "outdoorM": 0,
+          "floors": [],
+          "edges": []
+        },
+        "lpa": {
+          "cost": null,
+          "outdoorM": 0,
+          "floors": [],
+          "edges": []
+        },
+        "hybrid": {
+          "cost": null,
+          "outdoorM": 0,
+          "floors": [],
+          "edges": []
+        }
+      }
+    },
+    "greinerToTheatre": {
+      "dijkstra": {
+        "cost": 215.906,
+        "outdoorM": 184.521,
+        "floors": [
+          "greiner:G",
+          null,
+          "fargo:G"
+        ],
+        "edges": [
+          "approach-greiner",
+          "osm-w1092918449-1",
+          "osm-w639724398-1",
+          "osm-w639724398-2",
+          "osm-w639724398-3",
+          "osm-w639724398-4",
+          "osm-w639724398-5",
+          "osm-w639724398-6",
+          "osm-w639724398-7",
+          "osm-w639724398-8",
+          "osm-w1557724572-1",
+          "approach-fargo",
+          "entry-fargo-fargo-outdoor-access",
+          "fargo-l1-reception-access",
+          "fargo-l1-corridor-access",
+          "fargo-kct-access"
+        ]
+      },
+      "astar": {
+        "cost": 215.906,
+        "outdoorM": 184.521,
+        "floors": [
+          "greiner:G",
+          null,
+          "fargo:G"
+        ],
+        "edges": [
+          "approach-greiner",
+          "osm-w1092918449-1",
+          "osm-w639724398-1",
+          "osm-w639724398-2",
+          "osm-w639724398-3",
+          "osm-w639724398-4",
+          "osm-w639724398-5",
+          "osm-w639724398-6",
+          "osm-w639724398-7",
+          "osm-w639724398-8",
+          "osm-w1557724572-1",
+          "approach-fargo",
+          "entry-fargo-fargo-outdoor-access",
+          "fargo-l1-reception-access",
+          "fargo-l1-corridor-access",
+          "fargo-kct-access"
+        ]
+      },
+      "lpa": {
+        "cost": 215.906,
+        "outdoorM": 184.521,
+        "floors": [
+          "greiner:G",
+          null,
+          "fargo:G"
+        ],
+        "edges": [
+          "approach-greiner",
+          "osm-w1092918449-1",
+          "osm-w639724398-1",
+          "osm-w639724398-2",
+          "osm-w639724398-3",
+          "osm-w639724398-4",
+          "osm-w639724398-5",
+          "osm-w639724398-6",
+          "osm-w639724398-7",
+          "osm-w639724398-8",
+          "osm-w1557724572-1",
+          "approach-fargo",
+          "entry-fargo-fargo-outdoor-access",
+          "fargo-l1-reception-access",
+          "fargo-l1-corridor-access",
+          "fargo-kct-access"
+        ]
+      },
+      "hybrid": {
+        "cost": 215.906,
+        "outdoorM": 184.521,
+        "floors": [
+          "greiner:G",
+          null,
+          "fargo:G"
+        ],
+        "edges": [
+          "approach-greiner",
+          "osm-w1092918449-1",
+          "osm-w639724398-1",
+          "osm-w639724398-2",
+          "osm-w639724398-3",
+          "osm-w639724398-4",
+          "osm-w639724398-5",
+          "osm-w639724398-6",
+          "osm-w639724398-7",
+          "osm-w639724398-8",
+          "osm-w1557724572-1",
+          "approach-fargo",
+          "entry-fargo-fargo-outdoor-access",
+          "fargo-l1-reception-access",
+          "fargo-l1-corridor-access",
+          "fargo-kct-access"
+        ]
+      }
+    }
+  }
+}

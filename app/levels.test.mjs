@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
-const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-arts-v8.json',import.meta.url)));
+const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-ellicott-v9.json',import.meta.url)));
 const index=levelIndex(dataset),campus={mode:'campus'},floor={mode:'floor',buildingId:'jarvis',floorId:'jarvis:2'};
 test('campus and floor views show only their own topology',()=>{
   assert.equal(nodeInView(index,index.nodes.get('jarvis-2-study'),campus),false);
@@ -51,4 +51,10 @@ test('the Slee bridge points to Level 2 and the CFA kiosk retains its basement s
   assert.match(edgeDescription(index,passage,passage.a,passage.b),/Baird Hall Level 2 → Slee Hall Level 2/);
   assert.equal(index.nodes.get('cfa-b-print-kiosk').floorId,'cfa:B');
   assert.equal(nodeInView(index,index.nodes.get('cfa-b-print-kiosk'),campus),false);
+});
+test('published Ellicott labels distinguish the entry and Registrar floors',()=>{
+  const elevator=dataset.edges.find(edge=>edge.id==='academic-center-G-1-lift');
+  assert.match(edgeDescription(index,elevator,elevator.a,elevator.b),/Level 1 → Level 2/);
+  assert.equal(index.floors.get(index.nodes.get('fargo-kct').floorId).label,'Level 1');
+  assert.equal(index.floors.get(index.nodes.get('fargo-l2-area-office').floorId).label,'Level 2');
 });

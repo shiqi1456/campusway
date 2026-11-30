@@ -2,7 +2,7 @@
 
 ## Current direction
 
-The active model extends through [Clemens, Baird and Slee](docs/ARTS_EXPANSION.md) and has [Commons, Bell and Furnas passages](docs/SPINE_EXPANSION.md). The Center for the Arts–Alumni tunnel is documented at the arts end. Its public access and arena landing still need confirmation, as do step-free access through Knox Tunnel and current Commons bridge availability. The [mapped network milestone](docs/MAPPED_WALKING_NETWORK.md) preserves the earlier walking experiments.
+The active model adds [public circulation through Ellicott](docs/ELLICOTT_EXPANSION.md), including Fargo's two Landing floors and the Academic Center's Registrar route. Next, check the local outdoor detour between Fargo and the Academic Center and locate a documented step-free approach to the Landing's upper level. Other evidence gaps include the Center for the Arts–Alumni tunnel, Knox Tunnel and the Commons bridge. The [arts-area expansion](docs/ARTS_EXPANSION.md) and [mapped network milestone](docs/MAPPED_WALKING_NETWORK.md) preserve the earlier experiments.
 
 The North Campus v3 milestone uses public references and explicit estimates. The earlier field-first plan remains below for traceability. See [coverage](docs/NORTH_CAMPUS_MODEL.md) and [Capen closure results](docs/CAPEN_CLOSURE_CASE.md). Next, replace schematic outdoor distances with source-backed pedestrian geometry and expand the evaluation across campus areas, while retaining the same floor and node schema.
 
