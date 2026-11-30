@@ -1,0 +1,348 @@
+{
+  "datasetSha256": "a8669d460d22541b4a8a0daef97ca491d124fc7b3ddd65656045270db8410f29",
+  "origin": "t-lobby",
+  "destination": "capen-career-design",
+  "evidenceStatus": "public-reference-with-estimates",
+  "events": {
+    "initial": {
+      "dijkstra": {
+        "cost": 170.0,
+        "expanded": 45,
+        "action": "fresh",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      },
+      "astar": {
+        "cost": 170.0,
+        "expanded": 38,
+        "action": "fresh",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      },
+      "lpa": {
+        "cost": 170.0,
+        "expanded": 38,
+        "action": "initialize",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      },
+      "hybrid": {
+        "cost": 170.0,
+        "expanded": 38,
+        "action": "initialize",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      }
+    },
+    "stairs closed": {
+      "dijkstra": {
+        "cost": 198.0,
+        "expanded": 55,
+        "action": "fresh",
+        "summary": {
+          "walkS": 198.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 0,
+          "elevatorSegments": 2
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-lift-access",
+          "capen-G-1-lift",
+          "capen-1-2-lift",
+          "capen-2-lift-access",
+          "capen-career-hall"
+        ]
+      },
+      "astar": {
+        "cost": 198.0,
+        "expanded": 45,
+        "action": "fresh",
+        "summary": {
+          "walkS": 198.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 0,
+          "elevatorSegments": 2
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-lift-access",
+          "capen-G-1-lift",
+          "capen-1-2-lift",
+          "capen-2-lift-access",
+          "capen-career-hall"
+        ]
+      },
+      "lpa": {
+        "cost": 198.0,
+        "expanded": 19,
+        "action": "repair",
+        "summary": {
+          "walkS": 198.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 0,
+          "elevatorSegments": 2
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-lift-access",
+          "capen-G-1-lift",
+          "capen-1-2-lift",
+          "capen-2-lift-access",
+          "capen-career-hall"
+        ]
+      },
+      "hybrid": {
+        "cost": 198.0,
+        "expanded": 19,
+        "action": "repair",
+        "summary": {
+          "walkS": 198.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 0,
+          "elevatorSegments": 2
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-lift-access",
+          "capen-G-1-lift",
+          "capen-1-2-lift",
+          "capen-2-lift-access",
+          "capen-career-hall"
+        ]
+      }
+    },
+    "both closed": {
+      "dijkstra": {
+        "cost": null,
+        "expanded": 532,
+        "action": "fresh",
+        "summary": {
+          "walkS": 0,
+          "distanceM": 0,
+          "outdoorM": 0,
+          "floorChanges": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0
+        },
+        "edges": []
+      },
+      "astar": {
+        "cost": null,
+        "expanded": 532,
+        "action": "fresh",
+        "summary": {
+          "walkS": 0,
+          "distanceM": 0,
+          "outdoorM": 0,
+          "floorChanges": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0
+        },
+        "edges": []
+      },
+      "lpa": {
+        "cost": null,
+        "expanded": 501,
+        "action": "repair",
+        "summary": {
+          "walkS": 0,
+          "distanceM": 0,
+          "outdoorM": 0,
+          "floorChanges": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0
+        },
+        "edges": []
+      },
+      "hybrid": {
+        "cost": null,
+        "expanded": 501,
+        "action": "repair",
+        "summary": {
+          "walkS": 0,
+          "distanceM": 0,
+          "outdoorM": 0,
+          "floorChanges": 0,
+          "stairsSegments": 0,
+          "elevatorSegments": 0
+        },
+        "edges": []
+      }
+    },
+    "stairs reopened": {
+      "dijkstra": {
+        "cost": 170.0,
+        "expanded": 45,
+        "action": "fresh",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      },
+      "astar": {
+        "cost": 170.0,
+        "expanded": 38,
+        "action": "fresh",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      },
+      "lpa": {
+        "cost": 170.0,
+        "expanded": 7,
+        "action": "repair",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      },
+      "hybrid": {
+        "cost": 170.0,
+        "expanded": 7,
+        "action": "repair",
+        "summary": {
+          "walkS": 170.0,
+          "distanceM": 154,
+          "outdoorM": 0,
+          "floorChanges": 2,
+          "stairsSegments": 2,
+          "elevatorSegments": 0
+        },
+        "edges": [
+          "talbert-east",
+          "talbert-link",
+          "cp-inner-west",
+          "capen-G-stairs-access",
+          "capen-G-1-stairs",
+          "capen-1-2-stairs",
+          "capen-2-stairs-access",
+          "capen-career-hall"
+        ]
+      }
+    }
+  }
+}

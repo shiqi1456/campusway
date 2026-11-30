@@ -3,7 +3,7 @@ from copy import deepcopy
 
 
 def validate_hierarchy(dataset):
-    if dataset.get('schemaVersion') != 2:
+    if dataset.get('schemaVersion') not in (2, 3):
         raise ValueError('Unsupported campus dataset schema version.')
     campus = dataset['campus']['id']
     buildings = {item['id']: item for item in dataset['buildings']}
@@ -15,6 +15,10 @@ def validate_hierarchy(dataset):
     for building in buildings.values():
         if building['campusId'] != campus:
             raise ValueError('Building belongs to an unknown campus.')
+    if dataset['schemaVersion']==3:
+        areas = {area['id'] for area in dataset['areas']}
+        if len(areas)!=len(dataset['areas']) or any(b.get('areaId') not in areas for b in buildings.values()):
+            raise ValueError('Duplicate area or unknown area for building.')
     seen_levels = set()
     for floor in floors.values():
         key = (floor['buildingId'], floor['level'])
@@ -52,11 +56,11 @@ def hierarchy_payload(dataset):
             members = [deepcopy(n) for n in dataset['nodes'] if n.get('floorId')==floor['id']]
             floors.append({**deepcopy(floor), 'nodes': members})
         buildings.append({**deepcopy(building), 'floors': floors})
-    return {'campus': deepcopy(dataset['campus']), 'buildings': buildings,
+    return {'campus': deepcopy(dataset['campus']), 'areas': deepcopy(dataset.get('areas', [])), 'buildings': buildings,
             'outdoorNodes': [deepcopy(n) for n in dataset['nodes'] if n['building'] is None],
             'counts': {'buildings': len(buildings), 'floors': len(dataset['floors']),
                        'nodes': len(dataset['nodes']), 'edges': len(dataset['edges'])},
-            'note': 'G/1/2 are synthetic modeling levels, not actual floor counts or surveyed floor plans.'}
+            'note': 'Some level labels have public references. Geometry, passage availability and weights are estimates.'}
 
 
 def route_levels(dataset, node_ids):

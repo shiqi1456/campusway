@@ -15,16 +15,17 @@ class HierarchyTests(unittest.TestCase):
     def test_ownership_and_all_building_levels_reachable_through_api(self):
         data = load_dataset()
         hierarchy = hierarchy_payload(data)
-        self.assertEqual(hierarchy['counts'], {'buildings': 13, 'floors': 39, 'nodes': 179, 'edges': 214})
+        self.assertEqual(hierarchy['counts'], {'buildings': 57, 'floors': 133, 'nodes': 549, 'edges': 641})
+        self.assertEqual(len(hierarchy['areas']), 13)
         self.assertTrue({'nsc','baldy','bonner','bell','furnas','jarvis'} <= {b['id'] for b in hierarchy['buildings']})
         with tempfile.TemporaryDirectory() as temporary, TestClient(create_app(Path(temporary)/'test.sqlite3')) as client:
             self.assertEqual(client.get('/api/hierarchy').json(), hierarchy)
             for building in hierarchy['buildings']:
                 with self.subTest(building=building['id']):
-                    self.assertEqual([f['key'] for f in building['floors']], ['G','1','2'])
                     for floor in building['floors']:
                         self.assertTrue(all(n['building']==building['id'] and n['floorId']==floor['id'] for n in floor['nodes']))
-                    destination = f'{building["id"]}-2-study'
+                    floor = building['floors'][-1]
+                    destination = next(n['id'] for n in floor['nodes'] if n['kind']=='destination')
                     response = client.post('/api/routes', json={'requestId': str(uuid4()), 'origin': 'nsc-lobby', 'destination': destination})
                     self.assertEqual(response.status_code, 200, response.text)
                     record = response.json()['record']
@@ -32,8 +33,8 @@ class HierarchyTests(unittest.TestCase):
                     for result in record['results'].values():
                         self.assertIsNotNone(result['cost'])
                         self.assertEqual(result['nodes'][-1], destination)
-                        self.assertEqual(result['summary']['floorChanges'], 2)
-                        self.assertEqual(result['levelItinerary'][-1]['floorId'], f'{building["id"]}:2')
+                        self.assertEqual(result['summary']['floorChanges'], floor['level'])
+                        self.assertEqual(result['levelItinerary'][-1]['floorId'], floor['id'])
 
     def test_closed_stairs_use_elevator_then_vertical_cut_disconnects_and_reopens(self):
         with tempfile.TemporaryDirectory() as temporary, TestClient(create_app(Path(temporary)/'test.sqlite3')) as client:

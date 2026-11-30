@@ -2,6 +2,13 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## North Campus v3 expansion
+
+- Expanded coverage to 13 areas, 57 building or arrival destinations, 133 level or approach records, 549 nodes and 641 edges.
+- Added area browsing and source metadata for selected published floor labels. Residence and facility approaches use outdoor arrival points.
+- Added an online-reference Talbert-to-Capen closure case with reproducible results for all four routing methods.
+- Preserved v1/v2 snapshots and the earlier field worksheet. The current milestone uses public sources and estimates.
+
 ## 2026-11-30 — Estimated pilot candidate and acceptance handoff
 
 - Added a Talbert–Capen–Norton candidate worksheet with explicit estimate provenance, ten pending segments and no observation dates.

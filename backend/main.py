@@ -78,7 +78,7 @@ def create_app(database_path: Path | None = None):
     @application.get('/api/graph')
     def graph():
         return {'dataset': service.dataset, 'datasetSha256': service.dataset_sha, 'engine': service.engine,
-                'note': 'Synthetic and unverified graph. Queries and updates run in Python.'}
+                'note': 'Estimated and unverified graph. Queries and updates run in Python.'}
 
     @application.post('/api/routes')
     def route(request: RouteRequest):

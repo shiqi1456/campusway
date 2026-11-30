@@ -45,7 +45,7 @@ class ApiTests(unittest.TestCase):
         # A broad closure batch still exercises the restart policy as the
         # campus graph grows; weather alone no longer changes 25% of its edges.
         edge_ids = list(self.client.get('/api/graph').json()['dataset']['edges'])
-        broad_batch = [{'edgeId': e['id'], 'closed': True} for e in edge_ids[:70]]
+        broad_batch = [{'edgeId': e['id'], 'closed': True} for e in edge_ids[:len(edge_ids)//4+3]]
         restarted = self.update(repaired, edgeUpdates=broad_batch).json()
         self.assertEqual(restarted['record']['results']['hybrid']['action'], 'recompute')
         self.assertEqual(restarted['graphVersion'], 3)

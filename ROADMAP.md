@@ -1,5 +1,9 @@
 # CampusWay: next milestones
 
+## Current direction
+
+The North Campus v3 milestone uses public references and explicit estimates. The earlier field-first plan remains below for traceability. See [coverage](docs/NORTH_CAMPUS_MODEL.md) and [Capen closure results](docs/CAPEN_CLOSURE_CASE.md). Next, replace schematic outdoor distances with source-backed pedestrian geometry and expand the evaluation across campus areas, while retaining the same floor and node schema.
+
 ## 1. Build a verified indoor pilot
 
 Start with two or three connected buildings and one or two relevant floors. Record entrances, corridor junctions and vertical transitions. For each connection, preserve its source/page, observation date, measured or estimated length, floor ownership, availability and verification status. Use the university's approved process for any restricted drawings. The acceptance criterion is a set of routes that can be checked against both evidence and an actual walkthrough.

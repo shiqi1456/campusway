@@ -10,12 +10,12 @@ A campus navigation research prototype with a **Python/FastAPI backend** for dyn
 - Shows when the hybrid reuses a valid route, repairs its search state or recomputes from scratch.
 - Stores sessions and events in SQLite, supports export/replay, and runs synthetic experiments in a separate Python process.
 - Includes public map references for seven buildings near Capen Hall at the University at Buffalo.
-- Models 13 buildings with an explicit campus → building → floor → place hierarchy, including stairs/elevator edges and cross-floor route itineraries.
+- Covers 57 modeled buildings and arrivals in 13 navigation areas, with explicit building, level and place ownership plus stairs and elevator transitions.
 - Switches between a campus overview and a single modeled level; browse the place tree or select an entrance, landing, corridor junction or study point.
 
-**Research prototype:** the current 179-node, 214-edge graph covers 13 buildings and 39 **modeled** levels. G / 1 / 2 are demonstration levels, not actual building floor counts. Every passage, indoor node, stair/elevator location and travel weight remains synthetic and unverified. Reference floor plans do not establish real traversable connections. Algorithmic speedup has not been established.
+**Research prototype:** the active v3 model contains 133 level or approach records, 549 nodes and 641 edges. Building names and selected floor labels use public sources. Passage geometry, availability and travel weights are estimated and unverified.
 
-The original seven buildings are Capen, Talbert, Norton, Knox, Student Union, O'Brian and Lockwood. The extension adds Natural Sciences Complex, Baldy, Bonner, Bell, Furnas and Jarvis. Public reference sheets are currently available only for the original seven; new buildings show an explicit empty reference state.
+Browse by area in the app. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for source data and [Capen closure case](docs/CAPEN_CLOSURE_CASE.md) for a reproducible cross-building, cross-level example.
 
 ## Quick start
 
@@ -86,7 +86,7 @@ Backend tests compare results with independent shortest-path checks and cover co
 
 The v2 dataset is generated reproducibly by `scripts/build_hierarchical_dataset.py`; v1 remains unchanged for regression/replay. Changing dataset versions starts a new browser session rather than reinterpreting old graph state. Older sessions remain in the local database.
 
-The next milestone is a small field-verified network with documented entrances, floors, connections and measured edge weights. See [ROADMAP.md](ROADMAP.md) for the implementation and research plan.
+See [ROADMAP.md](ROADMAP.md) for the current direction and historical milestones.
 
 ## Milestone history and validation
 

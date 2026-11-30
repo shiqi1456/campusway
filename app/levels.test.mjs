@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription} from './levels.mjs';
-const dataset=JSON.parse(readFileSync(new URL('../data/datasets/capen-area-demo-v2.json',import.meta.url)));
+const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-estimated-v3.json',import.meta.url)));
 const index=levelIndex(dataset),campus={mode:'campus'},floor={mode:'floor',buildingId:'jarvis',floorId:'jarvis:2'};
 test('campus and floor views show only their own topology',()=>{
   assert.equal(nodeInView(index,index.nodes.get('jarvis-2-study'),campus),false);

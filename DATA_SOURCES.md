@@ -2,12 +2,12 @@
 
 CampusWay uses two separate kinds of data:
 
-- **Routing demonstration:** `data/datasets/capen-area-demo-v2.json` is the active synthetic, unverified graph: 13 buildings, 39 modeled levels, 179 nodes and 214 undirected edges. Its G / 1 / 2 level sets do not describe actual building floor counts. Coordinates, passage connections, stair/elevator placement, lengths and walking times are modeling assumptions. The original `capen-area-demo-v1.json` is retained for regression references.
+- **Routing demonstration:** `data/datasets/north-campus-estimated-v3.json` contains 13 areas, 57 modeled buildings/arrivals, 133 level or approach records, 549 nodes, and 641 edges. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for sources and estimation rules.
 - **Map references:** selected publicly accessible campus/library/event/wayfinding drawings provide visual context. Some are historical or partial. They are not a complete current architectural floor-plan set and have not been field-verified.
 
 Source URLs, retrieval metadata and hashes are recorded in `data/raw/ub_north_capen/sources.json`. `editor/maps.json` and `data/derived/ub_north_capen/indoor_index.json` identify the selected sheets and source pages used in the app. Source attribution remains with the original publishers; inclusion here does not imply UB endorsement.
 
-The building extension uses names appearing in UB's public campus maps and [building profiles](https://www.buffalo.edu/administrative-services/managing-facilities/planning-designing-and-construction/building-profiles.html). Adding a building to the demo does not establish any physical passage or floor plan. The six added buildings have no archived reference sheets in this collection. The reference viewer remains separate from the G / 1 / 2 simulation, with no assumed registration between their floor labels or coordinates.
+The v3 roster uses public campus maps, building profiles and housing directories. The archived viewer still covers the original seven buildings. Reference documents are separate from the routing model, with no assumed coordinate registration.
 
 The repository includes the selected floor-reference PDFs/previews and campus basemap image required by the interface. Large original downloads, archived webpages, redundant previews and the combined reference atlas remain in the local working folder and are excluded from Git. Source acquisition and preparation scripts are retained in `scripts/`; rebuilding the full collection requires their separate document-processing dependencies.
 

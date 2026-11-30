@@ -37,7 +37,7 @@ Use one API worker for this local milestone. Synthetic experiments use their own
 - `trials.py` / `jobs.py`: deterministic synthetic workload and a separate-process job runner.
 - `app/api.mjs`: browser HTTP transport only. `app/app.mjs` handles display and interaction.
 
-The active dataset is `data/datasets/capen-area-demo-v2.json`: 13 buildings, 39 modeled levels, 179 nodes and 214 edges. `hierarchy.py` validates building/floor ownership and explicit stairs/elevator transitions; every level and connection remains synthetic and unverified. Public floor-plan references are separate. G/1/2 do not assert actual floor counts. Regenerate with `python scripts/build_hierarchical_dataset.py`; validate reproducibility with `--check`. The immutable v1 dataset remains as a regression reference.
+The active dataset is `data/datasets/north-campus-estimated-v3.json`. It adds navigation areas and source metadata for selected labels. Geometry, passage availability and weights remain estimates. Run `python scripts/build_north_campus_dataset.py --check` to verify reproducibility. Prior v1 and v2 files remain versioned.
 
 ## HTTP contract
 

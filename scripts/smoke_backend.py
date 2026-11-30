@@ -47,7 +47,7 @@ def main():
         assert request('/health')['engine']['instanceId']!=first['engine']['instanceId']
         restored=request('/api/sessions/'+route['sessionId'])
         assert restored['preferences']==route['preferences']
-        assert request('/api/hierarchy')['counts']['buildings']==13
+        assert len(request('/api/hierarchy')['areas'])==13
         print('Native launcher lifecycle and persisted preferences: passed.')
     finally:
         if started:
