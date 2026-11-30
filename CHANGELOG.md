@@ -2,7 +2,15 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
-## 2026-11-30 — Phase 2: routing constraints
+## 2026-11-30 — Phase 3: research evaluation
+
+- Added a multi-size, multi-seed, repeated evaluation runner with seeded method-order shuffling and warmups.
+- Covered localized closures/congestion, reopening and distributed changes at configurable fractions.
+- Recorded correctness against fresh Dijkstra, operation counts, separate kernel/graph-update times and separate-replay peak traced Python allocations.
+- JSON/CSV reports preserve configuration, workload hashes, source revision and environment. Memory is not process RSS; timing excludes the oracle and HTTP/SQLite/UI.
+- Initial results are a reproducible synthetic baseline, not a general speedup claim.
+
+## 2026-11-30 — Phase 2: routing constraints (`2fad6a6`)
 
 - Added avoid-stairs and prefer-elevator preferences, with simulated local time.
 - Added per-edge opening intervals (start-inclusive, end-exclusive) and elevator outage scenarios. Empty intervals mean unrestricted availability; overnight schedules must be split.
