@@ -1,5 +1,6 @@
 import {api,restoreSavedSession,sessionNeedsReplacement} from './api.mjs';
-import {levelIndex,placeLabel,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
+import {levelIndex,placeLabel,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure,
+  edgeEnvironment,ENVIRONMENT_LABELS,previewView} from './levels.mjs';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',svg=$('campus-map');
 const METHODS={dijkstra:'Dijkstra',astar:'A*',lpa:'LPA*',hybrid:'Hybrid'};
 const ACTIONS={initialize:'Initialized',reuse:'Reused',repair:'Repaired',recompute:'Recomputed',fresh:'Fresh search'};
@@ -52,7 +53,6 @@ function applySnapshot(response){
   transport={httpMs:response.httpMs,serverMs:response.serverMs};walkIndex=null;
   try{localStorage.setItem(SESSION_KEY,sessionId);}catch{}
   $('origin').value=origin;$('destination').value=destination;
-  if(view.mode==='floor'){const target=graph.nodes.get(destination);if(target.building){view.buildingId=target.building;view.floorId=target.floorId;syncLevelControls();drawSchematic();}}
   document.querySelectorAll('[data-weather]').forEach(b=>{b.classList.toggle('active',b.dataset.weather===weather);b.setAttribute('aria-pressed',String(b.dataset.weather===weather));});
   $('map-wrap').classList.remove('stale');$('update-banner').classList.remove('backend-error');
   if(!busy)setBackendStatus('online','Python backend connected');renderAll();if(view.mode==='floor')fitMap();
@@ -190,17 +190,47 @@ function renderRoute(){
   const r=route(),card=$('route-card');
   if(!r||!record.agreement){card.innerHTML='<div class="route-card no-route">Unable to validate this route.</div>';return;}
   if(!Number.isFinite(r.cost)){card.innerHTML='<div class="route-card no-route"><strong>No available route</strong><p>No modeled path meets the current route conditions. Reset conditions or choose another place.</p></div>';$('directions').replaceChildren();$('step-count').textContent='';return;}
-  const summary=routeSummary(r,conditions),action=r.action||'fresh';
+  const summary=routeSummary(r);
+  const segments=r.environmentMeters??{outdoor:summary.outdoorM};
+  const distanceBreakdown=Object.entries(segments).filter(([,meters])=>meters>0)
+    .map(([type,meters])=>`<span class="route-context ${type}">${Math.round(meters)} m · ${ENVIRONMENT_LABELS[type]}</span>`).join('');
   const previewLabel=walkIndex===null?'Preview route':walkIndex>=r.nodes.length-1?'Finish preview':`Next segment · ${walkIndex+1} / ${r.edges.length}`;
-  card.innerHTML=`<div class="route-card"><div class="route-card-top"><span>WALKING · SIMULATED ROUTE</span><span class="walk-icon">⌁</span></div><div class="route-time">${duration(summary.walkS)} <small>modeled walk</small></div><div class="route-stats"><span>${Math.round(summary.distanceM)} m modeled</span><span>${Math.round(summary.outdoorM)} m outdoors</span><span>${summary.floorChanges} level changes</span></div><p class="route-levels">${esc(placeLabel(levels,graph.nodes.get(origin)))}<br>→ ${esc(placeLabel(levels,graph.nodes.get(destination)))}</p><div class="cost-line"><span>Combined route cost</span><strong>${r.cost.toFixed(1)} s-eq</strong></div><button id="preview-route" class="preview-button">${previewLabel}</button></div>`;
+  card.innerHTML=`<div class="route-card"><div class="route-card-top"><span>WALKING · SIMULATED ROUTE</span><span class="walk-icon">⌁</span></div><div class="route-time">${duration(summary.walkS)} <small>modeled walk</small></div><div class="route-stats"><span>${Math.round(summary.distanceM)} m modeled</span><span>${summary.floorChanges} level changes</span></div><div class="route-context-list">${distanceBreakdown}</div><p class="route-levels">${esc(placeLabel(levels,graph.nodes.get(origin)))}<br>→ ${esc(placeLabel(levels,graph.nodes.get(destination)))}</p><div class="cost-line"><span>Combined route cost</span><strong>${r.cost.toFixed(1)} s-eq</strong></div><button id="preview-route" class="preview-button">${previewLabel}</button></div>`;
   const itinerary=document.createElement('div');itinerary.className='route-itinerary';itinerary.setAttribute('aria-label','View route levels');
-  for(const group of r.levelItinerary||[]){const button=document.createElement('button');button.textContent=group.buildingId?`${levels.buildings.get(group.buildingId).short} · ${levels.floors.get(group.floorId).key}`:'Outdoors';button.onclick=()=>{if(group.buildingId)setFloorView(group.buildingId,group.floorId);else $('campus-view').click();};itinerary.append(button);}card.append(itinerary);
-  $('preview-route').onclick=()=>{walkIndex=walkIndex===null?0:walkIndex>=r.nodes.length-1?null:walkIndex+1;const n=graph.nodes.get(r.nodes[walkIndex]);if(n?.building&&(view.mode==='floor'||levels.floors.get(n.floorId).level>0))setFloorView(n.building,n.floorId);renderRoute();renderMap();};
+  for(const group of r.levelItinerary||[]){const button=document.createElement('button');button.textContent=group.buildingId?`${levels.buildings.get(group.buildingId).short} · ${levels.floors.get(group.floorId).label}`:'Campus paths';button.onclick=()=>{if(group.buildingId)setFloorView(group.buildingId,group.floorId);else $('campus-view').click();};itinerary.append(button);}card.append(itinerary);
+  if(walkIndex!==null){
+    const current=document.createElement('p');
+    current.className='preview-instruction';
+    current.setAttribute('aria-live','polite');
+    const edge=graph.edges.get(r.edges[walkIndex-1]);
+    current.textContent=edge?edgeDescription(levels,edge,r.nodes[walkIndex-1],r.nodes[walkIndex]):
+      `Start at ${placeLabel(levels,graph.nodes.get(origin))}`;
+    card.querySelector('.preview-button').before(current);
+  }
+  $('preview-route').onclick=()=>{
+    walkIndex=walkIndex===null?0:walkIndex>=r.nodes.length-1?null:walkIndex+1;
+    if(walkIndex!==null){
+      const point=graph.nodes.get(r.nodes[walkIndex]),edge=graph.edges.get(r.edges[walkIndex-1]??r.edges[0]);
+      const target=previewView(point,edge);
+      if(target.mode==='campus'&&view.mode!=='campus')$('campus-view').click();
+      if(target.mode==='floor'&&(view.mode!=='floor'||view.floorId!==target.floorId))setFloorView(target.buildingId,target.floorId);
+    }
+    renderRoute();renderMap();$('preview-route').focus({preventScroll:true});
+  };
   $('step-count').textContent=`${r.edges.length} segments`;
   const directions=$('directions');directions.replaceChildren();
-  function step(label,detail,index,source){const li=document.createElement('li');li.className='direction-item'+(walkIndex===index?' current':'');const main=document.createElement('span');main.textContent=label;const sub=document.createElement('small');sub.textContent=detail;if(source){const link=document.createElement('a');link.href=source;link.target='_blank';link.rel='noopener';link.textContent='Source';sub.append(' · ',link);}li.append(main,sub);directions.append(li);}
+  function step(label,detail,index,source,context){
+    const li=document.createElement('li');li.className='direction-item'+(walkIndex===index?' current':'');
+    if(walkIndex===index)li.setAttribute('aria-current','step');
+    const main=document.createElement('span');main.textContent=label;
+    const sub=document.createElement('small');
+    if(context){const badge=document.createElement('b');badge.className=`route-context ${context}`;badge.textContent=ENVIRONMENT_LABELS[context];sub.append(badge,' ');}
+    sub.append(detail);
+    if(source){const link=document.createElement('a');link.href=source;link.target='_blank';link.rel='noopener';link.textContent='Source';sub.append(' · ',link);}
+    li.append(main,sub);directions.append(li);
+  }
   step(`Start at ${placeLabel(levels,graph.nodes.get(origin))}`,'Modeled place; not field-verified',0);
-  r.edges.forEach((id,i)=>{const e=graph.edges.get(id);step(e.label,edgeDescription(levels,e,r.nodes[i],r.nodes[i+1]),i+1,e.sourceUrl);});
+  r.edges.forEach((id,i)=>{const e=graph.edges.get(id);step(e.label,edgeDescription(levels,e,r.nodes[i],r.nodes[i+1]),i+1,e.sourceUrl,edgeEnvironment(e));});
   step(`Arrive at ${placeLabel(levels,graph.nodes.get(destination))}`,'End of simulated route',r.nodes.length);
 }
 function renderUpdate(){
@@ -259,7 +289,14 @@ function renderMap(){
   const old=$('previous-route-layer');old.replaceChildren();const previousDiffers=previousRoute&&JSON.stringify(previousRoute.edges)!==JSON.stringify(r.edges);$('old-route-legend').hidden=!previousDiffers;
   if(previousDiffers)for(const id of previousRoute.edges){const e=graph.edges.get(id);if(edgeInView(levels,e,view))old.append(el('polyline',{points:polyline(e),class:'map-path',fill:'none',stroke:'#a2b2c6','stroke-width':4/scale,'stroke-dasharray':`${5/scale} ${5/scale}`,opacity:.8,'pointer-events':'none'}));}
   const layer=$('route-layer');layer.replaceChildren();
-  for(const id of r.edges){const e=graph.edges.get(id);if(!edgeInView(levels,e,view))continue;const points=polyline(e);layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));layer.append(el('polyline',{points,class:'map-path',stroke:e.outdoorM?(e.geometryBasis==='osm'?'#18a38e':'#ab681d'):'#1761eb','stroke-width':4.5/scale,'stroke-dasharray':e.outdoorM?`${7/scale} ${4/scale}`:null,'pointer-events':'none'}));}
+  for(const id of r.edges){
+    const e=graph.edges.get(id);
+    if(!edgeInView(levels,e,view))continue;
+    const points=polyline(e),context=edgeEnvironment(e);
+    layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));
+    layer.append(el('polyline',{points,class:`map-path context-${context}`,'stroke-width':4.5/scale,
+      'stroke-dasharray':context==='indoor'?null:context==='entrance'?`${2/scale} ${4/scale}`:`${7/scale} ${4/scale}`,'pointer-events':'none'}));
+  }
   const places=$('places-layer');places.replaceChildren();
   const shownPlaces=view.mode==='floor'?nodes.filter(n=>nodeInView(levels,n,view)):buildings.map(b=>[graph.nodes.get(destination),graph.nodes.get(origin)].find(n=>n.building===b.id)||destinations.find(n=>n.building===b.id));
   for(const place of shownPlaces){

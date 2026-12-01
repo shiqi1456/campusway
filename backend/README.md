@@ -37,7 +37,7 @@ Use one API worker for this local milestone. Synthetic experiments use their own
 - `trials.py` / `jobs.py`: deterministic synthetic workload and a separate-process job runner.
 - `app/api.mjs`: browser HTTP transport only. `app/app.mjs` handles display and interaction.
 
-The active dataset is `data/datasets/north-campus-ellicott-v9.json`. Check reproducibility with `python scripts/build_ellicott_expansion.py --check`. Run `python -m backend.ellicott_case` for the public Ellicott routes and closure experiment. Earlier experiments remain reproducible with their original datasets.
+The active dataset is `data/datasets/north-campus-context-v10.json`. Check reproducibility with `python scripts/build_route_context.py --check`. The route payload's `environmentMeters` breaks modeled distance into indoor, outdoor, covered and doorway segments. Earlier experiments remain reproducible with their original datasets.
 
 ## HTTP contract
 

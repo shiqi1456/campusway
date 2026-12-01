@@ -2,7 +2,7 @@
 
 CampusWay uses two separate kinds of data:
 
-- **Active routing graph:** North Campus v9 combines [OpenStreetMap pedestrian data](data/osm/README.md), published UB floor references and explicitly estimated links. See [Ellicott public routes](docs/ELLICOTT_EXPANSION.md), [Arts-area expansion](docs/ARTS_EXPANSION.md) and [Floor transfers and outdoor expansion](docs/FLOOR_TRANSFERS.md) for sources and reproducibility.
+- **Active routing graph:** North Campus v10 combines [OpenStreetMap pedestrian data](data/osm/README.md), published UB floor references and explicitly estimated links. See [Route environments and floor audit](docs/ROUTE_CONTEXT.md) and [Ellicott public routes](docs/ELLICOTT_EXPANSION.md) for sources and reproducibility.
 - **Map references:** selected publicly accessible campus/library/event/wayfinding drawings provide visual context. Some are historical or partial. They are not a complete current architectural floor-plan set and have not been field-verified.
 
 Source URLs, retrieval metadata and hashes are recorded in `data/raw/ub_north_capen/sources.json`. `editor/maps.json` and `data/derived/ub_north_capen/indoor_index.json` identify the selected sheets and source pages used in the app. Source attribution remains with the original publishers; inclusion here does not imply UB endorsement.

@@ -47,6 +47,7 @@ jobs:
           python scripts/build_spine_expansion.py --check
           python scripts/build_arts_expansion.py --check
           python scripts/build_ellicott_expansion.py --check
+          python scripts/build_route_context.py --check
       - name: Backend and launcher tests
         run: |
           python -m unittest discover -s backend/tests -v

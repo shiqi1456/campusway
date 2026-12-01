@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure} from './levels.mjs';
-const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-ellicott-v9.json',import.meta.url)));
+import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure,edgeEnvironment,previewView} from './levels.mjs';
+const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-context-v10.json',import.meta.url)));
 const index=levelIndex(dataset),campus={mode:'campus'},floor={mode:'floor',buildingId:'jarvis',floorId:'jarvis:2'};
 test('campus and floor views show only their own topology',()=>{
   assert.equal(nodeInView(index,index.nodes.get('jarvis-2-study'),campus),false);
@@ -57,4 +57,16 @@ test('published Ellicott labels distinguish the entry and Registrar floors',()=>
   assert.match(edgeDescription(index,elevator,elevator.a,elevator.b),/Level 1 → Level 2/);
   assert.equal(index.floors.get(index.nodes.get('fargo-kct').floorId).label,'Level 1');
   assert.equal(index.floors.get(index.nodes.get('fargo-l2-area-office').floorId).label,'Level 2');
+});
+test('the same doorway gives opposite directions and previews the correct floor',()=>{
+  const edge=dataset.edges.find(e=>e.id==='lockwood-l2-outdoor-approach');
+  const {a,b}=edge;
+  assert.equal(edgeEnvironment(edge),'entrance');
+  assert.match(edgeDescription(index,edge,a,b),/Enter Lockwood · Level 2/);
+  assert.match(edgeDescription(index,edge,b,a),/Exit Lockwood · Level 2/);
+  assert.deepEqual(previewView(index.nodes.get(a),edge),{mode:'campus'});
+  assert.deepEqual(previewView(index.nodes.get(b),edge),{mode:'floor',buildingId:'lockwood',floorId:'lockwood:2'});
+  const covered=dataset.edges.find(e=>e.environment==='covered');
+  assert.equal(covered.outdoorM,0);
+  assert.match(edgeDescription(index,covered,covered.a,covered.b),/Mapped covered path/);
 });

@@ -12,9 +12,16 @@ export function nodeInView(index,node,view){
   return view.mode==='campus'?node.floorId===null||index.floors.get(node.floorId)?.level===0:
     node.building===view.buildingId&&node.floorId===view.floorId;
 }
+export const ENVIRONMENT_LABELS={indoor:'Indoors',outdoor:'Outdoors',covered:'Covered walkway',entrance:'Doorway transition'};
+export const edgeEnvironment=edge=>edge.environment??(edge.outdoorM?'outdoor':'indoor');
+export function previewView(node,edge){
+  const environment=edge&&edgeEnvironment(edge);
+  if(!node.building||node.routeContext==='outdoor'||environment==='outdoor'||environment==='covered')return {mode:'campus'};
+  return {mode:'floor',buildingId:node.building,floorId:node.floorId};
+}
 export function edgeInView(index,edge,view){
   const a=index.nodes.get(edge.a),b=index.nodes.get(edge.b);
-  if(view.mode==='campus'&&edge.outdoorM>0&&[a,b].some(n=>n.building===null))return true;
+  if(view.mode==='campus'&&edgeEnvironment(edge)!=='indoor'&&[a,b].some(n=>n.building===null))return true;
   return nodeInView(index,a,view)&&nodeInView(index,b,view);
 }
 export function routeClosure(edgeIds,edgeIndex){
@@ -43,6 +50,12 @@ export function edgeDescription(index,edge,fromId,toId){
   if(edge.connectionType==='outdoor-steps')return `Mapped outdoor steps · ${Math.round(edge.lengthM)} m · estimated time`;
   if(['stairs','elevator'].includes(edge.connectionType))
     return `${edge.connectionType==='stairs'?'Stairs':'Elevator'} · ${index.floors.get(from.floorId).label} → ${index.floors.get(to.floorId).label} · modeled`;
+  if(edge.environment==='entrance'){
+    const arriving=to.routeContext==='indoor'||from.routeContext==='outdoor';
+    const target=arriving?to:from;
+    return `${arriving?'Enter':'Exit'} ${index.buildings.get(target.building).short} · ${index.floors.get(target.floorId).label} · estimated approach`;
+  }
+  if(edge.environment==='covered')return `Mapped covered path · ${Math.round(edge.lengthM)} m · estimated time`;
   if(edge.geometryBasis==='osm')return `${edge.pathType==='crossing'?'Mapped crossing':'Mapped walk'} · ${Math.round(edge.lengthM)} m · estimated time`;
   return `${edge.outdoorM?'Estimated outdoor link':'Estimated indoor link'}${from.floorId===to.floorId&&from.floorId?' · '+index.floors.get(from.floorId).label:''} · ${Math.round(edge.lengthM)} m modeled`;
 }

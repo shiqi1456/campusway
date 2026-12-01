@@ -206,7 +206,11 @@ class RoutingService:
                     'floorChanges': sum(e.get('connectionType') in ('stairs', 'elevator') for e in selected),
                     'stairsSegments': sum(e.get('connectionType') in ('stairs', 'outdoor-steps') for e in selected),
                     'elevatorSegments': sum(e.get('connectionType')=='elevator' for e in selected)}
-                result['levelItinerary'] = route_levels(self.dataset, result['nodes'])
+                if self.dataset['schemaVersion']>=10:
+                    result['environmentMeters'] = {context: 0.0 for context in ('indoor', 'outdoor', 'covered', 'entrance')}
+                    for edge in selected:
+                        result['environmentMeters'][edge['environment']] += edge['lengthM']
+                result['levelItinerary'] = route_levels(self.dataset, result['nodes'], selected)
             event.update(revision=candidate.revision, description=request.description, origin=candidate.origin,
                          preferences=copy.deepcopy(candidate.preferences),
                          destination=candidate.destination, penalty=candidate.penalty,

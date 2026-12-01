@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Route environments and campus-core floor audit
+
+- Activated v10 with explicit indoor, outdoor, covered and doorway contexts in the graph, route directions and preview.
+- Corrected schematic Capen and Norton anchors and replaced the Norton–O'Brian ground shortcut with the Level 2 bridge. Added the historically documented Capen–Norton Level 2 passage with an availability note.
+- Tested both route directions, the same-floor law library approach, passage closures, mapped exterior doors and covered walking under a weather penalty. See [validation and source notes](docs/ROUTE_CONTEXT.md).
+
 ## Ellicott public circulation
 
 - Activated v9 with Fargo reception, the Katharine Cornell Theatre, the Social Stairs and the Level 2 Area Office.

@@ -3,8 +3,9 @@ from copy import deepcopy
 
 
 def validate_hierarchy(dataset):
-    if dataset.get('schemaVersion') not in (2, 3, 4, 5, 6, 7, 8, 9):
+    if dataset.get('schemaVersion') not in (2, 3, 4, 5, 6, 7, 8, 9, 10):
         raise ValueError('Unsupported campus dataset schema version.')
+    has_environment = dataset['schemaVersion']>=10
     campus = dataset['campus']['id']
     buildings = {item['id']: item for item in dataset['buildings']}
     floors = {item['id']: item for item in dataset['floors']}
@@ -29,6 +30,8 @@ def validate_hierarchy(dataset):
         if not any(floor['buildingId']==building for floor in floors.values()):
             raise ValueError('Building has no modeled floor.')
     for node in nodes.values():
+        if has_environment and node.get('routeContext') not in ('indoor', 'outdoor', 'entrance'):
+            raise ValueError('Missing node route context.')
         if node['building'] is None:
             if node.get('floorId') is not None:
                 raise ValueError('Outdoor node cannot belong to an indoor floor.')
@@ -37,6 +40,13 @@ def validate_hierarchy(dataset):
             raise ValueError('Node floor belongs to another building or is missing.')
     for edge in dataset['edges']:
         a, b = nodes[edge['a']], nodes[edge['b']]
+        if has_environment:
+            environment = edge.get('environment')
+            if (environment not in ('indoor', 'outdoor', 'covered', 'entrance') or
+                environment in ('indoor', 'covered') and edge['outdoorM'] or
+                environment == 'outdoor' and edge['outdoorM'] <= 0 or
+                environment == 'indoor' and any(node['routeContext']=='outdoor' for node in (a, b))):
+                raise ValueError(f'Invalid route environment for {edge["id"]}.')
         if edge.get('connectionType') == 'building-passage':
             if (a['building'] == b['building'] or
                 any(n.get('spaceType') != 'transfer-portal' or not n.get('floorId') for n in (a, b)) or
@@ -72,14 +82,19 @@ def hierarchy_payload(dataset):
             'note': 'Selected levels have public references. Availability is unverified and travel times are estimated.'}
 
 
-def route_levels(dataset, node_ids):
+def route_levels(dataset, node_ids, route_edges=()):
     nodes = {n['id']: n for n in dataset['nodes']}
     floors = {f['id']: f for f in dataset['floors']}
     buildings = {b['id']: b for b in dataset['buildings']}
     groups = []
-    for identifier in node_ids:
+    for index, identifier in enumerate(node_ids):
         node = nodes[identifier]
         key = (node['building'], node.get('floorId'))
+        adjacent = route_edges[max(0, index-1):index+1]
+        if (node.get('routeContext')=='outdoor' or
+            node.get('routeContext')=='entrance' and adjacent and
+            all(edge.get('environment') in ('outdoor', 'covered') for edge in adjacent)):
+            key = (None, None)
         if not groups or (groups[-1]['buildingId'], groups[-1]['floorId']) != key:
             groups.append({'buildingId': key[0], 'floorId': key[1],
                            'buildingName': buildings[key[0]]['name'] if key[0] else 'Campus outdoors',
