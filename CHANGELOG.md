@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Campus-wide node and edge audit
+
+- Activated v11 after checking all active nodes and edges. Repositioned 196 schematic indoor nodes, separated 20 close or overlapping markers and redrew 59 schematic corridor polylines.
+- Replaced four legacy building connections with explicit floor-owned portals. Recorded two unresolved passage candidates separately.
+- Added a per-record English CSV and deterministic CI checks. Updated the route strokes and legend so environment labels, colors and patterns agree.
+
 ## Route environments and campus-core floor audit
 
 - Activated v10 with explicit indoor, outdoor, covered and doorway contexts in the graph, route directions and preview.

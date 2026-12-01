@@ -294,8 +294,9 @@ function renderMap(){
     if(!edgeInView(levels,e,view))continue;
     const points=polyline(e),context=edgeEnvironment(e);
     layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));
+    const pattern={outdoor:[7,5],covered:[9,4,2,4],entrance:[1,7]}[context];
     layer.append(el('polyline',{points,class:`map-path context-${context}`,'stroke-width':4.5/scale,
-      'stroke-dasharray':context==='indoor'?null:context==='entrance'?`${2/scale} ${4/scale}`:`${7/scale} ${4/scale}`,'pointer-events':'none'}));
+      'stroke-dasharray':pattern?.map(value=>value/scale).join(' ')??null,'pointer-events':'none'}));
   }
   const places=$('places-layer');places.replaceChildren();
   const shownPlaces=view.mode==='floor'?nodes.filter(n=>nodeInView(levels,n,view)):buildings.map(b=>[graph.nodes.get(destination),graph.nodes.get(origin)].find(n=>n.building===b.id)||destinations.find(n=>n.building===b.id));

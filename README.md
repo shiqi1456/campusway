@@ -13,7 +13,7 @@ A campus navigation research prototype with a **Python/FastAPI backend** for dyn
 - Covers 59 buildings and arrivals in 13 areas, with mapped pedestrian paths, crossing points, building floors and explicit stairs and elevator transitions.
 - Switches between a campus overview and a single modeled level; browse the place tree or select an entrance, landing, corridor junction or study point.
 
-**Research prototype:** the active v10 model contains 163 level or approach records, 1,995 nodes and 2,346 edges. Directions distinguish indoor, outdoor, covered and doorway segments. The campus-core update corrects Capen–Norton–O’Brian handoffs. Indoor geometry, approach gaps, current access and travel times remain unverified. See [Route environments and floor audit](docs/ROUTE_CONTEXT.md).
+**Research prototype:** the active v11 model contains 163 level or approach records, 2,003 nodes and 2,352 edges. A campus-wide audit checks coordinates, edge endpoints, floor ownership and reachability. Direction labels and line patterns distinguish indoor, outdoor, covered and doorway segments. See [Campus topology audit](docs/TOPOLOGY_AUDIT.md).
 
 Browse by area in the app. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for source data and [Capen closure case](docs/CAPEN_CLOSURE_CASE.md) for a reproducible cross-building, cross-level example.
 
@@ -90,6 +90,8 @@ python scripts/build_ellicott_expansion.py --check
 python -m backend.ellicott_case
 python scripts/build_route_context.py --check
 python -m unittest backend.tests.test_route_context
+python scripts/build_audited_campus.py --check
+python scripts/audit_campus_topology.py --check
 python -m backend.benchmark --size 20 --updates 40 --seed 7
 python -m backend.replay data/experiments/python-backend-ui-session.json
 ```

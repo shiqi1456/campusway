@@ -95,6 +95,21 @@ class RouteContextTests(unittest.TestCase):
             self.assertEqual(edge['points'], [[a['x'], a['y']], [b['x'], b['y']]])
         self.assertNotIn('norton-obrian', edges)
 
+    def test_reviewed_legacy_passages_use_owned_floors(self):
+        data = load_dataset()
+        edges = {edge['id']: edge for edge in data['edges']}
+        for identifier, floors in {
+            'talbert-link': ('talbert:G', 'capen:G'), 'norton-knox': ('norton:G', 'knox:G'),
+            'nsc-talbert': ('nsc:G', 'talbert:G'), 'obrian-baldy': ('obrian:2', 'baldy:2'),
+        }.items():
+            edge = edges[identifier]
+            self.assertEqual(edge['connectionType'], 'building-passage')
+            self.assertEqual((edge['fromFloorId'], edge['toFloorId']), floors)
+            self.assertGreaterEqual(len(edge['referenceUrls']), 2)
+        for identifier in ('bonner-norton', 'jarvis-furnas'):
+            self.assertNotIn(identifier, edges)
+            self.assertIn(identifier, {p['id'] for p in data['provenance']['deferredPassages']})
+
 
 if __name__ == '__main__':
     unittest.main()

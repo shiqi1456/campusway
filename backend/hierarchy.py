@@ -3,7 +3,7 @@ from copy import deepcopy
 
 
 def validate_hierarchy(dataset):
-    if dataset.get('schemaVersion') not in (2, 3, 4, 5, 6, 7, 8, 9, 10):
+    if dataset.get('schemaVersion') not in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
         raise ValueError('Unsupported campus dataset schema version.')
     has_environment = dataset['schemaVersion']>=10
     campus = dataset['campus']['id']
@@ -47,6 +47,9 @@ def validate_hierarchy(dataset):
                 environment == 'outdoor' and edge['outdoorM'] <= 0 or
                 environment == 'indoor' and any(node['routeContext']=='outdoor' for node in (a, b))):
                 raise ValueError(f'Invalid route environment for {edge["id"]}.')
+        if (dataset['schemaVersion']>=11 and edge['environment']=='indoor' and
+            a['building']!=b['building'] and edge.get('connectionType')!='building-passage'):
+            raise ValueError(f'Indoor building change needs explicit portals for {edge["id"]}.')
         if edge.get('connectionType') == 'building-passage':
             if (a['building'] == b['building'] or
                 any(n.get('spaceType') != 'transfer-portal' or not n.get('floorId') for n in (a, b)) or
