@@ -2,6 +2,13 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Bridge and tunnel visualization audit
+
+- Put the floor itinerary above the campus map with named transitions and direct floor buttons. Replaced the floor selector with visible level buttons when exploring a building.
+- Rendered building passages in the campus map and on both participating building levels. Added numbered landings, route arrows, opposite-landing buttons and simulated closure status.
+- Removed overlapping permanent labels from secondary floor nodes. The route card now counts building passages and stair or elevator transfers separately.
+- Tested all 17 passages in both directions, including independent closures and reopening across all four methods. Recorded modeled floor pairs and evidence gaps in the [passage visualization audit](docs/PASSAGE_VISUALIZATION.md).
+
 ## Campus-wide node and edge audit
 
 - Activated v11 after checking all active nodes and edges. Repositioned 196 schematic indoor nodes, separated 20 close or overlapping markers and redrew 59 schematic corridor polylines.

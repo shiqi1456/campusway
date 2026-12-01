@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure,edgeEnvironment,previewView} from './levels.mjs';
+import {levelIndex,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure,edgeEnvironment,previewView,
+  passageLanding,passagePoints} from './levels.mjs';
 const dataset=JSON.parse(readFileSync(new URL('../data/datasets/north-campus-audited-v11.json',import.meta.url)));
 const index=levelIndex(dataset),campus={mode:'campus'},floor={mode:'floor',buildingId:'jarvis',floorId:'jarvis:2'};
 test('campus and floor views show only their own topology',()=>{
@@ -70,3 +71,25 @@ test('the same doorway gives opposite directions and previews the correct floor'
   assert.equal(covered.outdoorM,0);
   assert.match(edgeDescription(index,covered,covered.a,covered.b),/Mapped covered path/);
 });
+
+for(const edge of dataset.edges.filter(item=>item.connectionType==='building-passage')){
+  test(`${edge.id} renders both landings, with direction and floor isolation`,()=>{
+    const a=index.nodes.get(edge.a),b=index.nodes.get(edge.b);
+    assert.deepEqual(passagePoints(index,edge,campus,a.id),edge.points);
+    assert.deepEqual(passagePoints(index,edge,campus,b.id),[...edge.points].reverse());
+    for(const [local,remote] of [[a,b],[b,a]]){
+      const view={mode:'floor',buildingId:local.building,floorId:local.floorId};
+      assert.deepEqual(passageLanding(index,edge,view),{local,remote});
+      const leaving=passagePoints(index,edge,view,local.id);
+      const arriving=passagePoints(index,edge,view,remote.id);
+      assert.deepEqual(leaving[0],[local.x,local.y]);
+      assert.deepEqual(arriving,[...leaving].reverse());
+      assert.ok(Math.hypot(leaving[1][0]-local.x,leaving[1][1]-local.y)<=26.001);
+      assert.notDeepEqual(leaving[1],[remote.x,remote.y]);
+      assert.deepEqual(previewView(local,edge),view);
+      const otherFloor=dataset.floors.find(f=>f.buildingId===local.building&&f.id!==local.floorId);
+      assert.ok(otherFloor);
+      assert.equal(passagePoints(index,edge,{...view,floorId:otherFloor.id}),null);
+    }
+  });
+}

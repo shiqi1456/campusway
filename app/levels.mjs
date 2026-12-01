@@ -20,9 +20,39 @@ export function previewView(node,edge){
   return {mode:'floor',buildingId:node.building,floorId:node.floorId};
 }
 export function edgeInView(index,edge,view){
+  if(edge.connectionType==='building-passage')return false;
   const a=index.nodes.get(edge.a),b=index.nodes.get(edge.b);
   if(view.mode==='campus'&&edgeEnvironment(edge)!=='indoor'&&[a,b].some(n=>n.building===null))return true;
   return nodeInView(index,a,view)&&nodeInView(index,b,view);
+}
+export function passageLanding(index,edge,view){
+  if(view.mode!=='floor'||edge.connectionType!=='building-passage')return null;
+  const a=index.nodes.get(edge.a),b=index.nodes.get(edge.b);
+  if(nodeInView(index,a,view))return {local:a,remote:b};
+  if(nodeInView(index,b,view))return {local:b,remote:a};
+  return null;
+}
+export function passagePoints(index,edge,view,from=edge.a){
+  const a=index.nodes.get(edge.a),b=index.nodes.get(edge.b);
+  let points=edge.points??[[a.x,a.y],[b.x,b.y]];
+  if(view.mode==='floor'){
+    const landing=passageLanding(index,edge,view);
+    if(!landing)return null;
+    const {local,remote}=landing;
+    // The floor only shows a cue toward the other building.
+    const next=(local===a?points.slice(1):points.slice(0,-1).reverse())
+      .find(([x,y])=>x!==local.x||y!==local.y)??[remote.x,remote.y];
+    const dx=next[0]-local.x,dy=next[1]-local.y;
+    const length=Math.hypot(dx,dy);
+    if(!length)return null;
+    const fraction=Math.min(26,length/2)/length;
+    points=[[local.x,local.y],[local.x+dx*fraction,local.y+dy*fraction]];
+    return from===local.id?points:points.reverse();
+  }
+  return from===edge.a?points:[...points].reverse();
+}
+export function landingLabel(index,node){
+  return `${index.buildings.get(node.building).short} · ${index.floors.get(node.floorId).label}`;
 }
 export function routeClosure(edgeIds,edgeIndex){
   const passages=edgeIds.filter(id=>edgeIndex.get(id).connectionType==='building-passage');

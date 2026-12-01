@@ -110,6 +110,40 @@ class RouteContextTests(unittest.TestCase):
             self.assertNotIn(identifier, edges)
             self.assertIn(identifier, {p['id'] for p in data['provenance']['deferredPassages']})
 
+    def test_each_passage_routes_both_ways_and_respects_closure(self):
+        data = load_dataset()
+        nodes = {node['id']: node for node in data['nodes']}
+        for edge in data['edges']:
+            if edge.get('connectionType') != 'building-passage':
+                continue
+            edge_id = edge['id']
+            a, b = nodes[edge['a']], nodes[edge['b']]
+            self.assertNotEqual(a['building'], b['building'], edge_id)
+            self.assertEqual((edge['fromFloorId'], edge['toFloorId']), (a['floorId'], b['floorId']), edge_id)
+            self.assertEqual(edge['points'][0], [a['x'], a['y']], edge_id)
+            self.assertEqual(edge['points'][-1], [b['x'], b['y']], edge_id)
+            self.assertTrue(edge['sourceUrl'], edge_id)
+            for start, end in ((a, b), (b, a)):
+                with self.subTest(passage=edge_id, origin=start['id']):
+                    opened = self.route(start['id'], end['id'])
+                    for result in opened['record']['results'].values():
+                        self.assertEqual(result['edges'], [edge_id])
+                        self.assertEqual([item['floorId'] for item in result['levelItinerary']],
+                                         [start['floorId'], end['floorId']])
+                        self.assertEqual(result['environmentMeters']['outdoor'], 0)
+                    closed = self.post('/api/graph/updates', sessionId=opened['sessionId'],
+                                       expectedRevision=opened['revision'],
+                                       edgeUpdates=[{'edgeId': edge_id, 'closed': True}])
+                    for result in closed['record']['results'].values():
+                        self.assertNotIn(edge_id, result['edges'])
+                        if result['cost'] is not None:
+                            self.assertGreaterEqual(result['cost'], opened['record']['results']['dijkstra']['cost'])
+                    reopened = self.post('/api/graph/updates', sessionId=closed['sessionId'],
+                                         expectedRevision=closed['revision'],
+                                         edgeUpdates=[{'edgeId': edge_id, 'closed': False}])
+                    for result in reopened['record']['results'].values():
+                        self.assertEqual(result['edges'], [edge_id])
+
 
 if __name__ == '__main__':
     unittest.main()

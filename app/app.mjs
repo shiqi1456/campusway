@@ -1,6 +1,6 @@
 import {api,restoreSavedSession,sessionNeedsReplacement} from './api.mjs';
 import {levelIndex,placeLabel,nodeInView,edgeInView,mapBounds,edgeDescription,routeClosure,
-  edgeEnvironment,ENVIRONMENT_LABELS,previewView} from './levels.mjs';
+  edgeEnvironment,ENVIRONMENT_LABELS,previewView,passageLanding,passagePoints,landingLabel} from './levels.mjs';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',svg=$('campus-map');
 const METHODS={dijkstra:'Dijkstra',astar:'A*',lpa:'LPA*',hybrid:'Hybrid'};
 const ACTIONS={initialize:'Initialized',reuse:'Reused',repair:'Repaired',recompute:'Recomputed',fresh:'Fresh search'};
@@ -13,6 +13,7 @@ const DEFAULT_ORIGIN='cp-lobby',DEFAULT_DESTINATION='lockwood-services';
 let origin=DEFAULT_ORIGIN,destination=DEFAULT_DESTINATION,previousRoute=null,walkIndex=null,records=[],trial=null;
 let camera={x:0,y:0,s:1},drag=null,dragMoved=false,mapCatalog=[],toastTimer;
 let levels=null,view={mode:'campus',buildingId:'capen',floorId:'capen:G'};
+let passages=[],selectedPassage=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function el(tag,attributes={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attributes))if(v!==null)e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
 function toast(text,error=false){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.toggle('error',error);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,error?8000:4200);}
@@ -96,10 +97,14 @@ async function connect({replaceSession=false}={}){
     record=null;previousRoute=null;walkIndex=null;
     dataset=descriptor.dataset;datasetHash=descriptor.datasetSha256;
     ({nodes,edges,buildings}=dataset);destinations=nodes.filter(n=>n.kind==='destination');
+    passages=edges.filter(edge=>edge.connectionType==='building-passage');
+    $('choose-passage').replaceChildren(...passages.map(edge=>new Option(edge.label,edge.id)));
+    selectedPassage=null;
     graph={nodes:new Map(nodes.map(n=>[n.id,n])),edges:new Map(edges.map(e=>[e.id,e])),version:0};levels=levelIndex(dataset);
     if(levels.floors.get(view.floorId)?.buildingId!==view.buildingId)view={mode:'campus',buildingId:'capen',floorId:'capen:G'};
     populateLocations();
-    $('view-building').replaceChildren(...dataset.areas.map(area=>{const group=document.createElement('optgroup');group.label=area.name;group.append(...buildings.filter(b=>b.areaId===area.id).map(b=>new Option(b.name,b.id)));return group;}));
+    const placeholder=new Option('Explore a building…','');placeholder.disabled=true;
+    $('view-building').replaceChildren(placeholder,...dataset.areas.map(area=>{const group=document.createElement('optgroup');group.label=area.name;group.append(...buildings.filter(b=>b.areaId===area.id).map(b=>new Option(b.name,b.id)));return group;}));
     syncLevelControls();drawSchematic();
   }
   let remembered=sessionId;
@@ -139,21 +144,110 @@ function populateLocations(){
 }
 function syncLevelControls(){
   if(!levels)return;const inFloor=view.mode==='floor';
-  $('view-building').value=view.buildingId;
-  $('view-floor').replaceChildren(...buildingFloors(view.buildingId).map(f=>new Option(floorTitle(f),f.id)));
-  $('view-floor').value=view.floorId;$('view-floor').disabled=!inFloor;
-  for(const [id,active] of [['campus-view',!inFloor],['building-view',inFloor]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}
-  $('level-context').textContent=inFloor?`${levels.buildings.get(view.buildingId).name} › ${levels.floors.get(view.floorId).label} · modeled nodes, not a floor plan`:`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} routing nodes`;
-  $('map-hint').textContent=inFloor?'S: stairs · E: elevator · P: building passage':'Campus network · upper-level segments appear in Building levels';
+  $('view-building').value=inFloor?view.buildingId:'';
+  const floorButtons=$('building-floors');
+  floorButtons.hidden=!inFloor;
+  if(inFloor)floorButtons.replaceChildren(...buildingFloors(view.buildingId).map(f=>{
+    const button=document.createElement('button');button.type='button';
+    button.textContent=f.label.replace(/^Level /,'').replace(/ \(modeled\)$/,'');
+    button.setAttribute('aria-label',f.label);
+    button.setAttribute('aria-pressed',String(view.floorId===f.id));
+    button.onclick=()=>{
+      setFloorView(f.buildingId,f.id);
+      floorButtons.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    };
+    return button;
+  }));
+  $('campus-view').setAttribute('aria-pressed',String(!inFloor));
+  $('level-context').hidden=!inFloor;
+  $('level-context').textContent=inFloor?`${levels.buildings.get(view.buildingId).name} · ${levels.floors.get(view.floorId).label} schematic`:'';
+  $('map-hint').textContent=inFloor?'S: stairs · E: elevator · Numbers: passage landings':'Passages on the campus map are schematic';
 }
 function setFloorView(buildingId,floorId){
-  if(!levels)return;view={mode:'floor',buildingId,floorId};syncLevelControls();drawSchematic();fitMap();
+  if(!levels)return;
+  view={mode:'floor',buildingId,floorId};
+  syncLevelControls();drawSchematic();syncItinerarySelection();renderPassages();fitMap();
 }
-$('campus-view').onclick=()=>{if(!levels)return;view.mode='campus';syncLevelControls();drawSchematic();fitMap();};
-$('building-view').onclick=()=>{if(levels)setFloorView(view.buildingId,view.floorId);};
+$('campus-view').onclick=()=>{if(!levels)return;view.mode='campus';$('passage-panel').open=false;syncLevelControls();drawSchematic();syncItinerarySelection();renderPassages();fitMap();};
 $('view-building').onchange=()=>{const b=$('view-building').value;setFloorView(b,`${b}:G`);};
-$('view-floor').onchange=()=>setFloorView(view.buildingId,$('view-floor').value);
-$('destination-level').onclick=()=>{if(!graph)return;const n=graph.nodes.get(destination);if(n.building)setFloorView(n.building,n.floorId);};
+$('choose-passage').onchange=()=>{selectedPassage=$('choose-passage').value;renderPassages();renderMap();};
+$('show-passages').onchange=()=>renderMap();
+$('passage-panel').ontoggle=()=>fitMap();
+
+function displayedPassage(){
+  return graph.edges.get(selectedPassage)??passages.find(edge=>route().edges.includes(edge.id))??passages[0];
+}
+function renderPassages(){
+  if(!record)return;
+  const campus=view.mode==='campus',chosen=displayedPassage(),panel=$('passage-panel');
+  const localPassages=campus?(chosen?[chosen]:[]):passages.filter(edge=>passageLanding(levels,edge,view));
+  panel.hidden=!localPassages.length&&!campus;
+  $('campus-passage-controls').hidden=!campus;
+  $('passage-heading').textContent=campus?`Bridges & tunnels · ${passages.length} modeled`:
+    `Bridges & tunnels on this level · ${localPassages.length}`;
+  if(chosen)$('choose-passage').value=chosen.id;
+  const costs=new Map(record.costSnapshot.map(item=>[item.id,item.cost]));
+  $('passage-landings').replaceChildren(...localPassages.map((edge,i)=>{
+    const row=document.createElement('div');row.className='passage-row';
+    const title=document.createElement('strong');title.textContent=campus?edge.label:`${i+1}. ${edge.label}`;row.append(title);
+    const status=document.createElement('small');
+    status.textContent=costs.get(edge.id)===null?'Unavailable under current simulation':
+      route().edges.includes(edge.id)?'On this route':'Modeled connection';
+    row.append(status);
+    const landing=passageLanding(levels,edge,view);
+    const targets=landing?[landing.remote]:[levels.nodes.get(edge.a),levels.nodes.get(edge.b)];
+    for(const node of targets){
+      const button=document.createElement('button');button.type='button';
+      button.textContent=`${campus?'View':'Across to'} ${landingLabel(levels,node)}`;
+      button.onclick=()=>{selectedPassage=edge.id;setFloorView(node.building,node.floorId);$('passage-heading').focus();};
+      row.append(button);
+    }
+    const note=document.createElement('small');note.className='passage-note';
+    const evidence={
+      'public-reference-inferred-floor':'Landing floors and geometry are estimated.',
+      'historical-reference-estimated-endpoint':'Historical source. Landing positions and geometry are estimated.'
+    };
+    note.textContent=edge.evidenceNote||evidence[edge.topologySource]||'Geometry and travel time are modeled.';
+    if(edge.sourceUrl){
+      const source=document.createElement('a');source.href=edge.sourceUrl;source.target='_blank';source.rel='noopener';
+      source.textContent='Source';note.append(' · ',source);
+    }
+    row.append(note);
+    return row;
+  }));
+}
+
+function syncItinerarySelection(){
+  for(const button of $('route-levels').querySelectorAll('button')){
+    const selected=view.mode==='campus'?button.dataset.floor==='':button.dataset.floor===view.floorId;
+    button.setAttribute('aria-pressed',String(selected));
+  }
+}
+function renderMapItinerary(r){
+  const list=$('route-levels'),groups=r.levelItinerary??[];
+  $('map-itinerary').hidden=!groups.length;
+  list.replaceChildren();
+  let offset=0;
+  for(const group of groups){
+    const item=document.createElement('li');
+    if(offset){
+      const edge=graph.edges.get(r.edges[offset-1]);
+      const transition=document.createElement('span');transition.className='level-transition';
+      const type=edge.connectionType;
+      const name=type==='building-passage'?(/tunnel/i.test(edge.label)?'Tunnel':/bridge/i.test(edge.label)?'Bridge':'Passage'):
+        {stairs:'Stairs',elevator:'Elevator',}[type];
+      transition.textContent=name?`${name} →`:'→';
+      if(name)transition.title=edge.label;
+      item.append(transition);
+    }
+    const button=document.createElement('button');button.type='button';
+    button.dataset.floor=group.floorId??'';
+    button.textContent=group.buildingId?`${levels.buildings.get(group.buildingId).short} · ${group.floorLabel}`:'Outdoors';
+    button.onclick=()=>{if(group.buildingId)setFloorView(group.buildingId,group.floorId);else $('campus-view').click();};
+    item.append(button);list.append(item);offset+=group.nodeIds.length;
+  }
+  syncItinerarySelection();
+}
 function renderPlaces(){
   if(!levels)return;const tree=$('building-tree');tree.replaceChildren();
   $('hierarchy-counts').textContent=`${buildings.length} buildings · ${dataset.floors.length} modeled levels · ${nodes.length} nodes · ${edges.length} edges`;
@@ -195,9 +289,12 @@ function renderRoute(){
   const distanceBreakdown=Object.entries(segments).filter(([,meters])=>meters>0)
     .map(([type,meters])=>`<span class="route-context ${type}">${Math.round(meters)} m · ${ENVIRONMENT_LABELS[type]}</span>`).join('');
   const previewLabel=walkIndex===null?'Preview route':walkIndex>=r.nodes.length-1?'Finish preview':`Next segment · ${walkIndex+1} / ${r.edges.length}`;
-  card.innerHTML=`<div class="route-card"><div class="route-card-top"><span>WALKING · SIMULATED ROUTE</span><span class="walk-icon">⌁</span></div><div class="route-time">${duration(summary.walkS)} <small>modeled walk</small></div><div class="route-stats"><span>${Math.round(summary.distanceM)} m modeled</span><span>${summary.floorChanges} level changes</span></div><div class="route-context-list">${distanceBreakdown}</div><p class="route-levels">${esc(placeLabel(levels,graph.nodes.get(origin)))}<br>→ ${esc(placeLabel(levels,graph.nodes.get(destination)))}</p><div class="cost-line"><span>Combined route cost</span><strong>${r.cost.toFixed(1)} s-eq</strong></div><button id="preview-route" class="preview-button">${previewLabel}</button></div>`;
-  const itinerary=document.createElement('div');itinerary.className='route-itinerary';itinerary.setAttribute('aria-label','View route levels');
-  for(const group of r.levelItinerary||[]){const button=document.createElement('button');button.textContent=group.buildingId?`${levels.buildings.get(group.buildingId).short} · ${levels.floors.get(group.floorId).label}`:'Campus paths';button.onclick=()=>{if(group.buildingId)setFloorView(group.buildingId,group.floorId);else $('campus-view').click();};itinerary.append(button);}card.append(itinerary);
+  const passageCount=r.edges.filter(id=>graph.edges.get(id).connectionType==='building-passage').length;
+  const transferStats=[
+    summary.floorChanges&&`${summary.floorChanges} stairs/lift transfers`,
+    passageCount&&`${passageCount} building passage${passageCount===1?'':'s'}`
+  ].filter(Boolean).map(label=>`<span>${label}</span>`).join('');
+  card.innerHTML=`<div class="route-card"><div class="route-card-top"><span>WALKING · SIMULATED ROUTE</span><span class="walk-icon">⌁</span></div><div class="route-time">${duration(summary.walkS)} <small>modeled walk</small></div><div class="route-stats"><span>${Math.round(summary.distanceM)} m modeled</span>${transferStats}</div><div class="route-context-list">${distanceBreakdown}</div><p class="route-levels">${esc(placeLabel(levels,graph.nodes.get(origin)))}<br>→ ${esc(placeLabel(levels,graph.nodes.get(destination)))}</p><div class="cost-line"><span>Combined route cost</span><strong>${r.cost.toFixed(1)} s-eq</strong></div><button id="preview-route" class="preview-button">${previewLabel}</button></div>`;
   if(walkIndex!==null){
     const current=document.createElement('p');
     current.className='preview-instruction';
@@ -253,16 +350,15 @@ function renderResearch(){
   $('history-count').textContent=historyTotal>records.length?`Latest ${records.length} of ${historyTotal} events`:`${records.length} recorded events`;
   $('event-history').innerHTML=[...records].reverse().map(event=>`<div class="event"><span class="version">v${event.version}</span><span class="action-chip ${esc(event.results.hybrid.action)}">${ACTIONS[event.results.hybrid.action].toUpperCase()}</span><div><strong>${esc(event.description)}</strong><small>${event.phase} · ${event.changes.length} changed edges · ${event.agreement?'minimum-cost agreement':'FAILED'}</small></div></div>`).join('');
 }
-function renderAll(){renderRoute();renderUpdate();renderMap();renderResearch();$('penalty-note').textContent=`Outdoor penalty: ${penalty} s/m`;}
+function renderAll(){renderRoute();renderUpdate();renderMapItinerary(route());renderPassages();renderMap();renderResearch();$('penalty-note').textContent=`Outdoor penalty: ${penalty} s/m`;}
 function drawSchematic(){
   const layer=$('schematic');layer.replaceChildren();
   if(!dataset)return;
   if(view.mode==='floor'){
     const b=levels.buildings.get(view.buildingId),bounds=mapBounds(dataset,view);
     layer.append(el('rect',{x:bounds.x,y:bounds.y,width:bounds.width,height:bounds.height,rx:10,fill:'#edf2f5'}));
-    // A rectangular schematic keeps the demo nodes separate from any claim
-    // that the campus building outline is a surveyed interior floor boundary.
-    layer.append(el('rect',{x:bounds.x+35,y:bounds.y+35,width:bounds.width-70,height:bounds.height-70,rx:3,fill:'#fff',stroke:'#d7e2ee','stroke-width':1.5}));
+    layer.append(el('polygon',{points:b.points,fill:'#fff',stroke:'#c2d3e5',
+      'stroke-width':1.5,'stroke-dasharray':'4 3'}));
     return;
   }
   const bounds=mapBounds(dataset,view);
@@ -273,6 +369,12 @@ function drawSchematic(){
 }
 function moveCamera() {
   $('map-camera').setAttribute('transform', `translate(${camera.x},${camera.y}) scale(${camera.s})`);
+}
+function mapEdgePoints(edge,from){
+  if(edge.connectionType==='building-passage'){
+    return passagePoints(levels,edge,view,from)?.map(pair=>pair.join(',')).join(' ');
+  }
+  return edgeInView(levels,edge,view)?polyline(edge):null;
 }
 function renderMap(){
   if(!record)return;const scale=camera.s,r=route();
@@ -287,31 +389,65 @@ function renderMap(){
   const network=$('network-layer');network.replaceChildren();
   for(const e of edges.filter(e=>edgeInView(levels,e,view))){const closed=unavailable.has(e.id);network.append(el('polyline',{points:polyline(e),class:'map-path',stroke:closed?'#da7770':e.geometryBasis==='osm'?'#a6bfc6':'#cedae4','stroke-width':closed?3/scale:1.6/scale,'stroke-dasharray':closed?`${4/scale} ${4/scale}`:null,opacity:closed?1:e.geometryBasis==='osm'?.85:.42,'pointer-events':'none'}));if(closed){const p=edgePoints(e)[Math.floor(edgePoints(e).length/2)],q=edgePoints(e)[0];const x=(p.x+q.x)/2,y=(p.y+q.y)/2;network.append(el('circle',{cx:x,cy:y,r:9/scale,fill:'#fff',stroke:'#dc746d','stroke-width':1.5/scale}));network.append(el('path',{d:`M${x-3/scale} ${y-3/scale}L${x+3/scale} ${y+3/scale}M${x+3/scale} ${y-3/scale}L${x-3/scale} ${y+3/scale}`,stroke:'#dc746d','stroke-width':1.5/scale}));}}
   const old=$('previous-route-layer');old.replaceChildren();const previousDiffers=previousRoute&&JSON.stringify(previousRoute.edges)!==JSON.stringify(r.edges);$('old-route-legend').hidden=!previousDiffers;
-  if(previousDiffers)for(const id of previousRoute.edges){const e=graph.edges.get(id);if(edgeInView(levels,e,view))old.append(el('polyline',{points:polyline(e),class:'map-path',fill:'none',stroke:'#a2b2c6','stroke-width':4/scale,'stroke-dasharray':`${5/scale} ${5/scale}`,opacity:.8,'pointer-events':'none'}));}
+  const chosen=displayedPassage();
+  const onRoute=new Set(r.edges);
+  for(const edge of passages){
+    if(onRoute.has(edge.id))continue;
+    if(view.mode==='campus'&&!$('show-passages').checked&&
+        !($('passage-panel').open&&chosen===edge))continue;
+    const points=mapEdgePoints(edge);
+    if(!points)continue;
+    const closed=unavailable.has(edge.id);
+    network.append(el('polyline',{points,class:'map-path','data-passage-id':edge.id,
+      stroke:closed?'#b94e4e':'#597bbd','stroke-width':(chosen===edge?4:2.5)/scale,
+      'stroke-dasharray':`${4/scale} ${3/scale}`,'pointer-events':'none'}));
+  }
+  if(previousDiffers)for(const id of previousRoute.edges){const e=graph.edges.get(id),points=mapEdgePoints(e);if(points)old.append(el('polyline',{points,class:'map-path',fill:'none',stroke:'#a2b2c6','stroke-width':4/scale,'stroke-dasharray':`${5/scale} ${5/scale}`,opacity:.8,'pointer-events':'none'}));}
   const layer=$('route-layer');layer.replaceChildren();
-  for(const id of r.edges){
+  for(const [i,id] of r.edges.entries()){
     const e=graph.edges.get(id);
-    if(!edgeInView(levels,e,view))continue;
-    const points=polyline(e),context=edgeEnvironment(e);
+    const points=mapEdgePoints(e,r.nodes[i]);
+    if(!points)continue;
+    const context=edgeEnvironment(e),passage=e.connectionType==='building-passage';
     layer.append(el('polyline',{points,class:'map-path',stroke:'white','stroke-width':8/scale,'pointer-events':'none'}));
     const pattern={outdoor:[7,5],covered:[9,4,2,4],entrance:[1,7]}[context];
     layer.append(el('polyline',{points,class:`map-path context-${context}`,'stroke-width':4.5/scale,
-      'stroke-dasharray':pattern?.map(value=>value/scale).join(' ')??null,'pointer-events':'none'}));
+      'stroke-dasharray':pattern?.map(value=>value/scale).join(' ')??null,'pointer-events':'none',
+      'data-passage-id':passage?id:null,'marker-end':passage?'url(#passage-arrow)':null}));
   }
   const places=$('places-layer');places.replaceChildren();
-  const shownPlaces=view.mode==='floor'?nodes.filter(n=>nodeInView(levels,n,view)):buildings.map(b=>[graph.nodes.get(destination),graph.nodes.get(origin)].find(n=>n.building===b.id)||destinations.find(n=>n.building===b.id));
+  const landings=passages.map(edge=>({edge,landing:passageLanding(levels,edge,view)}))
+    .filter(item=>item.landing);
+  const landingIds=new Set(landings.map(item=>item.landing.local.id));
+  const shownPlaces=view.mode==='floor'?nodes.filter(n=>nodeInView(levels,n,view)):
+    [...new Set([origin,destination])].map(id=>graph.nodes.get(id));
   for(const place of shownPlaces){
     const selected=place.id===destination,isOrigin=place.id===origin,g=el('g',{transform:`translate(${place.x} ${place.y}) scale(${1/scale})`,class:'place-button','data-destination':place.id,role:'button',tabindex:0,'aria-label':`Set destination to ${placeLabel(levels,place)}`});
     if(selected)g.append(el('circle',{cx:0,cy:0,r:18,fill:'#1761eb',opacity:.11}));
     g.append(el('circle',{cx:0,cy:0,r:selected?9:isOrigin?7:5.5,fill:selected?'#1761eb':'white',stroke:isOrigin?'#1761eb':selected?'white':'#9cb6d0','stroke-width':selected?2.5:2}));
     if(selected)g.append(el('circle',{cx:0,cy:0,r:2.8,fill:'white'}));
     const symbol={'stairs-landing':'S','elevator-landing':'E','transfer-portal':'P'}[place.spaceType];
-    const label=view.mode==='floor'?place.spaceType==='stairs-landing'?'Stairs':place.spaceType==='elevator-landing'?'Elevator':place.label.split(' · ').at(-1):levels.buildings.get(place.building).short+(selected||isOrigin?' · '+levels.floors.get(place.floorId).key:'');
-    if(selected||isOrigin){const width=label.length*6.7+19,labelY=view.mode==='floor'&&place.kind==='destination'?14:-39;g.append(el('rect',{x:-width/2,y:labelY,width,height:23,rx:6,fill:'white',stroke:'#d4e1ee','stroke-width':1}));g.append(el('text',{x:0,y:labelY+16,'text-anchor':'middle','font-size':12,'font-weight':600,fill:selected?'#1c5ed1':'#52769d'},label));}
-    else if(view.mode==='floor'){g.append(el('text',{x:0,y:22,'text-anchor':'middle','font-size':11,fill:symbol?'#805fb2':'#52769d'},label));if(symbol)g.append(el('text',{x:0,y:4,'text-anchor':'middle','font-size':9,fill:'#805fb2'},symbol));}
-    else{const title=el('title',{},label);g.append(title);}
+    const label=view.mode==='floor'?place.spaceType==='stairs-landing'?'Stairs':place.spaceType==='elevator-landing'?'Elevator':place.label.split(' · ').at(-1):
+      place.building?`${levels.buildings.get(place.building).short} · ${levels.floors.get(place.floorId).label}`:'Outdoors';
+    if(selected||isOrigin){
+      const width=label.length*6.7+19,labelY=selected?14:-39;
+      g.append(el('rect',{x:-width/2,y:labelY,width,height:23,rx:6,fill:'white',stroke:'#d4e1ee','stroke-width':1}),
+        el('text',{x:0,y:labelY+16,'text-anchor':'middle','font-size':12,'font-weight':600,fill:selected?'#1c5ed1':'#52769d'},label));
+    }else if(view.mode==='floor'&&symbol&&!landingIds.has(place.id)){
+      g.append(el('text',{x:0,y:3.5,'text-anchor':'middle','font-size':9,'font-weight':700,fill:'#65478d'},symbol));
+    }
+    g.append(el('title',{},label));
     places.append(g);
   }
+  landings.forEach(({edge,landing},i)=>{
+    const {x,y}=landing.local;
+    const badge=el('g',{transform:`translate(${x} ${y}) scale(${1/scale})`,'pointer-events':'none',
+      'aria-hidden':'true','data-landing-id':edge.id});
+    const color=unavailable.has(edge.id)?'#a54444':'#244fa7';
+    badge.append(el('circle',{cx:0,cy:0,r:9,fill:color,stroke:'white','stroke-width':2}),
+      el('text',{x:0,y:3.5,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'white'},i+1));
+    places.append(badge);
+  });
   const marker=$('walk-marker-layer');marker.replaceChildren();if(walkIndex!==null&&r.nodes[walkIndex]){const n=graph.nodes.get(r.nodes[walkIndex]);if(nodeInView(levels,n,view))marker.append(el('circle',{cx:n.x,cy:n.y,r:13/scale,fill:'#123e7c',stroke:'white','stroke-width':4/scale}));}
 }
 function fitMap(){if(!dataset)return;const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const b=mapBounds(dataset,view);camera.s=Math.min((r.width-40)/b.width,(r.height-60)/b.height);camera.x=(r.width-b.width*camera.s)/2-b.x*camera.s;camera.y=(r.height-b.height*camera.s)/2-b.y*camera.s;renderMap();}
