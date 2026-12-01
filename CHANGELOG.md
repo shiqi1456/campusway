@@ -2,6 +2,12 @@
 
 Entries are appended per milestone. Completed work, validation and external evidence pending are reported separately. Git commits preserve the exact implementation; history is not rewritten to hide earlier wording.
 
+## Route-first navigation
+
+- Removed the separate floor map, raw node markers and overlapping previous-route graphics from Navigate. Building notes show relevant stairs, elevator and passage instructions alongside the active route.
+- Grouped walking instructions and successive elevator or stair segments. Kept interior movement in the ordered instructions and projected exterior paths and building passages onto the campus map.
+- Checked all 2,352 edges for finite, correctly ordered geometry and checked visible bends for duplicate vertices and near reversals. Added a regression for the apparent reversal at the Baldy entrance.
+
 ## Bridge and tunnel visualization audit
 
 - Put the floor itinerary above the campus map with named transitions and direct floor buttons. Replaced the floor selector with visible level buttons when exploring a building.

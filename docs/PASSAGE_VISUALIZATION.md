@@ -1,10 +1,13 @@
 # Bridge and tunnel visualization audit
 
-The v11 model contains 17 building passages. The campus map draws the full schematic connection for every passage on the route. Open **Bridges & tunnels** to inspect a specific passage or show all 17. Use either landing button to open its building level. On a building level, numbered markers match the passage list. The short segment next to each marker shows the direction of the connection, and **Across to** opens the other landing while preserving the route. Route arrows follow travel direction and unavailable passages show a red line and a text status.
+The v11 model contains 17 building passages. Navigate uses one campus map. It draws the selected outdoor legs and building passages, and shows the start and destination. Notes by each building list required stair, elevator and passage actions. **Route overview** gives the ordered instructions, including entry and exit floors. Ordinary indoor steps, stairs, lifts and estimated doorway approaches are described in text.
 
-The dashed building outline in a level view is the campus footprint. Indoor routes and landing positions are schematic. The route card reports building passages separately from stair and elevator transfers so that a bridge between differently numbered floors appears in the summary even without an elevator or stair segment.
+## Geometry review
 
-**Route levels** above the campus map shows the route in walking order, with bridge, tunnel, stair and elevator transitions between floor labels. Select any floor in that sequence to inspect it, or choose a building to browse its levels in one row.
+- The regression checks both orientations of all 2,352 edges, including endpoint alignment and finite coordinates. It checks each visible edge for duplicate vertices and abrupt internal reversals. Adjacent mapped edges are joined at a shared point, and an indoor gap breaks the line instead of introducing a straight connector.
+- Baldy's mapped sidewalk approaches the east end of the south footprint. The schematic line from that entrance to the modeled lobby nearly doubles back along the sidewalk in plan view. The map ends the outdoor stroke at the door and the instructions carry on inside. [UB accessibility directions](https://www.buffalo.edu/access/physical/routes/north.html)
+- At Ellicott, the mapped steps link and an adjacent walkway overlap in plan view at OSM node `1822840714`. The steps retain their own instruction and geometry. The vertical relationship is unverified. [Walkway](https://www.openstreetmap.org/way/1523800622) · [Steps](https://www.openstreetmap.org/way/171215741)
+- Some estimated outdoor arrival links share identical coordinates. They are listed in route costs and produce no zero-length map stroke.
 
 ## Model reviewed
 
@@ -39,4 +42,4 @@ node --test app/levels.test.mjs
 python -m unittest backend.tests.test_route_context
 ```
 
-The backend check runs each passage from landing to landing in both directions. It closes and reopens the passage individually, verifies that a detour omits the closed edge or reports unreachable, and checks minimum-cost agreement across the four methods. The browser check showed all 17 passages, followed Student Union Level 3 to Lockwood Level 2, tested that bridge's closure, and followed Knox Tunnel from Student Union Level 1 to Knox Ground.
+The backend check runs each passage from landing to landing in both directions. It closes and reopens the passage individually, verifies that a detour omits the closed edge or reports unreachable, and checks minimum-cost agreement across the four methods.

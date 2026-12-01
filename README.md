@@ -15,7 +15,7 @@ A campus navigation research prototype with a **Python/FastAPI backend** for dyn
 
 **Research prototype:** the active v11 model contains 163 level or approach records, 2,003 nodes and 2,352 edges. A campus-wide audit checks coordinates, edge endpoints, floor ownership and reachability. Direction labels and line patterns distinguish indoor, outdoor, covered and doorway segments. See [Campus topology audit](docs/TOPOLOGY_AUDIT.md).
 
-Open **Bridges & tunnels** to browse all 17 modeled links and view either landing. Route arrows show travel direction, and the numbered markers on a level match the connections listed above the map. See [the passage visualization audit](docs/PASSAGE_VISUALIZATION.md) for the floor pairs and evidence.
+The campus map shows the selected route, its endpoints, and short notes by buildings where you change floors or use a passage. Read **Route overview** for the indoor instructions in walking order. See [the passage and geometry audit](docs/PASSAGE_VISUALIZATION.md) for the floor pairs, supporting evidence, and display checks.
 
 Browse by area in the app. See [North Campus coverage](docs/NORTH_CAMPUS_MODEL.md) for source data and [Capen closure case](docs/CAPEN_CLOSURE_CASE.md) for a reproducible cross-building, cross-level example.
 
